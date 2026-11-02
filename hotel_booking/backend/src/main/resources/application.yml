@@ -1,0 +1,13 @@
+spring:
+    application:
+        name: hotel_booking
+    output:
+        ansi:
+            enabled: always  # 强制开启彩色日志（ERROR 红色，WARN 黄色，INFO 绿色）
+
+logging:
+    file:
+        name: logs/hotel-booking.log  # 日志会生成在项目根目录的 logs 文件夹下
+    level:
+        root: INFO                    # 全局默认 INFO
+        com.hotel_booking: DEBUG      # 只有你自己的包打印 DEBUG，精准调试
