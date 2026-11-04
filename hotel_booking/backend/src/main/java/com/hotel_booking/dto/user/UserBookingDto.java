@@ -14,5 +14,5 @@ public class UserBookingDto {
     private BigDecimal totalPrice;
     private BookingStatus status;
     private String roomTypeSnapshot;
-    private String roomPriceSnapshot;
+    private BigDecimal roomPriceSnapshot;
 }

@@ -9,7 +9,7 @@ import java.util.List;
 public interface IUserService {
     List<UserBookingDto> getMyBookings(String userName);
 
-    void bookRoom(String currentUsername, @Valid UserBookingRequestDto requestDto);
+    void bookRoom(String username, @Valid UserBookingRequestDto requestDto);
 
-    void cancelBooking(String currentUserName, Long bookingId);
+    void cancelBooking(String userName, Long bookingId);
 }

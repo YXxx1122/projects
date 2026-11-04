@@ -1,7 +1,6 @@
 package com.hotel_booking.dto.admin;
 
 import com.hotel_booking.model.BookingStatus;
-import com.hotel_booking.model.Room;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -16,7 +15,8 @@ public class AdminBookingDto {
     private String userLastName;
     private String userEmail;
 
-    private Room room;
+    private AdminRoomDto roomDto;
+
     private LocalDate checkInDate;
     private LocalDate checkOutDate;
     private BigDecimal totalPrice;

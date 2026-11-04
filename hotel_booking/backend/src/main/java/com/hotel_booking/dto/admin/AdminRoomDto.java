@@ -1,12 +1,11 @@
 package com.hotel_booking.dto.admin;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 
+@Data
 public class AdminRoomDto {
-    @NotBlank(message = "Room number cannot be blank")
+    private Long id;
     private String roomNum;
-
-    @NotNull(message = "Room type id cannot be null")
-    private Long roomTypeId;
+    private AdminRoomTypeDto roomTypeDto;
+    private Boolean isAvailable;
 }

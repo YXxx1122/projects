@@ -1,9 +1,30 @@
+server:
+    port: 9192
+
 spring:
     application:
         name: hotel_booking
     output:
         ansi:
             enabled: always  # 强制开启彩色日志（ERROR 红色，WARN 黄色，INFO 绿色）
+    datasource:
+        username: root
+        password: root
+        url: "jdbc:mysql://localhost:3306/hotel_booking"
+        driver-class-name: com.mysql.cj.jdbc.Driver
+    jpa:
+        database-platform: org.hibernate.dialect.MySQLDialect
+        show-sql: true
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                format_sql: true
+    servlet:
+        multipart:
+            max-file-size: 5MB
+            max-request-size: 5MB
+            file-size-threshold: 2KB
 
 logging:
     file:

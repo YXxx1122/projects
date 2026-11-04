@@ -32,8 +32,7 @@ public class UserService implements IUserService{
 
         // 1. 先根据 userName 查出对应的 User 实体
         // ⚠️ 注意：这里用 orElseThrow，如果前端传的 Token 里的用户名在数据库找不到，直接抛异常
-        User user = userRepository.findByUserName(userName)
-                .orElseThrow(() -> new UserNotFoundException("user does not exist or login expired"));
+        User user = getUserOrThrow(userName);
 
         // 2. 根据查出来的 user 的 id，去 Booking 表查订单
         List<Booking> bookings = bookingRepository.findByUserId(user.getId());
@@ -49,8 +48,7 @@ public class UserService implements IUserService{
     public void bookRoom(String userName, UserBookingRequestDto requestDto) {
 
         // 1. 根据 userName 查找 User 实体
-        User user = userRepository.findByUserName(userName)
-                .orElseThrow(() -> new UserNotFoundException("user not found"));
+        User user = getUserOrThrow(userName);
 
         // 2. 验证日期合法性 (入住必须早于退房，且不能订过去的日期)
         validateBookingDates(requestDto.getCheckInDate(), requestDto.getCheckOutDate());
@@ -87,11 +85,10 @@ public class UserService implements IUserService{
 
     @Override
     @Transactional(rollbackFor = Exception.class) // 必须加事务
-    public void cancelBooking(String currentUserName, Long bookingId) {
+    public void cancelBooking(String userName, Long bookingId) {
 
         // 1. 验证用户是否存在（虽然 JWT 能保证，但查一下最稳妥）
-        User user = userRepository.findByUserName(currentUserName)
-                .orElseThrow(() -> new UserNotFoundException("user not found"));
+        User user = getUserOrThrow(userName);
 
         // 2. 验证订单是否存在
         Booking booking = bookingRepository.findById(bookingId)
@@ -116,10 +113,17 @@ public class UserService implements IUserService{
         bookingRepository.save(booking);
     }
 
+    /**
+     * 根据用户名获取用户，不存在则抛出异常
+     */
+    private User getUserOrThrow(String userName) {
+        return userRepository.findByUserName(userName)
+                .orElseThrow(() -> new UserNotFoundException("user does not exist or login expired"));
+    }
+
     private UserBookingDto convertToUserBookingDto(Booking booking) {
 
         UserBookingDto userBookingDto = new UserBookingDto();
-        userBookingDto.setBookingId(booking.getBookingId());
         userBookingDto.setCheckInDate(booking.getCheckInDate());
         userBookingDto.setCheckOutDate(booking.getCheckOutDate());
         userBookingDto.setTotalPrice(booking.getTotalPrice());
