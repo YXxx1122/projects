@@ -28,8 +28,8 @@ public class UserController {
 //        return ResponseEntity.ok(bookings);
 //    }
 
-    @GetMapping("/my_bookings")
-    public ResponseEntity<List<UserBookingDto>> getMyBookings(String currentUserName) {
+    @GetMapping("/my_bookings/{currentUserName}")
+    public ResponseEntity<List<UserBookingDto>> getMyBookings(@PathVariable String currentUserName) {
 
         List<UserBookingDto> bookings = userService.getMyBookings(currentUserName);
         return ResponseEntity.ok(bookings);
@@ -48,18 +48,18 @@ public class UserController {
 //        return ResponseEntity.ok("房间预订成功！");
 //    }
 
-    @PostMapping("/book_room")
+    @PostMapping("/book_room/{currentUserName}")
     public ResponseEntity<String> bookRoom(
-            String currentUserName,
-            @Valid @RequestBody UserBookingRequestDto requestDto) {
+            @PathVariable String currentUserName,
+            @Valid UserBookingRequestDto requestDto) {
 
         userService.bookRoom(currentUserName, requestDto);
         return ResponseEntity.ok("booking processed successfully");
     }
 
-    @DeleteMapping("/cancel_booking/{bookingId}")
+    @PutMapping("/cancel_booking/{bookingId}/{currentUserName}")
     public ResponseEntity<String> cancelBooking(
-            String currentUserName,
+            @PathVariable String currentUserName,
             @PathVariable Long bookingId) {
 
         userService.cancelBooking(currentUserName, bookingId);

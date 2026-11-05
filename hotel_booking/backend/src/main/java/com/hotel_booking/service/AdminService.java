@@ -69,7 +69,7 @@ public class AdminService implements IAdminService {
 
         // 查询房间是否存在
         Room room = roomRepository.findById(roomId)
-                .orElseThrow(() -> new RoomNotFoundException("Room not found with id: " + roomId));
+                .orElseThrow(() -> new RuntimeException("Room not found with id: " + roomId));
 
         // 执行软删除
         room.setIsAvailable(false);
@@ -85,7 +85,7 @@ public class AdminService implements IAdminService {
 
         // 查询房型是否存在
         RoomType roomType = roomTypeRepository.findById(roomTypeId)
-                .orElseThrow(() -> new RoomTypeNotFoundException("RoomType not found with id: " + roomTypeId));
+                .orElseThrow(() -> new RuntimeException("RoomType not found with id: " + roomTypeId));
 
         // 1. 下架房型自身
         roomType.setIsAvailable(false);
@@ -107,30 +107,30 @@ public class AdminService implements IAdminService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void updateRoomType(String userName, Long roomTypeId, AdminRoomTypeUpdateDto dto) {
-        Admin admin = getAdminOrThrow(userName);
+        // 0. 校验管理员
+        getAdminOrThrow(userName);
 
         // 1. 验证房型是否存在
         RoomType roomType = roomTypeRepository.findById(roomTypeId)
-                .orElseThrow(() -> new RoomTypeNotFoundException("RoomType not found with id: " + roomTypeId));
+                .orElseThrow(() -> new RuntimeException("RoomType not found with id: " + roomTypeId));
 
-        // 2. 局部更新：只有传了值（不为 null）才进行覆盖
+        // 2. 局部更新：只有传了有效值（不为 null 且不为空字符串）才进行覆盖
         if (dto.getPrice() != null) {
             roomType.setPrice(dto.getPrice());
         }
-        if (dto.getDescription() != null) {
+
+        // ✅ 修复 1：增加 StringUtils.hasText() 判断，防止前端传空字符串 ""
+        if (org.springframework.util.StringUtils.hasText(dto.getDescription())) {
             roomType.setDescription(dto.getDescription());
         }
+
         if (dto.getTotalGuests() != null) {
             roomType.setTotalGuests(dto.getTotalGuests());
         }
-        if (dto.getPhoto() != null && !dto.getPhoto().trim().isEmpty()) {
-            // 前端传的是 Base64 字符串，需要调用工具类转为 Blob
-            try {
-                roomType.setPhoto(Utils.base64ToBlob(dto.getPhoto()));
-            } catch (Exception e) {
-                log.error("图片 Base64 转换失败", e);
-                throw new PhotoFormatTransferException("Invalid photo format.");
-            }
+
+        // ✅ 修复 2：必须判断文件是否为空，只有真的上传了新图片才替换！
+        if (dto.getPhoto() != null && !dto.getPhoto().isEmpty()) {
+            roomType.setPhoto(Utils.multipartFileToBlob(dto.getPhoto()));
         }
 
         // 3. 保存更新
@@ -146,14 +146,14 @@ public class AdminService implements IAdminService {
 
         // 1. 验证房间是否存在
         Room room = roomRepository.findById(roomId)
-                .orElseThrow(() -> new RoomNotFoundException("Room not found with id: " + roomId));
+                .orElseThrow(() -> new RuntimeException("Room not found with id: " + roomId));
 
         // 2. 局部更新：只有传了值（不为 null）才进行覆盖
         if (dto.getRoomNum() != null && !dto.getRoomNum().trim().isEmpty()) {
             // ⚠️ 防重校验：如果修改了房间号，且新房间号已被别人占用，则拒绝
             if (!room.getRoomNum().equals(dto.getRoomNum())
                     && roomRepository.existsByRoomNum(dto.getRoomNum())) {
-                throw new AlreadyExistException("Room number " + dto.getRoomNum() + " already exists.");
+                throw new RuntimeException("Room number " + dto.getRoomNum() + " already exists.");
             }
             room.setRoomNum(dto.getRoomNum());
         }
@@ -161,7 +161,7 @@ public class AdminService implements IAdminService {
         if (dto.getRoomType() != null) {
             // ✅ 查出实体并解包，如果找不到直接抛异常
             RoomType newRoomType = roomTypeRepository.findByRoomType(dto.getRoomType())
-                    .orElseThrow(() -> new RoomTypeNotFoundException("RoomType not found: " + dto.getRoomType()));
+                    .orElseThrow(() -> new RuntimeException("RoomType not found: " + dto.getRoomType()));
 
             // 只有房型确实发生变化时才赋值（减少不必要的更新）
             if (!room.getRoomType().getId().equals(newRoomType.getId())) {
@@ -182,7 +182,7 @@ public class AdminService implements IAdminService {
 
         // 1. 校验房型名称是否已存在（防重）
         if (roomTypeRepository.findByRoomType(dto.getRoomType()).isPresent()) {
-            throw new AlreadyExistException("RoomType already exists: " + dto.getRoomType());
+            throw new RuntimeException("RoomType already exists: " + dto.getRoomType());
         }
 
         // 2. 构建新实体
@@ -193,14 +193,7 @@ public class AdminService implements IAdminService {
         roomType.setTotalGuests(dto.getTotalGuests());
 
         // 3. 图片处理（Base64 转 Blob）
-        if (dto.getPhoto() != null && !dto.getPhoto().trim().isEmpty()) {
-            try {
-                roomType.setPhoto(Utils.base64ToBlob(dto.getPhoto()));
-            } catch (Exception e) {
-                log.error("图片转换失败", e);
-                throw new PhotoFormatTransferException("Invalid photo format.");
-            }
-        }
+        roomType.setPhoto(Utils.multipartFileToBlob(dto.getPhoto()));
 
         // 4. 保存
         roomTypeRepository.save(roomType);
@@ -215,12 +208,12 @@ public class AdminService implements IAdminService {
 
         // 1. 校验房间号是否已经存在（防重）
         if (roomRepository.existsByRoomNum(dto.getRoomNum())) {
-            throw new AlreadyExistException("Room number " + dto.getRoomNum() + " already exists.");
+            throw new RuntimeException("Room number " + dto.getRoomNum() + " already exists.");
         }
 
         // 2. 校验关联的房型是否存在
         RoomType roomType = roomTypeRepository.findByRoomType(dto.getRoomType())
-                .orElseThrow(() -> new RoomTypeNotFoundException("RoomType not found: " + dto.getRoomType()));
+                .orElseThrow(() -> new RuntimeException("RoomType not found: " + dto.getRoomType()));
 
         // 3. 构建并保存新房间
         Room room = new Room();
@@ -232,9 +225,57 @@ public class AdminService implements IAdminService {
         log.info("管理员 {} 新增了房间: {}, 所属房型: {}", userName, room.getRoomNum(), roomType.getRoomType());
     }
 
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void enableRoom(String userName, Long roomId) {
+
+        Admin admin = getAdminOrThrow(userName);
+
+        // 1. 查询房间是否存在
+        Room room = roomRepository.findById(roomId)
+                .orElseThrow(() -> new RuntimeException("Room not found with id: " + roomId));
+
+        // 2. ⭐ 新增逻辑：联动上架对应的房型
+        RoomType roomType = room.getRoomType();
+        if (roomType != null && !roomType.getIsAvailable()) {
+            roomType.setIsAvailable(true);
+            // 因为 Room 和 RoomType 是多对一关联，如果 RoomType 是持久化状态，
+            // 理论上不用显式调用 roomTypeRepository.save(roomType)，保存 room 也会级联更新。
+            // 但为了严谨起见，显式调用一下也没坏处（或者直接用 roomTypeRepository.save）。
+        }
+
+        // 3. 上架房间自身
+        room.setIsAvailable(true);
+
+        // 保存房间（如果级联配置了，房型状态也会跟着更新；如果没有，手动存一下房型最稳妥）
+        roomRepository.save(room);
+
+        // 如果你不放心，可以把下面的注释放开，双重保险
+        // roomTypeRepository.save(roomType);
+
+        log.info("管理员 {} 上架了房间 {}，并确保其所属房型已上架", userName, room.getRoomNum());
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void enableRoomType(String userName, Long roomTypeId) {
+
+        Admin admin = getAdminOrThrow(userName);
+
+        // 查询房型是否存在
+        RoomType roomType = roomTypeRepository.findById(roomTypeId)
+                .orElseThrow(() -> new RuntimeException("RoomType not found with id: " + roomTypeId));
+
+        // 1. 下架房型自身
+        roomType.setIsAvailable(true);
+        roomTypeRepository.save(roomType);
+
+        log.info("管理员 {} 上架了房型 {}", userName, roomTypeId);
+    }
+
     private Admin getAdminOrThrow(String userName) {
         return adminRepository.findByUserName(userName)
-                .orElseThrow(() -> new UserNotFoundException("admin does not exist or login expired"));
+                .orElseThrow(() -> new RuntimeException("admin" + userName + "does not exist or login expired"));
     }
 
     private AdminBookingDto convertToAdminBookingDto(Booking booking) {

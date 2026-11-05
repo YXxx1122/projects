@@ -22,4 +22,8 @@ public interface IAdminService {
     void addRoomType(String userName, AdminRoomTypeAddDto dto);
 
     void addRoom(String userName, AdminRoomAddDto dto);
+
+    void enableRoom(String userName, Long roomId);
+
+    void enableRoomType(String userName, Long roomTypeId);
 }

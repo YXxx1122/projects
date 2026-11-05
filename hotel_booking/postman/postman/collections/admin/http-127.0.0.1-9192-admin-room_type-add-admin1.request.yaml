@@ -1,0 +1,39 @@
+$kind: http-request
+name: http://127.0.0.1:9192/admin/room_type/add/admin1
+description: ""
+url: http://127.0.0.1:9192/admin/room_type/add/admin1
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: roomType
+      value: Garden 66 Suite
+      description: ""
+      disabled: false
+    - type: text
+      key: price
+      value: "100"
+      description: ""
+      disabled: false
+    - type: text
+      key: description
+      value: |-
+        The stylish living and traveling space mixed with the heritage of Lingnan culture.
+        Size : 66 sqm
+        Location : 11th to 17th floor
+        Amenities: Wi-Fi, Bathtub
+      description: ""
+      disabled: false
+    - type: text
+      key: totalGuests
+      value: "3"
+      description: ""
+      disabled: false
+    - type: file
+      key: photo
+      src:
+        - /C:/Users/10526/Desktop/屏幕截图 2026-11-05 104216.png
+      description: ""
+      disabled: false
+order: 1000

@@ -55,11 +55,11 @@ public class UserService implements IUserService{
 
         // 3. 查找该房型实体
         RoomType roomType = roomTypeRepository.findByRoomType(requestDto.getRoomType())
-                .orElseThrow(() -> new RoomNotFoundException("roomType not exists"));
+                .orElseThrow(() -> new RuntimeException("roomType not exists"));
 
         // 4. 校验房型本身是否上架
         if (!roomType.getIsAvailable()) {
-            throw new RoomNotFoundException("roomType not available");
+            throw new RuntimeException("roomType not available");
         }
 
         // 5. ⭐ 调用抽离出来的排房算法，直接拿到分给你的房间！
@@ -81,6 +81,8 @@ public class UserService implements IUserService{
 
         // 7. 保存订单
         bookingRepository.save(booking);
+
+        log.info("用户 {} 预定了房型 {} 房间 {}", userName, roomType.getId(), assignedRoom.getId());
     }
 
     @Override
@@ -92,12 +94,12 @@ public class UserService implements IUserService{
 
         // 2. 验证订单是否存在
         Booking booking = bookingRepository.findById(bookingId)
-                .orElseThrow(() -> new BookingNotFoundException("booking not found"));
+                .orElseThrow(() -> new RuntimeException("booking not found"));
 
         // 3. ⭐ 验证是否为该用户的订单（防水平越权）
         // 比较订单关联的用户ID 和 当前查出的用户ID
         if (!booking.getUser().getId().equals(user.getId())) {
-            throw new UnauthorizedAccessException("you don't have permission to cancel this booking.");
+            throw new RuntimeException("you don't have permission to cancel this booking.");
         }
 
         // 4. 验证订单状态（可选，但非常专业）
@@ -105,12 +107,14 @@ public class UserService implements IUserService{
         if (booking.getStatus() == BookingStatus.CANCELLED ||
                 booking.getStatus() == BookingStatus.CHECKED_IN ||
                 booking.getStatus() == BookingStatus.COMPLETED) {
-            throw new InvalidBookingStatusException("this booking cannot be cancelled.");
+            throw new RuntimeException("this booking cannot be cancelled.");
         }
 
         // 5. 执行软删除（修改状态为已取消）
         booking.setStatus(BookingStatus.CANCELLED);
         bookingRepository.save(booking);
+
+        log.info("用户 {} 取消了订单 bookingId {}", userName, bookingId);
     }
 
     /**
