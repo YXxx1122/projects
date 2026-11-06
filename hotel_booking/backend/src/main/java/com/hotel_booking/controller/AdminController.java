@@ -12,54 +12,59 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/admin")
 public class AdminController {
+
     private final IAdminService adminService;
 
+    // ==================== 订单管理 ====================
+
+    /**
+     * 查看全站所有订单
+     */
     @GetMapping("/all_bookings/{currentUserName}")
-    public ResponseEntity<List<AdminBookingDto>> getAllBookings(@PathVariable String currentUserName) {
+    public ResponseEntity<List<AdminBookingDto>> getAllBookings(
+            @PathVariable String currentUserName) {
         List<AdminBookingDto> bookings = adminService.getAllBookings(currentUserName);
         return ResponseEntity.ok(bookings);
     }
 
+    // ==================== 房型管理 ====================
+
+    /**
+     * 获取所有房型（包含已下架）
+     */
     @GetMapping("/all_room_types/{currentUserName}")
-    public ResponseEntity<List<AdminRoomTypeDto>> getAllRoomTypes(@PathVariable String currentUserName) {
+    public ResponseEntity<List<AdminRoomTypeDto>> getAllRoomTypes(
+            @PathVariable String currentUserName) {
         List<AdminRoomTypeDto> roomTypes = adminService.getAllRoomTypes(currentUserName);
         return ResponseEntity.ok(roomTypes);
     }
 
-    @GetMapping("/all_rooms/{currentUserName}")
-    public ResponseEntity<List<AdminRoomDto>> getAllRooms(@PathVariable String currentUserName) {
-        List<AdminRoomDto> rooms = adminService.getAllRooms(currentUserName);
-        return ResponseEntity.ok(rooms);
-    }
-
-    // 下架物理房间
-    @PutMapping("/room/{roomId}/disable/{currentUserName}")
-    public ResponseEntity<String> disableRoom(
+    /**
+     * 新增房型
+     */
+    @PostMapping("/room_type/add/{currentUserName}")
+    public ResponseEntity<String> addRoomType(
             @PathVariable String currentUserName,
-            @PathVariable Long roomId) {
-        adminService.disableRoom(currentUserName, roomId);
-        return ResponseEntity.ok("room disabled successfully.");
+            AdminRoomTypeAddDto dto) {
+        adminService.addRoomType(currentUserName, dto);
+        return ResponseEntity.ok("RoomType added successfully.");
     }
 
-    // 下架房型
-    @PutMapping("/room_type/{roomTypeId}/disable/{currentUserName}")
-    public ResponseEntity<String> disableRoomType(
+    /**
+     * 修改房型（局部更新）
+     */
+    @PostMapping("/room_type/{roomTypeId}/update/{currentUserName}")
+    public ResponseEntity<String> updateRoomType(
             @PathVariable String currentUserName,
-            @PathVariable Long roomTypeId) {
-        adminService.disableRoomType(currentUserName, roomTypeId);
-        return ResponseEntity.ok("roomType disabled successfully.");
+            @PathVariable Long roomTypeId,
+            AdminRoomTypeUpdateDto dto) {
+        adminService.updateRoomType(currentUserName, roomTypeId, dto);
+        return ResponseEntity.ok("RoomType updated successfully.");
     }
 
-    // 上架物理房间
-    @PutMapping("/room/{roomId}/enable/{currentUserName}")
-    public ResponseEntity<String> enableRoom(
-            @PathVariable String currentUserName,
-            @PathVariable Long roomId) {
-        adminService.enableRoom(currentUserName, roomId);
-        return ResponseEntity.ok("room enabled successfully.");
-    }
-
-    // 上架房型
+    /**
+     * 上架房型
+     */
     @PutMapping("/room_type/{roomTypeId}/enable/{currentUserName}")
     public ResponseEntity<String> enableRoomType(
             @PathVariable String currentUserName,
@@ -68,43 +73,71 @@ public class AdminController {
         return ResponseEntity.ok("roomType enabled successfully.");
     }
 
-    @PostMapping("/room_type/{roomTypeId}/update/{currentUserName}")
-    public ResponseEntity<String> updateRoomType(
+    /**
+     * 下架房型
+     */
+    @PutMapping("/room_type/{roomTypeId}/disable/{currentUserName}")
+    public ResponseEntity<String> disableRoomType(
             @PathVariable String currentUserName,
-            @PathVariable Long roomTypeId,
-            AdminRoomTypeUpdateDto dto) {
-
-        adminService.updateRoomType(currentUserName, roomTypeId, dto);
-        return ResponseEntity.ok("RoomType updated successfully.");
+            @PathVariable Long roomTypeId) {
+        adminService.disableRoomType(currentUserName, roomTypeId);
+        return ResponseEntity.ok("roomType disabled successfully.");
     }
 
+    // ==================== 物理房间管理 ====================
+
+    /**
+     * 获取所有物理房间（包含已下架）
+     */
+    @GetMapping("/all_rooms/{currentUserName}")
+    public ResponseEntity<List<AdminRoomDto>> getAllRooms(
+            @PathVariable String currentUserName) {
+        List<AdminRoomDto> rooms = adminService.getAllRooms(currentUserName);
+        return ResponseEntity.ok(rooms);
+    }
+
+    /**
+     * 新增物理房间
+     */
+    @PostMapping("/room/add/{currentUserName}")
+    public ResponseEntity<String> addRoom(
+            @PathVariable String currentUserName,
+            AdminRoomAddDto dto) {
+        adminService.addRoom(currentUserName, dto);
+        return ResponseEntity.ok("Room added successfully.");
+    }
+
+    /**
+     * 修改物理房间（局部更新）
+     */
     @PostMapping("/room/{roomId}/update/{currentUserName}")
     public ResponseEntity<String> updateRoom(
             @PathVariable String currentUserName,
             @PathVariable Long roomId,
             AdminRoomUpdateDto dto) {
-
         adminService.updateRoom(currentUserName, roomId, dto);
         return ResponseEntity.ok("Room updated successfully.");
     }
 
-    // 新增房型
-    @PostMapping("/room_type/add/{currentUserName}")
-    public ResponseEntity<String> addRoomType(
+    /**
+     * 上架物理房间（会联动上架房型）
+     */
+    @PutMapping("/room/{roomId}/enable/{currentUserName}")
+    public ResponseEntity<String> enableRoom(
             @PathVariable String currentUserName,
-            AdminRoomTypeAddDto dto) {
-
-        adminService.addRoomType(currentUserName, dto);
-        return ResponseEntity.ok("RoomType added successfully.");
+            @PathVariable Long roomId) {
+        adminService.enableRoom(currentUserName, roomId);
+        return ResponseEntity.ok("room enabled successfully.");
     }
 
-    @PostMapping("/room/add/{currentUserName}")
-    public ResponseEntity<String> addRoom(
+    /**
+     * 下架物理房间
+     */
+    @PutMapping("/room/{roomId}/disable/{currentUserName}")
+    public ResponseEntity<String> disableRoom(
             @PathVariable String currentUserName,
-            AdminRoomAddDto dto) {
-
-        adminService.addRoom(currentUserName, dto);
-        return ResponseEntity.ok("RoomType added successfully.");
+            @PathVariable Long roomId) {
+        adminService.disableRoom(currentUserName, roomId);
+        return ResponseEntity.ok("room disabled successfully.");
     }
-
 }

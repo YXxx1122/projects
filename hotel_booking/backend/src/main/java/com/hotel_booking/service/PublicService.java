@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Slf4j // 自动生成 log 对象
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PublicService implements IPublicService {
@@ -32,11 +32,11 @@ public class PublicService implements IPublicService {
         dto.setDescription(roomType.getDescription());
         dto.setTotalGuests(roomType.getTotalGuests());
 
-        // 直接调用工具类，里面已经做好了空判断和异常降级
+        // 直接调用工具类，内部已处理空判断与异常降级
         String base64Photo = Utils.blobToBase64(roomType.getPhoto());
         dto.setPhoto(base64Photo);
 
-        // 记录是哪个房型图片坏了，可以在工具类返回 null 时在这里补一句日志
+        // 记录降级日志：只有当原图存在，但解析失败时才警告
         if (roomType.getPhoto() != null && base64Photo == null) {
             log.warn("房型 ID: {} 的图片解析失败，已降级处理", roomType.getId());
         }

@@ -26,7 +26,7 @@ public class RoomType {
     @Column(nullable = false, unique = true)
     private String roomType;
 
-    @NotNull(message = "roomPrice can not be null")
+    @NotNull(message = "roomPrice cannot be null")
     @Column(nullable = false)
     private BigDecimal price;
 
@@ -35,15 +35,14 @@ public class RoomType {
     @Lob
     private Blob photo;
 
-    @NotNull(message = "totalGuests can not be blank")
+    @NotNull(message = "totalGuests cannot be null")
     @Column(nullable = false)
     private Integer totalGuests;
 
-    // 房间类型是否上架（前台可见/可预订），默认为 false，管理员下架房间就是把它设为 false，软删除
+    // 是否上架，默认草稿态（false）
     @Column(nullable = false)
     private Boolean isAvailable = false;
 
-    // 只有当这个 list 为 null 时才可以硬删除
     @JsonIgnore // 避免转 JSON 时死循环
     @OneToMany(mappedBy = "roomType", fetch = FetchType.LAZY)
     private List<Room> rooms;

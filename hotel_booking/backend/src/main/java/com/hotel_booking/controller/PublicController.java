@@ -19,7 +19,6 @@ public class PublicController {
 
     @GetMapping("/room_types")
     public ResponseEntity<List<PublicRoomTypeDto>> getRoomTypes() {
-
         return ResponseEntity.ok(publicService.getRoomTypes());
     }
 }

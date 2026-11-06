@@ -14,24 +14,23 @@ import org.hibernate.annotations.NaturalId;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Setter(AccessLevel.NONE) // 防止业务代码修改
+    @Setter(AccessLevel.NONE)
     private Long id;
 
-    // 用 userName 作为自然主键（业务唯一标识），不可更改
+    // 使用 userName 作为自然主键（业务唯一标识），不可更改
     @NaturalId(mutable = false)
-    @NotBlank(message = "userName call not be blank")
+    @NotBlank(message = "userName cannot be blank")
     @Column(nullable = false, unique = true)
     private String userName;
 
     private String firstName;
-
     private String lastName;
 
-    @NotBlank(message = "email can not be blank")
+    @NotBlank(message = "email cannot be blank")
     @Column(nullable = false, unique = true)
     private String email;
 
-    @NotBlank(message = "password can not be blank")
+    @NotBlank(message = "password cannot be blank")
     @Column(nullable = false)
     private String password;
 }

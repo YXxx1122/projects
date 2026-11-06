@@ -6,15 +6,20 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/**
+ * 管理员端-订单详情 DTO
+ * 包含用户脱敏信息与房间详情，以及下单时的快照
+ */
 @Data
 public class AdminBookingDto {
     private Long bookingId;
 
-    // User信息进行部分隐藏
+    // User 信息进行部分隐藏与脱敏
     private String userName;
     private String userLastName;
     private String userEmail;
 
+    // 嵌套房间信息
     private AdminRoomDto roomDto;
 
     private LocalDate checkInDate;

@@ -17,37 +17,20 @@ public class UserController {
 
     private final IUserService userService;
 
-//    @GetMapping("/my_bookings")
-//    public ResponseEntity<List<BookingDto>> getMyBookings(Authentication authentication) {
-//
-//        // authentication.getName() 会直接从 JWT Token 中解析出 username
-//         String currentUsername = authentication.getName();
-//        // 调用 Service，把当前用户名传进去
-//        List<BookingDto> bookings = userService.getMyBookings(currentUserName);
-//
-//        return ResponseEntity.ok(bookings);
-//    }
-
+    /**
+     * 1. 获取当前用户的所有订单
+     */
     @GetMapping("/my_bookings/{currentUserName}")
-    public ResponseEntity<List<UserBookingDto>> getMyBookings(@PathVariable String currentUserName) {
-
+    public ResponseEntity<List<UserBookingDto>> getMyBookings(
+            @PathVariable String currentUserName) {
         List<UserBookingDto> bookings = userService.getMyBookings(currentUserName);
         return ResponseEntity.ok(bookings);
     }
 
-//    @PostMapping("/bookings")
-//    public ResponseEntity<String> bookRoom(
-//            @Valid @RequestBody BookingRequestDto requestDto,
-//            Authentication authentication) {
-//
-//        // JWT 接入后的标准写法：
-//        String currentUsername = authentication.getName();
-//        // 调用 Service 层处理复杂的业务逻辑
-//        userService.bookRoom(currentUsername, requestDto);
-//
-//        return ResponseEntity.ok("房间预订成功！");
-//    }
-
+    /**
+     * 2. 预订房间
+     * 注意：这里使用 @Valid 校验 DTO，但没有 @RequestBody，说明测试阶段支持 form-data 或 param 传参
+     */
     @PostMapping("/book_room/{currentUserName}")
     public ResponseEntity<String> bookRoom(
             @PathVariable String currentUserName,
@@ -57,6 +40,9 @@ public class UserController {
         return ResponseEntity.ok("booking processed successfully");
     }
 
+    /**
+     * 3. 取消订单
+     */
     @PutMapping("/cancel_booking/{bookingId}/{currentUserName}")
     public ResponseEntity<String> cancelBooking(
             @PathVariable String currentUserName,

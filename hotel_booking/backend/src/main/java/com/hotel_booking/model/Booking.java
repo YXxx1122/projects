@@ -19,29 +19,26 @@ public class Booking {
     @Setter(AccessLevel.NONE)
     private Long bookingId;
 
-    // 关联下单的 User
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // 关联预订的 Room
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "room_id", nullable = false)
     private Room room;
 
-    @NotNull(message = "checkInDate can not be blank")
+    @NotNull(message = "checkInDate cannot be null")
     @Column(nullable = false)
     private LocalDate checkInDate;
 
-    @NotNull(message = "checkOutDate can not be blank")
+    @NotNull(message = "checkOutDate cannot be null")
     @Column(nullable = false)
     private LocalDate checkOutDate;
 
-    @NotNull(message = "totalPrice can not be null")
+    @NotNull(message = "totalPrice cannot be null")
     @Column(nullable = false)
     private BigDecimal totalPrice;
 
-    // 使用枚举作为状态
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private BookingStatus status;

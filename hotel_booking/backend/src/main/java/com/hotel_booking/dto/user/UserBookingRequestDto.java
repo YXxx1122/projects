@@ -7,13 +7,17 @@ import lombok.Data;
 
 import java.time.LocalDate;
 
+/**
+ * 用户预订房间的入参 DTO
+ */
 @Data
 public class UserBookingRequestDto {
+
     @NotBlank(message = "roomType cannot be blank")
     private String roomType;
 
     @NotNull(message = "checkInDate cannot be null")
-    @FutureOrPresent(message = "checkInDate must be in the present or future") // 入住日期不能是过去
+    @FutureOrPresent(message = "checkInDate must be in the present or future")
     private LocalDate checkInDate;
 
     @NotNull(message = "checkOutDate cannot be null")

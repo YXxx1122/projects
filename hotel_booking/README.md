@@ -110,158 +110,443 @@
 
 ---
 
-# 核心领域实体设计
+# 核心数据库表设计
 
-- 酒店预定系统 E-R 图
+系统采用 MySQL 关系型数据库，整体设计遵循第三范式，并通过合理的冗余（如快照字段）提升查询性能与数据一致性。
 
-![data relationship](./imgs/data_relationship.png)
-<!-- 等写完Admin之后补上Admin的数据 -->
+## E-R 图
 
-1. Booking 表的快照机制
+![](./imgs/E-R.png)
+
+## 1. `admins` 管理员表
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `id` | BIGINT | PK, Auto Increment | 管理员唯一标识 |
+| `user_name` | VARCHAR | NOT NULL, UNIQUE | 登录账号（自然主键，不可变） |
+| `email` | VARCHAR | NOT NULL, UNIQUE | 联系邮箱 |
+| `password` | VARCHAR | NOT NULL | 登录密码（待接入BCrypt加密） |
+
+## 2. `users` 用户表
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `id` | BIGINT | PK, Auto Increment | 用户唯一标识 |
+| `user_name` | VARCHAR | NOT NULL, UNIQUE | 登录账号（自然主键，不可变） |
+| `first_name`| VARCHAR | NULL | 名 |
+| `last_name` | VARCHAR | NULL | 姓 |
+| `email` | VARCHAR | NOT NULL, UNIQUE | 邮箱 |
+| `password` | VARCHAR | NOT NULL | 密码 |
+
+## 3. `room_types` 房型表(数据字典)
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `id` | BIGINT | PK, Auto Increment | 房型唯一标识 |
+| `room_type` | VARCHAR | NOT NULL, UNIQUE | 房型名称（如 Single, Suite） |
+| `price` | DECIMAL | NOT NULL | 基础单价 |
+| `description`| VARCHAR | NULL | 房型描述 |
+| `photo` | LONGBLOB | NULL | 房型图片（二进制存储） |
+| `total_guests`| INT | NOT NULL | 最大容纳人数 |
+| `is_available`| BIT(1) | NOT NULL, Default 0 | 是否上架（软删除标志，默认草稿）|
+
+## 4. `rooms` 物理房间表
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `id` | BIGINT | PK, Auto Increment | 房间唯一标识 |
+| `room_num` | VARCHAR | NOT NULL, UNIQUE | 物理房间号（如 101, 202）|
+| `room_type_id`| BIGINT | FK, NOT NULL | 关联所属的房型 ID |
+| `is_available`| BIT(1) | NOT NULL, Default 0 | 是否上架（软删除标志）|
+
+## 5. `bookings` 订单主表
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `booking_id` | BIGINT | PK, Auto Increment | 订单唯一标识 |
+| `user_id` | BIGINT | FK, NOT NULL | 关联下单用户 |
+| `room_id` | BIGINT | FK, NOT NULL | 关联分配的物理房间 |
+| `check_in_date`| DATE | NOT NULL | 入住日期 |
+| `check_out_date`| DATE | NOT NULL | 退房日期 |
+| `total_price`| DECIMAL | NOT NULL | 订单总价 |
+| `status` | ENUM | NOT NULL | 订单状态（PENDING / CHECKED_IN / COMPLETED / CANCELLED）|
+| `room_type_snapshot`| VARCHAR | NOT NULL | **数据快照**：下单时的房型名称 |
+| `room_price_snapshot`| DECIMAL | NOT NULL | **数据快照**：下单时的房型单价 |
+
+## 6. 设计说明
+
+（1） Booking 表的快照机制
 
 - 设计动机：保障历史交易数据的不可变性。
 - 业务价值：由于房型价格 `RoomType.price` 在未来可能会发生调整，若订单仅依赖外键实时查询，会导致用户查看历史订单时金额错乱。因此，在下单瞬间，将当时的房型名称与单价冗余冻结至 `roomTypeSnapshot` 和 `roomPriceSnapshot` 中。这确保了即便物理房间被删除或房型信息被修改，历史订单依然能作为绝对的财务凭证。
 
-2. 客房域的软删除机制与安全上架流
+（2） 客房域的软删除机制与安全上架流
 
 - 设计动机：保护数据完整性，且防止管理员因配置错误（如漏填价格/图片）导致前台展示混乱。
 - 业务价值：`RoomType` 和 `Room` 均通过 `isAvailable` 字段控制软删除状态，且默认为 `false`（草稿状态）。新建房间或房型时，前台不可见；管理员需在后台完成所有信息配置并检查无误后，手动将其置为 `true`（上架）。这不仅实现了下架时的“软删除”以保留历史订单信息，还预防了将脏数据暴露给用户。
 
 ---
 
-# DTO 传输对象设置
+# 分角色接口流程
 
-为了保证系统的安全性与前后端解耦，本系统严禁直接暴露 JPA 实体类。所有对外接口的数据交互，均通过 DTO 进行严格的过滤与转换。
+## 一、 公共模块(Public)
 
-DTO 分类与职责划分：系统将 DTO 分为两大类，严格遵循职责单一原则。
+面向所有未登录的游客或已登录用户，提供基础数据展示。该模块**无需任何身份鉴权**，旨在提供高可用、脱敏的房型数据。
 
-1. Request DTO (入参对象)
+### 1.1 获取所有可用房型
 
-用于接收前端传来的 JSON 数据，并结合 Jakarta Validation 进行严格的参数校验。
+**1. 接口作用/描述**
 
-2. Response DTO (出参对象)
+获取当前系统中所有已上架（`is_available = true`）的房型列表。系统会自动将数据库中的二进制大对象（Blob）图片转换为 Base64 编码字符串一并返回。
 
-用于向前端返回数据，只保留前端渲染所需的字段。
+**2. 请求方式**
 
-3. Admin DTO （管理端对象）
+`GET`
 
-<!-- Admin 功能后回来改 -->
+**3. 请求路径**
 
-![](./imgs/DTO1.png)
+`/public/room_types`
 
-![](./imgs/DTO2.png)
+**4. 请求参数**
 
----
+- 无请求参数。
+- 无请求体（Body）。
 
-# 后端分角色接口流程
+**5. 响应结果**
 
-## 所有人
+- **成功响应 (`200 OK`)**
 
-- 接口模块： `/public`
-- 鉴权要求：无
+  返回一个 JSON 数组，数组元素为 `PublicRoomTypeDto` 对象。
 
-1. 查看酒店所有房型
+  ```json
+  [
+    {
+      "roomType": "Double",
+      "price": 200.00,
+      "description": "A spacious room with two beds.",
+      "photo": "iVBORw0KGgoAAAANSUhEUgAA...",
+      "totalGuests": 2
+    }
+  ]
 
-- 接口模块： `/room_types`
-- 接口流程：
-![](./imgs/public_getRoomTypes.png)
+- **失败响应**
 
-## 注册用户
+  `500 Internal Server Error`：如果数据库连接失败或发生不可预知的系统异常，将由全局异常拦截器返回统一的错误 JSON 格式。
 
-- 接口模块： `/user`
-- 鉴权要求：需携带 JWT
+**6. 数据结构定义(DTO)**
 
-1. 查看用户所有历史订单
+- **`PublicRoomTypeDto`(响应出参对象)**
 
-- 接口模块： `/my_bookings`
-- 接口流程：
-![](./imgs/user_getMyBookings.png)
+  用于向前端隔离暴露 Entity，仅提供展示所需的必要字段。
 
-2. 预定房间
+  | 字段名 | 数据类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `roomType` | String | 是 | 房型名称（如 Single, Double） |
+  | `price` | BigDecimal | 是 | 每晚基础价格 |
+  | `description` | String | 否 | 房型营销描述文本 |
+  | `photo` | String | 否 | 图片的 Base64 编码字符串。若数据库无图或解析失败，该字段为 null |
+  | `totalGuests` | Integer | 是 | 房型最大容纳人数 |
 
-- 接口模块： `/book_room`
-- 接口流程：
-![](./imgs/user_bookRoom.png)
+## 二、 普通用户模块(User)
 
-3. 取消订单
+面向已登录的注册用户，提供房间预订与订单管理功能。该模块的所有接口均需进行身份验证（测试阶段通过路径参数 `currentUserName` 模拟 JWT 解析）。
 
-- 接口模块： `/cancel_booking/{bookingId}`
-- 接口流程：
-![](./imgs/user_cancelBooking.png)
+### 2.1 预订房间
 
-4. 💡 核心设计
+**1. 接口作用/描述**
 
-（1） 高性能排房算法
+用户提交预订请求。系统会自动校验日期合法性、房型状态，并执行**智能排房算法**分配具体的物理房间。同时，系统会冻结当前价格生成**快照**存入订单，并开启事务确保数据一致性。
 
-在 `bookRoom` （预定房间）中，面对“如何在一段时间内找出空闲物理房间”的复杂业务，摒弃了传统的“嵌套循环遍历”写法（易引发 N+1 查询灾难），采用了“ SQL 下推 + 内存级 O(n) 过滤”的极速排房算法：
+**2. 请求方式**
 
-**时间交集判定下推至数据库**：利用 SQL 层面的 `checkInDate < newCheckOut AND checkOutDate > newCheckIn` 逻辑，一次性精准查询出该时间段内所有已被占用的房间 ID 列表（`occupiedRoomIds`）。仅需 1 次数据库 I/O，性能极高。
+`POST`
 
-**Stream 流式快速排房**：拿到冲突列表后，结合 Java 8 的 Stream API，在内存中将该房型下的所有上架物理房间与冲突列表进行比对，利用 `O(n)` 复杂度瞬间过滤并分配第一间空闲房间。
+**3. 请求路径**
 
-（2） 双层安全防线与数据脱敏
+`/user/book_room/{currentUserName}`
 
-在 `cancelBooking`（取消订单）和 `getMyBookings`（查询订单）接口中，系统设计了严密的安全与隐私保护机制：
+**4. 请求参数**
 
-**防水平越权攻击**：在取消订单时，Service 层不仅校验订单是否存在，还会强制比对订单绑定的 `user_id` 与当前登录用户的 `user_id`。只有合法所有者才能操作，彻底杜绝黑客通过篡改 URL 中的 `bookingId` 来恶意取消他人订单。
+- **路径参数**：
 
-**订单状态机拦截**：在将订单状态更新为 `CANCELLED` 之前，系统严格校验当前订单状态。若订单已入住（`CHECKED_IN`）或已完成（`COMPLETED`），则直接抛出业务异常拦截，保障财务与业务逻辑的严谨性。
+  | 参数名 | 类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `currentUserName` | String | 是 | 当前登录用户的账号 |
 
-## 管理员
+- **请求体 - Form Data 或 JSON**：
+  参考下方 `UserBookingRequestDto` 数据结构定义。
 
-<!-- 写完管理员功能后回来改 -->
+**5. 响应结果**
 
-- 接口模块： `/admin`
-- 鉴权要求：需携带 JWT
+- **成功响应(`200 OK`)**
+  
+  ```text
+  booking processed successfully
 
-1. 查看所有历史订单（任意状态）
+- **失败响应(`400 Bad Request` / `500 Internal Server Error`)**
 
-- 接口模块： `/all_bookings`
-- 接口流程：
+  - 日期非法（如退房早于入住）：抛出异常 `"Check-out date must be after check-in date."`
+  - 房型不存在或已下架：抛出异常 `"Room type not exists."`
+  - 房间已订满：抛出异常 `"Sorry, all rooms of this type are occupied for the selected dates."`
 
-2. 查看所有房型数据（包括已下架房型）
+**6. 数据结构定义(DTO)**
 
-- 接口模块： `/all_room_types`
-- 接口流程：
+- **`UserBookingRequestDto`(入参对象)**
 
-3. 查看所有房间数据（包括已下架房间）
+  | 字段名 | 数据类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `roomType` | String | 是 | 房型名称（如 Single, Double） |
+  | `checkInDate` | LocalDate | 是 | 入住日期（格式：YYYY-MM-DD） |
+  | `checkOutDate` | LocalDate | 是 | 退房日期（格式：YYYY-MM-DD） |
 
-- 接口模块： `/all_rooms`
-- 接口流程：
+**7. 核心业务逻辑解析与时序图**
 
-4. 对房间和房型的CURD功能
+排房与快照机制：系统先通过 SQL 一次性查出该时间段所有被占用的房间 ID，再结合 Stream API 在内存中做差集过滤，获取第一间空闲房间（防止 N+1 查询）。在生成订单时，冗余存下当时的房型名称和价格（Snapshot），避免未来改价导致历史账单错乱。
 
-## 注册、登录模块
+![](./imgs/user_book_room.png)
 
-<!-- 写完再加 -->
+### 2.2 获取当前用户的所有订单
 
-- 接口模块： `/auth`
-- 鉴权要求：无
+**1. 接口作用/描述**
 
-1. 用户登录
+查询当前登录用户名下的所有历史及待生效订单。系统利用订单表中的快照字段直接返回房型和价格信息，避免多表 JOIN，大幅提升查询性能。
 
-- 接口模块： `/user_login`
-- 接口流程：
+**2. 请求方式**
 
-2. 用户注册
+`GET`
 
-- 接口模块： `/user_register`
-- 接口流程：
+**3. 请求路径**
 
-3. 管理员登录
+`/user/my_bookings/{currentUserName}`
 
-- 接口模块： `/admin_login`
-- 接口流程：
+**4. 请求参数**
 
-4. 管理员注册
+- **路径参数**
 
-无暴露接口，需要超级权限直接在数据库进行添加。
+  | 参数名 | 类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `currentUserName` | String | 是 | 当前登录用户的账号 |
 
----
+**5. 响应结果**
 
-# 前端原型图
+- **成功响应(`200 OK`)**
 
-<!-- 前端弄好来补 -->
+  返回一个 JSON 数组，数组元素为 `UserBookingDto` 对象。
+  
+  ```json
+  [
+    {
+      "id": 1,
+      "checkInDate": "2026-12-01",
+      "checkOutDate": "2026-12-03",
+      "totalPrice": 400.00,
+      "status": "PENDING",
+      "roomTypeSnapshot": "Double",
+      "roomPriceSnapshot": 200.00
+    }
+  ]
+
+**6. 数据结构定义(DTO)**
+
+- **`UserBookingDto`(响应出参对象)**
+
+  | 字段名 | 数据类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `id` | Long | 是 | 订单唯一标识 |
+  | `checkInDate` | LocalDate | 是 | 入住日期 |
+  | `checkOutDate` | LocalDate | 是 | 退房日期 |
+  | `totalPrice` | BigDecimal | 是 | 订单总价 |
+  | `status` | Enum | 是 | 订单状态（PENDING / CANCELLED 等） |
+  | `roomTypeSnapshot` | String | 是 | 下单时的房型名称快照 |
+  | `roomPriceSnapshot` | BigDecimal | 是 | 下单时的房型单价快照|
+
+### 2.3 取消订单
+
+**1. 接口作用/描述**
+
+用户取消未入住的订单。系统会执行严格的防水平越权校验和状态机校验，校验通过后将订单状态软删除（置为 CANCELLED），保留数据作为财务凭证。
+
+**2. 请求方式**
+
+`PUT`
+
+**3. 请求路径**
+
+`/user/cancel_booking/{bookingId}/{currentUserName}`
+
+**4. 请求参数**
+
+- **路径参数**
+
+  | 参数名 | 类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `bookingId` | Long | 是 | 要取消的订单 ID |
+  | `currentUserName` | String | 是 | 当前操作人的账号 |
+
+**5. 响应结果**
+
+- **成功响应(`200 OK`)**
+
+  ```text
+  booking cancelled successfully
+
+- **失败响应(`400 Bad Request`)**
+
+  - 非法越权：抛出异常 `"You don't have permission to cancel this booking."`
+  - 状态非法：抛出异常 `"This booking cannot be cancelled."`（已入住或已取消的不可再取消）
+
+**6. 核心业务逻辑解析与时序图**
+
+防越权与状态机：由于前端传入了 `bookingId`，系统必须从数据库查出该订单，并强制比对 `booking.user.id` 与当前登录用户的 `user.id`。如果不匹配，直接拒绝（防水平越权）。随后校验状态，最终修改状态为 `CANCELLED`。
+
+![](./imgs/user_cancel_booking.png)
+
+## 三、 管理员模块(Admin)
+
+面向酒店后台管理人员，提供全局数据的查询、房型的 CRUD、物理房间管理及上下架功能。所有接口均需 Admin 权限（测试阶段通过路径参数 `currentUserName` 模拟身份）。
+
+### 3.1 数据查询接口
+
+#### 3.1.1 获取全站订单
+
+- **接口描述**：查看全站所有用户的历史及当前订单。数据包含脱敏后的用户信息和嵌套的房间信息。
+- **请求方式**：`GET`
+- **请求路径**：`/admin/all_bookings/{currentUserName}`
+- **响应结果**：返回 `List<AdminBookingDto>` JSON 数组。
+
+#### 3.1.2 获取所有房型
+
+- **接口描述**：获取系统中所有房型（包含已下架的草稿态房型），用于后台管理。
+- **请求方式**：`GET`
+- **请求路径**：`/admin/all_room_types/{currentUserName}`
+- **响应结果**：返回 `List<AdminRoomTypeDto>` JSON 数组。
+
+#### 3.1.3 获取所有物理房间
+
+- **接口描述**：获取系统中所有的物理房间（包含已下架的）。
+- **请求方式**：`GET`
+- **请求路径**：`/admin/all_rooms/{currentUserName}`
+- **响应结果**：返回 `List<AdminRoomDto>` JSON 数组。
+
+### 3.2 房型管理接口
+
+#### 3.2.1 新增房型
+
+- **接口描述**：创建一个新的房型。图片使用 `form-data` 文件流上传。
+- **请求方式**：`POST`
+- **请求路径**：`/admin/room_type/add/{currentUserName}`
+- **请求参数**：`AdminRoomTypeAddDto` (Form-Data)
+- **核心逻辑**：校验房型名称唯一性，调用 `Utils` 将 MultipartFile 转为 Blob 存入数据库。
+
+#### 3.2.2 修改房型 (局部更新)
+
+- **接口描述**：修改房型属性。**采用局部更新策略，只有传入的非空字段才会被覆盖**。
+- **请求方式**：`POST`
+- **请求路径**：`/admin/room_type/{roomTypeId}/update/{currentUserName}`
+- **请求参数**：`AdminRoomTypeUpdateDto` (Form-Data)
+- **核心逻辑**：使用 `StringUtils.hasText()` 防止前端传空字符串覆盖原描述；只有上传了新图片才会覆盖原 Blob。
+
+#### 3.2.3 上架 / 下架房型
+
+- **接口描述**：改变房型的可见状态。
+- **请求方式**：`PUT`
+- **请求路径**：
+  - 上架：`/admin/room_type/{roomTypeId}/enable/{currentUserName}`
+  - 下架：`/admin/room_type/{roomTypeId}/disable/{currentUserName}`
+- **核心逻辑**：**级联操作**。下架房型时，会自动遍历该房型下的所有物理房间并将其一并下架；上架时不作级联限制。
+
+### 3.3 物理房间管理接口
+
+#### 3.3.1 新增房间
+
+- **接口描述**：在指定房型下新增一个物理房间。
+- **请求方式**：`POST`
+- **请求路径**：`/admin/room/add/{currentUserName}`
+- **请求参数**：`AdminRoomAddDto`
+- **核心逻辑**：校验房间号唯一性；校验关联的房型是否存在。
+
+#### 3.3.2 修改房间(局部更新)
+
+- **接口描述**：修改物理房间的房号或所属房型。
+- **请求方式**：`POST`
+- **请求路径**：`/admin/room/{roomId}/update/{currentUserName}`
+- **请求参数**：`AdminRoomUpdateDto`
+- **核心逻辑**：若修改了房号，需校验新房号是否与其他房间冲突。
+
+#### 3.3.3 上架 / 下架房间
+
+- **接口描述**：改变物理房间的可预订状态。
+- **请求方式**：`PUT`
+- **请求路径**：
+  - 上架：`/admin/room/{roomId}/enable/{currentUserName}`
+  - 下架：`/admin/room/{roomId}/disable/{currentUserName}`
+- **核心逻辑**：**联动操作**。上架物理房间时，如果其关联的房型是下架状态，系统会自动将该房型也上架，防止出现“幽灵房间”。
+
+### 3.4 数据结构定义(Admin DTOs)
+
+- **`AdminBookingDto` (订单详情)**
+
+  | 字段名 | 数据类型 | 说明 |
+  | :--- | :--- | :--- |
+  | `bookingId` | Long | 订单 ID |
+  | `userName` | String | 下单用户的账号 |
+  | `userLastName` | String | 用户姓氏（脱敏用） |
+  | `userEmail` | String | 用户邮箱 |
+  | `roomDto` | Object | 嵌套的房间信息 (`AdminRoomDto`) |
+  | `checkInDate` / `checkOutDate` | LocalDate | 入住/退房日期 |
+  | `totalPrice` | BigDecimal | 订单总价 |
+  | `status` | Enum | 订单状态 |
+  | `roomTypeSnapshot` | String | 快照：房型名 |
+  | `roomPriceSnapshot`| BigDecimal | 快照：单价 |
+
+- **`AdminRoomDto` (物理房间)**
+
+  | 字段名 | 数据类型 | 说明 |
+  | :--- | :--- | :--- |
+  | `id` | Long | 房间 ID |
+  | `roomNum` | String | 物理房间号 |
+  | `roomTypeDto` | Object | 嵌套的房型信息 (`AdminRoomTypeDto`) |
+  | `isAvailable` | Boolean | 是否上架 |
+
+- **`AdminRoomTypeDto` (房型)**
+
+  | 字段名 | 数据类型 | 说明 |
+  | :--- | :--- | :--- |
+  | `id` | Long | 房型 ID |
+  | `roomType` | String | 房型名称 |
+  | `price` | BigDecimal | 基础价格 |
+  | `description` | String | 描述 |
+  | `photo` | String | 房型图片（Base64 编码） |
+  | `totalGuests` | Integer | 最大容纳人数 |
+  | `isAvailable` | Boolean | 是否上架 |
+
+- **`AdminRoomTypeAddDto` (新增房型入参)**
+
+  | 字段名 | 数据类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `roomType` | String | 是 | 房型名称（全局唯一） |
+  | `price` | BigDecimal | 是 | 基础价格 |
+  | `description` | String | 否 | 营销描述文本 |
+  | `photo` | MultipartFile | 否 | 房型展示图片文件（form-data 上传） |
+  | `totalGuests` | Integer | 是 | 最大容纳人数 |
+
+- **`AdminRoomTypeUpdateDto` (修改房型入参)**
+
+  | 字段名 | 数据类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `price` | BigDecimal | 否 | 基础价格（不传则不更新） |
+  | `description` | String | 否 | 营销描述文本（不传则不更新） |
+  | `photo` | MultipartFile | 否 | 房型展示图片文件（不传则不更新原图） |
+  | `totalGuests` | Integer | 否 | 最大容纳人数（不传则不更新） |
+
+- **`AdminRoomAddDto` (新增物理房间入参)**
+
+  | 字段名 | 数据类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `roomNum` | String | 是 | 物理房间号（如 101，全局唯一） |
+  | `roomType` | String | 是 | 关联的房型名称（必须已存在） |
+
+- **`AdminRoomUpdateDto` (修改物理房间入参)**
+
+  | 字段名 | 数据类型 | 必填 | 说明 |
+  | :--- | :--- | :--- | :--- |
+  | `roomNum` | String | 否 | 新物理房间号（不传则不更新；传了需保证唯一） |
+  | `roomType` | String | 否 | 修改关联的房型名称（不传则不更新） |
 
 ---
 
@@ -282,7 +567,7 @@ DTO 分类与职责划分：系统将 DTO 分为两大类，严格遵循职责�
 - **场景痛点**：普通用户 A 通过抓包或猜测，修改了请求 URL 中的 `bookingId`，试图查询或取消用户 B 的订单。
 - **解决方案**：系统在 Service 层实现了严格的数据归属校验。
   - 取消订单或查询订单时，系统不信任前端传来的任何身份参数，而是直接从 JWT Token 中提取当前登录人的 `username`。
-  - 在数据库中比对 `订单.user_id` 与 `当前用户.id`。若不一致，直接抛出 `UnauthorizedAccessException`（403 拒绝访问），从物理层面切断了越权操作的可能。
+  - 在数据库中比对 `订单.user_id` 与 `当前用户.id`。若不一致，直接抛出（403 拒绝访问），从物理层面切断了越权操作的可能。
 
 ### 3. 业务防超卖与并发控制 (Concurrency Control)
 - **场景痛点**：节假日抢房场景下，多个线程同时查询到某房间为空闲状态，随后同时发起预订，导致同一间房被重复售卖（超卖）。
@@ -306,7 +591,7 @@ DTO 分类与职责划分：系统将 DTO 分为两大类，严格遵循职责�
 ### 1. 全局异常拦截与统一响应 (Global Exception Handling)
 - **场景痛点**：如果遇到空指针、参数错误或业务校验失败，系统默认会将 Java 堆栈直接吐给前端（HTTP 500），既暴露了代码结构，又严重影响用户体验。
 - **解决方案**：系统基于 `@RestControllerAdvice` 实现了**全局异常处理机制**。
-  - 针对业务异常（如 `DateInvalidException`、`RoomNotFoundException`），统一捕获并封装为友好的 JSON 格式（包含 code、message 等），返回 HTTP 4xx 状态码。
+  - 针对业务异常，统一捕获并封装为友好的 JSON 格式（包含 code、message 等），返回 HTTP 4xx 状态码。
   - 针对系统级未知异常（如数据库宕机），在拦截后返回统一的“系统繁忙”提示，并在后台打印完整堆栈，做到“**前端友好，后端可查**”。
 
 ### 2. 优雅降级与故障隔离 (Graceful Degradation)
