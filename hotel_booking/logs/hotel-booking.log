@@ -556,3 +556,136 @@ org.springframework.web.HttpRequestMethodNotSupportedException: Request method '
 2026-11-05T15:45:21.337+08:00  INFO 8548 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
 2026-11-05T15:45:21.357+08:00  INFO 8548 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
 2026-11-05T15:45:21.362+08:00  INFO 8548 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-07T15:55:59.657+08:00  INFO 24760 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 24760 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-07T15:55:59.662+08:00 DEBUG 24760 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-07T15:55:59.663+08:00  INFO 24760 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-07T15:56:01.052+08:00  INFO 24760 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-07T15:56:01.139+08:00  INFO 24760 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 75 ms. Found 5 JPA repository interfaces.
+2026-11-07T15:56:02.209+08:00  INFO 24760 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-07T15:56:02.244+08:00  INFO 24760 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-07T15:56:02.245+08:00  INFO 24760 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-07T15:56:02.327+08:00  INFO 24760 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2584 ms
+2026-11-07T15:56:02.551+08:00  INFO 24760 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-07T15:56:02.656+08:00  INFO 24760 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-07T15:56:03.433+08:00  INFO 24760 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-07T15:56:03.484+08:00  INFO 24760 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-07T15:56:04.004+08:00  INFO 24760 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1f4dd016
+2026-11-07T15:56:04.007+08:00  INFO 24760 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-07T15:56:04.065+08:00  WARN 24760 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-07T15:56:04.085+08:00  INFO 24760 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-07T15:56:05.539+08:00  INFO 24760 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-07T15:56:05.674+08:00  INFO 24760 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-07T15:56:05.765+08:00  INFO 24760 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-07T15:56:06.025+08:00 DEBUG 24760 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-07T15:56:06.962+08:00  WARN 24760 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-07T15:56:07.089+08:00  INFO 24760 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-07T15:56:07.090+08:00  WARN 24760 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-07T15:56:07.677+08:00  INFO 24760 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-07T15:56:07.682+08:00  INFO 24760 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 9.179 seconds (process running for 10.726)
+2026-11-07T15:57:19.280+08:00  INFO 24760 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-07T15:57:19.285+08:00  INFO 24760 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-07T15:57:19.289+08:00  INFO 24760 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-07T15:57:19.291+08:00  INFO 24760 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-07T15:57:19.298+08:00  INFO 24760 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-07T15:57:42.791+08:00  INFO 16508 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 16508 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-07T15:57:42.796+08:00 DEBUG 16508 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-07T15:57:42.797+08:00  INFO 16508 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-07T15:57:43.835+08:00  INFO 16508 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-07T15:57:43.926+08:00  INFO 16508 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 74 ms. Found 5 JPA repository interfaces.
+2026-11-07T15:57:44.611+08:00  INFO 16508 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-07T15:57:44.633+08:00  INFO 16508 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-07T15:57:44.634+08:00  INFO 16508 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-07T15:57:44.701+08:00  INFO 16508 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1852 ms
+2026-11-07T15:57:44.898+08:00  INFO 16508 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-07T15:57:45.003+08:00  INFO 16508 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-07T15:57:45.658+08:00  INFO 16508 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-07T15:57:45.710+08:00  INFO 16508 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-07T15:57:46.228+08:00  INFO 16508 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5724c7da
+2026-11-07T15:57:46.230+08:00  INFO 16508 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-07T15:57:46.291+08:00  WARN 16508 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-07T15:57:46.314+08:00  INFO 16508 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-07T15:57:48.618+08:00  INFO 16508 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-07T15:57:48.743+08:00  INFO 16508 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-07T15:57:48.856+08:00  INFO 16508 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-07T15:57:49.307+08:00 DEBUG 16508 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-07T15:57:50.157+08:00  WARN 16508 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-07T15:57:50.279+08:00  INFO 16508 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-07T15:57:50.280+08:00  WARN 16508 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-07T15:57:50.911+08:00  INFO 16508 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-07T15:57:50.917+08:00  INFO 16508 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 8.816 seconds (process running for 9.756)
+2026-11-07T15:58:08.761+08:00  INFO 16508 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-07T15:58:08.761+08:00  INFO 16508 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-07T15:58:08.762+08:00  INFO 16508 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-07T15:59:11.905+08:00  INFO 16508 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-07T15:59:11.910+08:00  INFO 16508 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-07T15:59:11.914+08:00  INFO 16508 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-07T15:59:11.917+08:00  INFO 16508 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-07T15:59:11.926+08:00  INFO 16508 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-07T16:48:39.430+08:00  INFO 12932 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 12932 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-07T16:48:39.433+08:00 DEBUG 12932 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-07T16:48:39.434+08:00  INFO 12932 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-07T16:48:40.298+08:00  INFO 12932 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-07T16:48:40.382+08:00  INFO 12932 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 68 ms. Found 5 JPA repository interfaces.
+2026-11-07T16:48:41.027+08:00  INFO 12932 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-07T16:48:41.052+08:00  INFO 12932 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-07T16:48:41.053+08:00  INFO 12932 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-07T16:48:41.114+08:00  INFO 12932 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1623 ms
+2026-11-07T16:48:41.287+08:00  INFO 12932 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-07T16:48:41.396+08:00  INFO 12932 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-07T16:48:42.044+08:00  INFO 12932 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-07T16:48:42.084+08:00  INFO 12932 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-07T16:48:42.558+08:00  INFO 12932 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@362cf66
+2026-11-07T16:48:42.560+08:00  INFO 12932 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-07T16:48:42.625+08:00  WARN 12932 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-07T16:48:42.644+08:00  INFO 12932 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-07T16:48:44.061+08:00  INFO 12932 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-07T16:48:44.197+08:00  INFO 12932 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-07T16:48:44.276+08:00  INFO 12932 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-07T16:48:44.599+08:00 DEBUG 12932 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-07T16:48:45.333+08:00  WARN 12932 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-07T16:48:45.429+08:00  INFO 12932 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-07T16:48:45.429+08:00  WARN 12932 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-07T16:48:46.034+08:00  INFO 12932 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-07T16:48:46.039+08:00  INFO 12932 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 7.241 seconds (process running for 8.127)
+2026-11-07T16:48:51.685+08:00  INFO 12932 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-07T16:48:51.685+08:00  INFO 12932 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-07T16:48:51.686+08:00  INFO 12932 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-07T16:48:52.146+08:00  INFO 12932 --- [hotel_booking] [http-nio-9192-exec-1] c.h.controller.AuthController            : 管理员登录成功: username=admin1, role=ADMIN
+2026-11-07T16:49:15.022+08:00  INFO 12932 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-07T16:49:15.027+08:00  INFO 12932 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-07T16:49:15.037+08:00  INFO 12932 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-07T16:49:15.040+08:00  INFO 12932 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-07T16:49:15.046+08:00  INFO 12932 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

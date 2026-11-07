@@ -4,6 +4,7 @@ import com.hotel_booking.dto.admin.*;
 import com.hotel_booking.service.IAdminService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,6 +12,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/admin")
+@PreAuthorize("hasRole('ADMIN')") // 整个类都需要 ADMIN 权限
 public class AdminController {
 
     private final IAdminService adminService;
