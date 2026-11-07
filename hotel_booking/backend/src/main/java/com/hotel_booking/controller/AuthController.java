@@ -1,5 +1,6 @@
 package com.hotel_booking.controller;
 
+import com.hotel_booking.dto.JwtResponse;
 import com.hotel_booking.dto.LoginRequest;
 import com.hotel_booking.security.jwt.JwtUtils;
 import jakarta.validation.Valid;
@@ -13,7 +14,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
@@ -90,16 +90,16 @@ public class AuthController {
 
     // --- 辅助方法，减少重复代码 ---
 
-    private ResponseEntity<Map<String, String>> buildSuccessResponse(String jwt) {
-        Map<String, String> response = new HashMap<>();
-        response.put("message", "Login Successful");
-        response.put("token", jwt);
+    private ResponseEntity<JwtResponse> buildSuccessResponse(String jwt) {
+        JwtResponse response = new JwtResponse();
+        response.setMessage("Login Successful");
+        response.setToken(jwt);
         return ResponseEntity.ok(response);
     }
 
-    private ResponseEntity<Map<String, String>> buildErrorResponse(HttpStatus status, String message) {
-        Map<String, String> response = new HashMap<>();
-        response.put("error", message);
+    private ResponseEntity<JwtResponse> buildErrorResponse(HttpStatus status, String message) {
+        JwtResponse response = new JwtResponse();
+        response.setMessage("error: " + message);
         return ResponseEntity.status(status).body(response);
     }
 }
