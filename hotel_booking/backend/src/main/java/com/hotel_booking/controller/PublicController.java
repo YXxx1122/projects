@@ -1,6 +1,6 @@
 package com.hotel_booking.controller;
 
-import com.hotel_booking.dto.PublicRoomTypeDto;
+import com.hotel_booking.dto.PublicRoomTypeCheckResponse;
 import com.hotel_booking.service.IPublicService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +18,7 @@ public class PublicController {
     private final IPublicService publicService;
 
     @GetMapping("/room_types")
-    public ResponseEntity<List<PublicRoomTypeDto>> getRoomTypes() {
+    public ResponseEntity<List<PublicRoomTypeCheckResponse>> getRoomTypes() {
         return ResponseEntity.ok(publicService.getRoomTypes());
     }
 }

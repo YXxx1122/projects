@@ -10,7 +10,7 @@ import java.math.BigDecimal;
  * 不可变字段 roomType 已被剔除；支持局部更新（传了才改）
  */
 @Data
-public class AdminRoomTypeUpdateDto {
+public class AdminRoomTypeUpdateRequest {
     private BigDecimal price;
     private String description;
     private MultipartFile photo;

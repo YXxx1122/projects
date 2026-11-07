@@ -21,9 +21,9 @@ public class AdminController {
      * 查看全站所有订单
      */
     @GetMapping("/all_bookings/{currentUserName}")
-    public ResponseEntity<List<AdminBookingDto>> getAllBookings(
+    public ResponseEntity<List<AdminBookingCheckResponse>> getAllBookings(
             @PathVariable String currentUserName) {
-        List<AdminBookingDto> bookings = adminService.getAllBookings(currentUserName);
+        List<AdminBookingCheckResponse> bookings = adminService.getAllBookings(currentUserName);
         return ResponseEntity.ok(bookings);
     }
 
@@ -33,9 +33,9 @@ public class AdminController {
      * 获取所有房型（包含已下架）
      */
     @GetMapping("/all_room_types/{currentUserName}")
-    public ResponseEntity<List<AdminRoomTypeDto>> getAllRoomTypes(
+    public ResponseEntity<List<AdminRoomTypeCheckResponse>> getAllRoomTypes(
             @PathVariable String currentUserName) {
-        List<AdminRoomTypeDto> roomTypes = adminService.getAllRoomTypes(currentUserName);
+        List<AdminRoomTypeCheckResponse> roomTypes = adminService.getAllRoomTypes(currentUserName);
         return ResponseEntity.ok(roomTypes);
     }
 
@@ -45,7 +45,7 @@ public class AdminController {
     @PostMapping("/room_type/add/{currentUserName}")
     public ResponseEntity<String> addRoomType(
             @PathVariable String currentUserName,
-            AdminRoomTypeAddDto dto) {
+            AdminRoomTypeAddRequest dto) {
         adminService.addRoomType(currentUserName, dto);
         return ResponseEntity.ok("RoomType added successfully.");
     }
@@ -57,7 +57,7 @@ public class AdminController {
     public ResponseEntity<String> updateRoomType(
             @PathVariable String currentUserName,
             @PathVariable Long roomTypeId,
-            AdminRoomTypeUpdateDto dto) {
+            AdminRoomTypeUpdateRequest dto) {
         adminService.updateRoomType(currentUserName, roomTypeId, dto);
         return ResponseEntity.ok("RoomType updated successfully.");
     }
@@ -90,9 +90,9 @@ public class AdminController {
      * 获取所有物理房间（包含已下架）
      */
     @GetMapping("/all_rooms/{currentUserName}")
-    public ResponseEntity<List<AdminRoomDto>> getAllRooms(
+    public ResponseEntity<List<AdminRoomCheckResponse>> getAllRooms(
             @PathVariable String currentUserName) {
-        List<AdminRoomDto> rooms = adminService.getAllRooms(currentUserName);
+        List<AdminRoomCheckResponse> rooms = adminService.getAllRooms(currentUserName);
         return ResponseEntity.ok(rooms);
     }
 
@@ -102,7 +102,7 @@ public class AdminController {
     @PostMapping("/room/add/{currentUserName}")
     public ResponseEntity<String> addRoom(
             @PathVariable String currentUserName,
-            AdminRoomAddDto dto) {
+            AdminRoomAddRequest dto) {
         adminService.addRoom(currentUserName, dto);
         return ResponseEntity.ok("Room added successfully.");
     }
@@ -114,7 +114,7 @@ public class AdminController {
     public ResponseEntity<String> updateRoom(
             @PathVariable String currentUserName,
             @PathVariable Long roomId,
-            AdminRoomUpdateDto dto) {
+            AdminRoomUpdateRequest dto) {
         adminService.updateRoom(currentUserName, roomId, dto);
         return ResponseEntity.ok("Room updated successfully.");
     }

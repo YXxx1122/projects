@@ -11,7 +11,7 @@ import java.time.LocalDate;
  * 包含用户脱敏信息与房间详情，以及下单时的快照
  */
 @Data
-public class AdminBookingDto {
+public class AdminBookingCheckResponse {
     private Long bookingId;
 
     // User 信息进行部分隐藏与脱敏
@@ -20,7 +20,7 @@ public class AdminBookingDto {
     private String userEmail;
 
     // 嵌套房间信息
-    private AdminRoomDto roomDto;
+    private AdminRoomCheckResponse roomDto;
 
     private LocalDate checkInDate;
     private LocalDate checkOutDate;

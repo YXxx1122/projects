@@ -5,23 +5,23 @@ import com.hotel_booking.dto.admin.*;
 import java.util.List;
 
 public interface IAdminService {
-    List<AdminBookingDto> getAllBookings(String userName);
+    List<AdminBookingCheckResponse> getAllBookings(String userName);
 
-    List<AdminRoomTypeDto> getAllRoomTypes(String userName);
+    List<AdminRoomTypeCheckResponse> getAllRoomTypes(String userName);
 
-    List<AdminRoomDto> getAllRooms(String userName);
+    List<AdminRoomCheckResponse> getAllRooms(String userName);
 
     void disableRoom(String userName, Long roomId);
 
     void disableRoomType(String userName, Long roomTypeId);
 
-    void updateRoomType(String userName, Long roomTypeId, AdminRoomTypeUpdateDto dto);
+    void updateRoomType(String userName, Long roomTypeId, AdminRoomTypeUpdateRequest dto);
 
-    void updateRoom(String userName, Long roomId, AdminRoomUpdateDto dto);
+    void updateRoom(String userName, Long roomId, AdminRoomUpdateRequest dto);
 
-    void addRoomType(String userName, AdminRoomTypeAddDto dto);
+    void addRoomType(String userName, AdminRoomTypeAddRequest dto);
 
-    void addRoom(String userName, AdminRoomAddDto dto);
+    void addRoom(String userName, AdminRoomAddRequest dto);
 
     void enableRoom(String userName, Long roomId);
 

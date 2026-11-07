@@ -8,7 +8,7 @@ import java.math.BigDecimal;
  * 用于向前端隔离暴露 Entity，仅提供展示所需的必要字段
  */
 @Data
-public class PublicRoomTypeDto {
+public class PublicRoomTypeCheckResponse {
 
     private String roomType;
 

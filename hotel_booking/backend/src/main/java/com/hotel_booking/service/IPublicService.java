@@ -1,9 +1,9 @@
 package com.hotel_booking.service;
 
-import com.hotel_booking.dto.PublicRoomTypeDto;
+import com.hotel_booking.dto.PublicRoomTypeCheckResponse;
 
 import java.util.List;
 
 public interface IPublicService {
-    List<PublicRoomTypeDto> getRoomTypes();
+    List<PublicRoomTypeCheckResponse> getRoomTypes();
 }

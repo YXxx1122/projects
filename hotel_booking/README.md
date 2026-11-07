@@ -2,7 +2,7 @@
 
 <!-- 写完整个项目之后回来改 -->
 
-项目定位：基于 Spring Boot 3 与 React 构建的前后端分离式酒店预订平台。
+项目定位：基于 Spring Boot 4.1.1 与 React 构建的前后端分离式酒店预订平台。
 
 现有核心功能：
 - 公共浏览：查询所有上架的房型及详情（支持图片 Base64 渲染）。
@@ -20,7 +20,7 @@
 1. 后端 (Backend)
 
 - 核心语言：Java 17
-- 核心框架：Spring Boot 3.x, Spring Web (RESTful API)
+- 核心框架：Spring Boot 4.1.1, Spring Web (RESTful API)
 - 数据持久：Spring Data JPA, Hibernate (实现对象关系映射与防 N+1 优化)
 - 数据库：MySQL 8.0 (设计快照机制与软删除逻辑)
 - 辅助工具：Lombok (简化样板代码), SLF4J (统一日志监控)
@@ -211,7 +211,7 @@
 
 - **成功响应 (`200 OK`)**
 
-  返回一个 JSON 数组，数组元素为 `PublicRoomTypeDto` 对象。
+  返回一个 JSON 数组，数组元素为 `PublicRoomTypeCheckResponse` 对象。
 
   ```json
   [
@@ -230,7 +230,7 @@
 
 **6. 数据结构定义(DTO)**
 
-- **`PublicRoomTypeDto`(响应出参对象)**
+- **`PublicRoomTypeCheckResponse`(响应出参对象)**
 
   用于向前端隔离暴露 Entity，仅提供展示所需的必要字段。
 
@@ -269,7 +269,7 @@
   | `currentUserName` | String | 是 | 当前登录用户的账号 |
 
 - **请求体 - Form Data 或 JSON**：
-  参考下方 `UserBookingRequestDto` 数据结构定义。
+  参考下方 `UserBookRoomRequest` 数据结构定义。
 
 **5. 响应结果**
 
@@ -286,7 +286,7 @@
 
 **6. 数据结构定义(DTO)**
 
-- **`UserBookingRequestDto`(入参对象)**
+- **`UserBookRoomRequest`(入参对象)**
 
   | 字段名 | 数据类型 | 必填 | 说明 |
   | :--- | :--- | :--- | :--- |
@@ -324,9 +324,9 @@
 
 **5. 响应结果**
 
-- **成功响应(`200 OK`)**
+- **成功响应 (`200 OK`)**
 
-  返回一个 JSON 数组，数组元素为 `UserBookingDto` 对象。
+  返回一个 JSON 数组，数组元素为 `UserBookingCheckResponse` 对象。
   
   ```json
   [
@@ -343,7 +343,7 @@
 
 **6. 数据结构定义(DTO)**
 
-- **`UserBookingDto`(响应出参对象)**
+- **`UserBookingCheckResponse`(响应出参对象)**
 
   | 字段名 | 数据类型 | 必填 | 说明 |
   | :--- | :--- | :--- | :--- |
@@ -430,7 +430,7 @@
 - **接口描述**：创建一个新的房型。图片使用 `form-data` 文件流上传。
 - **请求方式**：`POST`
 - **请求路径**：`/admin/room_type/add/{currentUserName}`
-- **请求参数**：`AdminRoomTypeAddDto` (Form-Data)
+- **请求参数**：`AdminRoomTypeAddRequest` (Form-Data)
 - **核心逻辑**：校验房型名称唯一性，调用 `Utils` 将 MultipartFile 转为 Blob 存入数据库。
 
 #### 3.2.2 修改房型 (局部更新)
@@ -438,7 +438,7 @@
 - **接口描述**：修改房型属性。**采用局部更新策略，只有传入的非空字段才会被覆盖**。
 - **请求方式**：`POST`
 - **请求路径**：`/admin/room_type/{roomTypeId}/update/{currentUserName}`
-- **请求参数**：`AdminRoomTypeUpdateDto` (Form-Data)
+- **请求参数**：`AdminRoomTypeUpdateRequest` (Form-Data)
 - **核心逻辑**：使用 `StringUtils.hasText()` 防止前端传空字符串覆盖原描述；只有上传了新图片才会覆盖原 Blob。
 
 #### 3.2.3 上架 / 下架房型
@@ -457,7 +457,7 @@
 - **接口描述**：在指定房型下新增一个物理房间。
 - **请求方式**：`POST`
 - **请求路径**：`/admin/room/add/{currentUserName}`
-- **请求参数**：`AdminRoomAddDto`
+- **请求参数**：`AdminRoomAddRequest`
 - **核心逻辑**：校验房间号唯一性；校验关联的房型是否存在。
 
 #### 3.3.2 修改房间(局部更新)
@@ -465,7 +465,7 @@
 - **接口描述**：修改物理房间的房号或所属房型。
 - **请求方式**：`POST`
 - **请求路径**：`/admin/room/{roomId}/update/{currentUserName}`
-- **请求参数**：`AdminRoomUpdateDto`
+- **请求参数**：`AdminRoomUpdateRequest`
 - **核心逻辑**：若修改了房号，需校验新房号是否与其他房间冲突。
 
 #### 3.3.3 上架 / 下架房间
@@ -479,7 +479,7 @@
 
 ### 3.4 数据结构定义(Admin DTOs)
 
-- **`AdminBookingDto` (订单详情)**
+- **`AdminBookingCheckResponse` (订单详情)**
 
   | 字段名 | 数据类型 | 说明 |
   | :--- | :--- | :--- |
@@ -487,23 +487,23 @@
   | `userName` | String | 下单用户的账号 |
   | `userLastName` | String | 用户姓氏（脱敏用） |
   | `userEmail` | String | 用户邮箱 |
-  | `roomDto` | Object | 嵌套的房间信息 (`AdminRoomDto`) |
+  | `roomDto` | Object | 嵌套的房间信息 (`AdminRoomCheckResponse`) |
   | `checkInDate` / `checkOutDate` | LocalDate | 入住/退房日期 |
   | `totalPrice` | BigDecimal | 订单总价 |
   | `status` | Enum | 订单状态 |
   | `roomTypeSnapshot` | String | 快照：房型名 |
   | `roomPriceSnapshot`| BigDecimal | 快照：单价 |
 
-- **`AdminRoomDto` (物理房间)**
+- **`AdminRoomCheckResponse` (物理房间)**
 
   | 字段名 | 数据类型 | 说明 |
   | :--- | :--- | :--- |
   | `id` | Long | 房间 ID |
   | `roomNum` | String | 物理房间号 |
-  | `roomTypeDto` | Object | 嵌套的房型信息 (`AdminRoomTypeDto`) |
+  | `roomTypeDto` | Object | 嵌套的房型信息 (`AdminRoomTypeCheckResponse`) |
   | `isAvailable` | Boolean | 是否上架 |
 
-- **`AdminRoomTypeDto` (房型)**
+- **`AdminRoomTypeCheckResponse` (房型)**
 
   | 字段名 | 数据类型 | 说明 |
   | :--- | :--- | :--- |
@@ -515,7 +515,7 @@
   | `totalGuests` | Integer | 最大容纳人数 |
   | `isAvailable` | Boolean | 是否上架 |
 
-- **`AdminRoomTypeAddDto` (新增房型入参)**
+- **`AdminRoomTypeAddRequest` (新增房型入参)**
 
   | 字段名 | 数据类型 | 必填 | 说明 |
   | :--- | :--- | :--- | :--- |
@@ -525,7 +525,7 @@
   | `photo` | MultipartFile | 否 | 房型展示图片文件（form-data 上传） |
   | `totalGuests` | Integer | 是 | 最大容纳人数 |
 
-- **`AdminRoomTypeUpdateDto` (修改房型入参)**
+- **`AdminRoomTypeUpdateRequest` (修改房型入参)**
 
   | 字段名 | 数据类型 | 必填 | 说明 |
   | :--- | :--- | :--- | :--- |
@@ -534,14 +534,14 @@
   | `photo` | MultipartFile | 否 | 房型展示图片文件（不传则不更新原图） |
   | `totalGuests` | Integer | 否 | 最大容纳人数（不传则不更新） |
 
-- **`AdminRoomAddDto` (新增物理房间入参)**
+- **`AdminRoomAddRequest` (新增物理房间入参)**
 
   | 字段名 | 数据类型 | 必填 | 说明 |
   | :--- | :--- | :--- | :--- |
   | `roomNum` | String | 是 | 物理房间号（如 101，全局唯一） |
   | `roomType` | String | 是 | 关联的房型名称（必须已存在） |
 
-- **`AdminRoomUpdateDto` (修改物理房间入参)**
+- **`AdminRoomUpdateRequest` (修改物理房间入参)**
 
   | 字段名 | 数据类型 | 必填 | 说明 |
   | :--- | :--- | :--- | :--- |

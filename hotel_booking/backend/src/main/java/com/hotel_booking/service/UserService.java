@@ -1,7 +1,7 @@
 package com.hotel_booking.service;
 
-import com.hotel_booking.dto.user.UserBookingDto;
-import com.hotel_booking.dto.user.UserBookingRequestDto;
+import com.hotel_booking.dto.user.UserBookingCheckResponse;
+import com.hotel_booking.dto.user.UserBookRoomRequest;
 import com.hotel_booking.model.*;
 import com.hotel_booking.repository.BookingRepository;
 import com.hotel_booking.repository.RoomTypeRepository;
@@ -29,7 +29,7 @@ public class UserService implements IUserService {
     // ==================== 接口实现 ====================
 
     @Override
-    public List<UserBookingDto> getMyBookings(String userName) {
+    public List<UserBookingCheckResponse> getMyBookings(String userName) {
         // 1. 先根据 userName 查出对应的 User 实体
         User user = getUserOrThrow(userName);
 
@@ -44,7 +44,7 @@ public class UserService implements IUserService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void bookRoom(String userName, UserBookingRequestDto requestDto) {
+    public void bookRoom(String userName, UserBookRoomRequest requestDto) {
         // 1. 查找用户
         User user = getUserOrThrow(userName);
 
@@ -150,8 +150,8 @@ public class UserService implements IUserService {
                 .orElseThrow(() -> new RuntimeException("User does not exist or login expired."));
     }
 
-    private UserBookingDto convertToUserBookingDto(Booking booking) {
-        UserBookingDto dto = new UserBookingDto();
+    private UserBookingCheckResponse convertToUserBookingDto(Booking booking) {
+        UserBookingCheckResponse dto = new UserBookingCheckResponse();
         dto.setId(booking.getBookingId()); // 加上 ID 方便前端取消订单
         dto.setCheckInDate(booking.getCheckInDate());
         dto.setCheckOutDate(booking.getCheckOutDate());

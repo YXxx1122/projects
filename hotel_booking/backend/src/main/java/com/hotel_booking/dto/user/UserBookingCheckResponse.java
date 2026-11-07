@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Data
-public class UserBookingDto {
+public class UserBookingCheckResponse {
     private Long id;
     private LocalDate checkInDate;
     private LocalDate checkOutDate;

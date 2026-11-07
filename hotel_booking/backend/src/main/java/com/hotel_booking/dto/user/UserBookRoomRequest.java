@@ -11,7 +11,7 @@ import java.time.LocalDate;
  * 用户预订房间的入参 DTO
  */
 @Data
-public class UserBookingRequestDto {
+public class UserBookRoomRequest {
 
     @NotBlank(message = "roomType cannot be blank")
     private String roomType;

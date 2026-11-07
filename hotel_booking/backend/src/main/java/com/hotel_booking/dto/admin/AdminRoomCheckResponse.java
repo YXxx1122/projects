@@ -7,9 +7,9 @@ import lombok.Data;
  * 嵌套了房型信息，且包含下架状态（isAvailable）
  */
 @Data
-public class AdminRoomDto {
+public class AdminRoomCheckResponse {
     private Long id;
     private String roomNum;
-    private AdminRoomTypeDto roomTypeDto;
+    private AdminRoomTypeCheckResponse roomTypeDto;
     private Boolean isAvailable;
 }

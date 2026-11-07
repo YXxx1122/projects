@@ -1,7 +1,7 @@
 package com.hotel_booking.controller;
 
-import com.hotel_booking.dto.user.UserBookingDto;
-import com.hotel_booking.dto.user.UserBookingRequestDto;
+import com.hotel_booking.dto.user.UserBookingCheckResponse;
+import com.hotel_booking.dto.user.UserBookRoomRequest;
 import com.hotel_booking.service.IUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,9 +21,9 @@ public class UserController {
      * 1. 获取当前用户的所有订单
      */
     @GetMapping("/my_bookings/{currentUserName}")
-    public ResponseEntity<List<UserBookingDto>> getMyBookings(
+    public ResponseEntity<List<UserBookingCheckResponse>> getMyBookings(
             @PathVariable String currentUserName) {
-        List<UserBookingDto> bookings = userService.getMyBookings(currentUserName);
+        List<UserBookingCheckResponse> bookings = userService.getMyBookings(currentUserName);
         return ResponseEntity.ok(bookings);
     }
 
@@ -34,7 +34,7 @@ public class UserController {
     @PostMapping("/book_room/{currentUserName}")
     public ResponseEntity<String> bookRoom(
             @PathVariable String currentUserName,
-            @Valid UserBookingRequestDto requestDto) {
+            @Valid UserBookRoomRequest requestDto) {
 
         userService.bookRoom(currentUserName, requestDto);
         return ResponseEntity.ok("booking processed successfully");

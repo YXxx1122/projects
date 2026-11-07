@@ -1,6 +1,6 @@
 package com.hotel_booking.service;
 
-import com.hotel_booking.dto.PublicRoomTypeDto;
+import com.hotel_booking.dto.PublicRoomTypeCheckResponse;
 import com.hotel_booking.model.RoomType;
 import com.hotel_booking.repository.RoomTypeRepository;
 import com.hotel_booking.utils.Utils;
@@ -19,14 +19,14 @@ public class PublicService implements IPublicService {
     private final RoomTypeRepository roomTypeRepository;
 
     @Override
-    public List<PublicRoomTypeDto> getRoomTypes() {
+    public List<PublicRoomTypeCheckResponse> getRoomTypes() {
         return roomTypeRepository.findByIsAvailableTrue().stream()
                 .map(this::convertToPublicRoomTypeDto)
                 .collect(Collectors.toList());
     }
 
-    private PublicRoomTypeDto convertToPublicRoomTypeDto(RoomType roomType) {
-        PublicRoomTypeDto dto = new PublicRoomTypeDto();
+    private PublicRoomTypeCheckResponse convertToPublicRoomTypeDto(RoomType roomType) {
+        PublicRoomTypeCheckResponse dto = new PublicRoomTypeCheckResponse();
         dto.setRoomType(roomType.getRoomType());
         dto.setPrice(roomType.getPrice());
         dto.setDescription(roomType.getDescription());

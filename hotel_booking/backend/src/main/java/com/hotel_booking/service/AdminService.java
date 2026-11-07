@@ -1,7 +1,6 @@
 package com.hotel_booking.service;
 
 import com.hotel_booking.dto.admin.*;
-import com.hotel_booking.exception.*;
 import com.hotel_booking.model.Admin;
 import com.hotel_booking.model.Booking;
 import com.hotel_booking.model.Room;
@@ -32,7 +31,7 @@ public class AdminService implements IAdminService {
     // ==================== 订单管理 ====================
 
     @Override
-    public List<AdminBookingDto> getAllBookings(String userName) {
+    public List<AdminBookingCheckResponse> getAllBookings(String userName) {
         // 校验管理员身份（预留 JWT 拦截位置）
         Admin admin = getAdminOrThrow(userName);
 
@@ -46,7 +45,7 @@ public class AdminService implements IAdminService {
     // ==================== 房型管理 ====================
 
     @Override
-    public List<AdminRoomTypeDto> getAllRoomTypes(String userName) {
+    public List<AdminRoomTypeCheckResponse> getAllRoomTypes(String userName) {
         Admin admin = getAdminOrThrow(userName);
         List<RoomType> roomTypes = roomTypeRepository.findAll();
         return roomTypes.stream()
@@ -56,7 +55,7 @@ public class AdminService implements IAdminService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void addRoomType(String userName, AdminRoomTypeAddDto dto) {
+    public void addRoomType(String userName, AdminRoomTypeAddRequest dto) {
         getAdminOrThrow(userName);
 
         if (roomTypeRepository.findByRoomType(dto.getRoomType()).isPresent()) {
@@ -76,7 +75,7 @@ public class AdminService implements IAdminService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void updateRoomType(String userName, Long roomTypeId, AdminRoomTypeUpdateDto dto) {
+    public void updateRoomType(String userName, Long roomTypeId, AdminRoomTypeUpdateRequest dto) {
         getAdminOrThrow(userName);
 
         RoomType roomType = roomTypeRepository.findById(roomTypeId)
@@ -142,7 +141,7 @@ public class AdminService implements IAdminService {
     // ==================== 物理房间管理 ====================
 
     @Override
-    public List<AdminRoomDto> getAllRooms(String userName) {
+    public List<AdminRoomCheckResponse> getAllRooms(String userName) {
         getAdminOrThrow(userName);
         List<Room> rooms = roomRepository.findAll();
         return rooms.stream()
@@ -152,7 +151,7 @@ public class AdminService implements IAdminService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void addRoom(String userName, AdminRoomAddDto dto) {
+    public void addRoom(String userName, AdminRoomAddRequest dto) {
         getAdminOrThrow(userName);
 
         if (roomRepository.existsByRoomNum(dto.getRoomNum())) {
@@ -172,7 +171,7 @@ public class AdminService implements IAdminService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void updateRoom(String userName, Long roomId, AdminRoomUpdateDto dto) {
+    public void updateRoom(String userName, Long roomId, AdminRoomUpdateRequest dto) {
         getAdminOrThrow(userName);
 
         Room room = roomRepository.findById(roomId)
@@ -241,8 +240,8 @@ public class AdminService implements IAdminService {
                 .orElseThrow(() -> new RuntimeException("admin " + userName + " does not exist or login expired"));
     }
 
-    private AdminBookingDto convertToAdminBookingDto(Booking booking) {
-        AdminBookingDto dto = new AdminBookingDto();
+    private AdminBookingCheckResponse convertToAdminBookingDto(Booking booking) {
+        AdminBookingCheckResponse dto = new AdminBookingCheckResponse();
         dto.setBookingId(booking.getBookingId());
         dto.setUserName(booking.getUser().getUserName());
         dto.setUserLastName(booking.getUser().getLastName());
@@ -257,8 +256,8 @@ public class AdminService implements IAdminService {
         return dto;
     }
 
-    private AdminRoomDto convertToAdminRoomDto(Room room) {
-        AdminRoomDto dto = new AdminRoomDto();
+    private AdminRoomCheckResponse convertToAdminRoomDto(Room room) {
+        AdminRoomCheckResponse dto = new AdminRoomCheckResponse();
         dto.setId(room.getId());
         dto.setRoomNum(room.getRoomNum());
         dto.setIsAvailable(room.getIsAvailable());
@@ -266,8 +265,8 @@ public class AdminService implements IAdminService {
         return dto;
     }
 
-    private AdminRoomTypeDto convertToAdminRoomTypeDto(RoomType roomType) {
-        AdminRoomTypeDto dto = new AdminRoomTypeDto();
+    private AdminRoomTypeCheckResponse convertToAdminRoomTypeDto(RoomType roomType) {
+        AdminRoomTypeCheckResponse dto = new AdminRoomTypeCheckResponse();
         dto.setId(roomType.getId());
         dto.setRoomType(roomType.getRoomType());
         dto.setPrice(roomType.getPrice());
