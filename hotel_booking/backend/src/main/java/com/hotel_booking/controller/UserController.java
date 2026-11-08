@@ -2,10 +2,12 @@ package com.hotel_booking.controller;
 
 import com.hotel_booking.dto.user.UserBookingCheckResponse;
 import com.hotel_booking.dto.user.UserBookRoomRequest;
+import com.hotel_booking.security.user.HotelUserDetails;
 import com.hotel_booking.service.IUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,10 +22,10 @@ public class UserController {
     /**
      * 1. 获取当前用户的所有订单
      */
-    @GetMapping("/my_bookings/{currentUserName}")
+    @GetMapping("/my_bookings")
     public ResponseEntity<List<UserBookingCheckResponse>> getMyBookings(
-            @PathVariable String currentUserName) {
-        List<UserBookingCheckResponse> bookings = userService.getMyBookings(currentUserName);
+            @AuthenticationPrincipal HotelUserDetails userDetails) {
+        List<UserBookingCheckResponse> bookings = userService.getMyBookings(userDetails.getId());
         return ResponseEntity.ok(bookings);
     }
 
@@ -31,24 +33,24 @@ public class UserController {
      * 2. 预订房间
      * 注意：这里使用 @Valid 校验 DTO，但没有 @RequestBody，说明测试阶段支持 form-data 或 param 传参
      */
-    @PostMapping("/book_room/{currentUserName}")
+    @PostMapping("/book_room")
     public ResponseEntity<String> bookRoom(
-            @PathVariable String currentUserName,
+            @AuthenticationPrincipal HotelUserDetails userDetails,
             @Valid UserBookRoomRequest requestDto) {
 
-        userService.bookRoom(currentUserName, requestDto);
+        userService.bookRoom(userDetails.getId(), requestDto);
         return ResponseEntity.ok("booking processed successfully");
     }
 
     /**
      * 3. 取消订单
      */
-    @PutMapping("/cancel_booking/{bookingId}/{currentUserName}")
+    @PutMapping("/cancel_booking/{bookingId}")
     public ResponseEntity<String> cancelBooking(
-            @PathVariable String currentUserName,
+            @AuthenticationPrincipal HotelUserDetails userDetails,
             @PathVariable Long bookingId) {
 
-        userService.cancelBooking(currentUserName, bookingId);
+        userService.cancelBooking(userDetails.getId(), bookingId);
         return ResponseEntity.ok("booking cancelled successfully");
     }
 }

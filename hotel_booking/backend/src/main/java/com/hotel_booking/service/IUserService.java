@@ -7,9 +7,9 @@ import jakarta.validation.Valid;
 import java.util.List;
 
 public interface IUserService {
-    List<UserBookingCheckResponse> getMyBookings(String userName);
+    List<UserBookingCheckResponse> getMyBookings(Long userId);
 
-    void bookRoom(String username, @Valid UserBookRoomRequest requestDto);
+    void bookRoom(Long userId, @Valid UserBookRoomRequest requestDto);
 
-    void cancelBooking(String userName, Long bookingId);
+    void cancelBooking(Long userId, Long bookingId);
 }

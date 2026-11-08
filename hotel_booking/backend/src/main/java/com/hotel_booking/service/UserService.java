@@ -29,14 +29,12 @@ public class UserService implements IUserService {
     // ==================== 接口实现 ====================
 
     @Override
-    public List<UserBookingCheckResponse> getMyBookings(String userName) {
-        // 1. 先根据 userName 查出对应的 User 实体
-        User user = getUserOrThrow(userName);
+    public List<UserBookingCheckResponse> getMyBookings(Long userId) {
 
-        // 2. 根据查出来的 user 的 id，去 Booking 表查订单
-        List<Booking> bookings = bookingRepository.findByUserId(user.getId());
+        // 1. 根据查出来的 user 的 id，去 Booking 表查订单
+        List<Booking> bookings = bookingRepository.findByUserId(userId);
 
-        // 3. 把查出来的 Booking 实体列表，转成 DTO 列表返回
+        // 2. 把查出来的 Booking 实体列表，转成 DTO 列表返回
         return bookings.stream()
                 .map(this::convertToUserBookingDto)
                 .collect(Collectors.toList());
@@ -44,9 +42,9 @@ public class UserService implements IUserService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void bookRoom(String userName, UserBookRoomRequest requestDto) {
-        // 1. 查找用户
-        User user = getUserOrThrow(userName);
+    public void bookRoom(Long userId, UserBookRoomRequest requestDto) {
+        // 1. 查找用户，使用 JPA 代理引用，防止每次都要查出 User 的完整字段
+        User userProxy = userRepository.getReferenceById(userId);
 
         // 2. 验证日期合法性
         validateBookingDates(requestDto.getCheckInDate(), requestDto.getCheckOutDate());
@@ -66,7 +64,7 @@ public class UserService implements IUserService {
         BigDecimal totalPrice = roomType.getPrice().multiply(new BigDecimal(days));
 
         Booking booking = new Booking();
-        booking.setUser(user);
+        booking.setUser(userProxy);
         booking.setRoom(assignedRoom);
         booking.setCheckInDate(requestDto.getCheckInDate());
         booking.setCheckOutDate(requestDto.getCheckOutDate());
@@ -80,36 +78,34 @@ public class UserService implements IUserService {
         // 6. 保存订单
         bookingRepository.save(booking);
 
-        log.info("用户 {} 预定了房型 {} 房间 {}", userName, roomType.getId(), assignedRoom.getId());
+        log.info("用户 id {} 预定了房型 {} 房间 {}", userId, roomType.getId(), assignedRoom.getId());
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void cancelBooking(String userName, Long bookingId) {
-        // 1. 验证用户
-        User user = getUserOrThrow(userName);
+    public void cancelBooking(Long userId, Long bookingId) {
 
-        // 2. 验证订单是否存在
+        // 1. 验证订单是否存在
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new RuntimeException("Booking not found."));
 
-        // 3. ⭐ 防水平越权校验
-        if (!booking.getUser().getId().equals(user.getId())) {
+        // 2. ⭐ 防水平越权校验
+        if (!booking.getUser().getId().equals(userId)) {
             throw new RuntimeException("You don't have permission to cancel this booking.");
         }
 
-        // 4. 状态机校验（已取消、已入住、已完成的订单不能取消）
+        // 3. 状态机校验（已取消、已入住、已完成的订单不能取消）
         if (booking.getStatus() == BookingStatus.CANCELLED ||
                 booking.getStatus() == BookingStatus.CHECKED_IN ||
                 booking.getStatus() == BookingStatus.COMPLETED) {
             throw new RuntimeException("This booking cannot be cancelled.");
         }
 
-        // 5. 执行软删除（修改状态）
+        // 4. 执行软删除（修改状态）
         booking.setStatus(BookingStatus.CANCELLED);
         bookingRepository.save(booking);
 
-        log.info("用户 {} 取消了订单 bookingId {}", userName, bookingId);
+        log.info("用户 id {} 取消了订单 bookingId {}", userId, bookingId);
     }
 
     // ==================== 私有辅助方法 ====================
@@ -143,11 +139,6 @@ public class UserService implements IUserService {
         if (!checkInDate.isBefore(checkOutDate)) {
             throw new RuntimeException("Check-out date must be after check-in date.");
         }
-    }
-
-    private User getUserOrThrow(String userName) {
-        return userRepository.findByUserName(userName)
-                .orElseThrow(() -> new RuntimeException("User does not exist or login expired."));
     }
 
     private UserBookingCheckResponse convertToUserBookingDto(Booking booking) {

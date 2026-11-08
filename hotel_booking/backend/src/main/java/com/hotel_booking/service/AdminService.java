@@ -31,9 +31,7 @@ public class AdminService implements IAdminService {
     // ==================== 订单管理 ====================
 
     @Override
-    public List<AdminBookingCheckResponse> getAllBookings(String userName) {
-        // 校验管理员身份（预留 JWT 拦截位置）
-        Admin admin = getAdminOrThrow(userName);
+    public List<AdminBookingCheckResponse> getAllBookings() {
 
         // 查出所有订单并转换
         List<Booking> bookings = bookingRepository.findAll();
@@ -45,8 +43,8 @@ public class AdminService implements IAdminService {
     // ==================== 房型管理 ====================
 
     @Override
-    public List<AdminRoomTypeCheckResponse> getAllRoomTypes(String userName) {
-        Admin admin = getAdminOrThrow(userName);
+    public List<AdminRoomTypeCheckResponse> getAllRoomTypes() {
+
         List<RoomType> roomTypes = roomTypeRepository.findAll();
         return roomTypes.stream()
                 .map(this::convertToAdminRoomTypeDto)
@@ -55,8 +53,7 @@ public class AdminService implements IAdminService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void addRoomType(String userName, AdminRoomTypeAddRequest dto) {
-        getAdminOrThrow(userName);
+    public void addRoomType(Long adminId, AdminRoomTypeAddRequest dto) {
 
         if (roomTypeRepository.findByRoomType(dto.getRoomType()).isPresent()) {
             throw new RuntimeException("RoomType already exists: " + dto.getRoomType());
@@ -70,13 +67,12 @@ public class AdminService implements IAdminService {
         roomType.setPhoto(Utils.multipartFileToBlob(dto.getPhoto()));
 
         roomTypeRepository.save(roomType);
-        log.info("管理员 {} 新增了房型: {}", userName, roomType.getRoomType());
+        log.info("管理员 id {} 新增了房型: {}", adminId, roomType.getRoomType());
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void updateRoomType(String userName, Long roomTypeId, AdminRoomTypeUpdateRequest dto) {
-        getAdminOrThrow(userName);
+    public void updateRoomType(Long adminId, Long roomTypeId, AdminRoomTypeUpdateRequest dto) {
 
         RoomType roomType = roomTypeRepository.findById(roomTypeId)
                 .orElseThrow(() -> new RuntimeException("RoomType not found with id: " + roomTypeId));
@@ -96,13 +92,12 @@ public class AdminService implements IAdminService {
         }
 
         roomTypeRepository.save(roomType);
-        log.info("管理员 {} 更新了房型 ID: {}", userName, roomTypeId);
+        log.info("管理员 id {} 更新了房型 ID: {}", adminId, roomTypeId);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void enableRoomType(String userName, Long roomTypeId) {
-        getAdminOrThrow(userName);
+    public void enableRoomType(Long adminId, Long roomTypeId) {
 
         RoomType roomType = roomTypeRepository.findById(roomTypeId)
                 .orElseThrow(() -> new RuntimeException("RoomType not found with id: " + roomTypeId));
@@ -110,13 +105,12 @@ public class AdminService implements IAdminService {
         roomType.setIsAvailable(true);
         roomTypeRepository.save(roomType);
 
-        log.info("管理员 {} 上架了房型 {}", userName, roomTypeId);
+        log.info("管理员 id {} 上架了房型 {}", adminId, roomTypeId);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void disableRoomType(String userName, Long roomTypeId) {
-        getAdminOrThrow(userName);
+    public void disableRoomType(Long adminId, Long roomTypeId) {
 
         RoomType roomType = roomTypeRepository.findById(roomTypeId)
                 .orElseThrow(() -> new RuntimeException("RoomType not found with id: " + roomTypeId));
@@ -130,19 +124,19 @@ public class AdminService implements IAdminService {
         if (rooms != null && !rooms.isEmpty()) {
             for (Room room : rooms) {
                 room.setIsAvailable(false);
-                log.info("管理员 {} 级联下架了房间: {}", userName, room.getRoomNum());
+                log.info("管理员 id {} 级联下架了房间: {}", adminId, room.getRoomNum());
             }
             roomRepository.saveAll(rooms); // 批量更新
         }
 
-        log.info("管理员 {} 下架了房型: {}", userName, roomType.getRoomType());
+        log.info("管理员 id {} 下架了房型: {}", adminId, roomType.getRoomType());
     }
 
     // ==================== 物理房间管理 ====================
 
     @Override
-    public List<AdminRoomCheckResponse> getAllRooms(String userName) {
-        getAdminOrThrow(userName);
+    public List<AdminRoomCheckResponse> getAllRooms() {
+
         List<Room> rooms = roomRepository.findAll();
         return rooms.stream()
                 .map(this::convertToAdminRoomDto)
@@ -151,8 +145,7 @@ public class AdminService implements IAdminService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void addRoom(String userName, AdminRoomAddRequest dto) {
-        getAdminOrThrow(userName);
+    public void addRoom(Long adminId, AdminRoomAddRequest dto) {
 
         if (roomRepository.existsByRoomNum(dto.getRoomNum())) {
             throw new RuntimeException("Room number " + dto.getRoomNum() + " already exists.");
@@ -166,13 +159,12 @@ public class AdminService implements IAdminService {
         room.setRoomType(roomType);
 
         roomRepository.save(room);
-        log.info("管理员 {} 新增了房间: {}, 所属房型: {}", userName, room.getRoomNum(), roomType.getRoomType());
+        log.info("管理员 id {} 新增了房间: {}, 所属房型: {}", adminId, room.getRoomNum(), roomType.getRoomType());
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void updateRoom(String userName, Long roomId, AdminRoomUpdateRequest dto) {
-        getAdminOrThrow(userName);
+    public void updateRoom(Long adminId, Long roomId, AdminRoomUpdateRequest dto) {
 
         Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new RuntimeException("Room not found with id: " + roomId));
@@ -196,13 +188,12 @@ public class AdminService implements IAdminService {
         }
 
         roomRepository.save(room);
-        log.info("管理员 {} 更新了房间 ID: {}", userName, roomId);
+        log.info("管理员 id {} 更新了房间 ID: {}", adminId, roomId);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void enableRoom(String userName, Long roomId) {
-        getAdminOrThrow(userName);
+    public void enableRoom(Long adminId, Long roomId) {
 
         Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new RuntimeException("Room not found with id: " + roomId));
@@ -216,13 +207,12 @@ public class AdminService implements IAdminService {
         room.setIsAvailable(true);
         roomRepository.save(room);
 
-        log.info("管理员 {} 上架了房间 {}，并确保其所属房型已上架", userName, room.getRoomNum());
+        log.info("管理员 id {} 上架了房间 {}，并确保其所属房型已上架", adminId, room.getRoomNum());
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void disableRoom(String userName, Long roomId) {
-        getAdminOrThrow(userName);
+    public void disableRoom(Long adminId, Long roomId) {
 
         Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new RuntimeException("Room not found with id: " + roomId));
@@ -230,7 +220,7 @@ public class AdminService implements IAdminService {
         room.setIsAvailable(false);
         roomRepository.save(room);
 
-        log.info("管理员 {} 下架了房间: {}", userName, room.getRoomNum());
+        log.info("管理员 id {} 下架了房间: {}", adminId, room.getRoomNum());
     }
 
     // ==================== 私有辅助方法 ====================
