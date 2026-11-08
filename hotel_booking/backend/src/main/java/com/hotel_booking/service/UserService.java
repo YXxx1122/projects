@@ -2,12 +2,14 @@ package com.hotel_booking.service;
 
 import com.hotel_booking.dto.user.UserBookingCheckResponse;
 import com.hotel_booking.dto.user.UserBookRoomRequest;
+import com.hotel_booking.dto.user.UserRegisterRequest;
 import com.hotel_booking.model.*;
 import com.hotel_booking.repository.BookingRepository;
 import com.hotel_booking.repository.RoomTypeRepository;
 import com.hotel_booking.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +27,8 @@ public class UserService implements IUserService {
     private final UserRepository userRepository;
     private final BookingRepository bookingRepository;
     private final RoomTypeRepository roomTypeRepository;
+
+    private final PasswordEncoder passwordEncoder;
 
     // ==================== 接口实现 ====================
 
@@ -106,6 +110,34 @@ public class UserService implements IUserService {
         bookingRepository.save(booking);
 
         log.info("用户 id {} 取消了订单 bookingId {}", userId, bookingId);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void register(UserRegisterRequest request) {
+        // 1. 校验用户名是否已存在
+        if (userRepository.findByUserName(request.getUserName()).isPresent()) {
+            throw new RuntimeException("用户名已被注册");
+        }
+
+        // 2. 校验邮箱是否已存在
+        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+            throw new RuntimeException("邮箱已被注册");
+        }
+
+        // 3. 构建 User 实体
+        User user = new User();
+        user.setUserName(request.getUserName());
+        user.setEmail(request.getEmail());
+        // 密码必须加密存储！绝不能直接存明文
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+
+        // 4. 保存到数据库
+        userRepository.save(user);
+
+        log.info("新用户注册成功: {}", user.getUserName());
     }
 
     // ==================== 私有辅助方法 ====================

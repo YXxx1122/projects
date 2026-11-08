@@ -2,10 +2,12 @@ package com.hotel_booking.controller;
 
 import com.hotel_booking.dto.user.UserBookingCheckResponse;
 import com.hotel_booking.dto.user.UserBookRoomRequest;
+import com.hotel_booking.dto.user.UserRegisterRequest;
 import com.hotel_booking.security.user.HotelUserDetails;
 import com.hotel_booking.service.IUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -52,5 +54,14 @@ public class UserController {
 
         userService.cancelBooking(userDetails.getId(), bookingId);
         return ResponseEntity.ok("booking cancelled successfully");
+    }
+
+    /**
+     * 4. 用户注册
+     */
+    @PostMapping("/register")
+    public ResponseEntity<String> register(@Valid UserRegisterRequest request) {
+        userService.register(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body("User register succeed");
     }
 }

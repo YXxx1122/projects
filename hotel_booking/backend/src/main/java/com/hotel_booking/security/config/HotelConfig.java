@@ -35,7 +35,7 @@ public class HotelConfig {
             .csrf(csrf -> csrf.disable()) // 前后端分离，关闭 CSRF
             .authorizeHttpRequests(auth -> auth
                     // ⭐ 核心：放行公共接口和两个登录接口
-                    .requestMatchers("/public/**", "/user/login", "/admin/login").permitAll()
+                    .requestMatchers("/public/**", "/user/login", "/admin/login", "/user/register").permitAll()
                     // 其他所有请求都需要认证（哪怕是有 @PreAuthorize 的方法，也要先过这层）
                     .anyRequest().authenticated()
             )
