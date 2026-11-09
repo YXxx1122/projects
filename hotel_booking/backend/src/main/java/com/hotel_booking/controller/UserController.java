@@ -38,7 +38,7 @@ public class UserController {
     @PostMapping("/book_room")
     public ResponseEntity<String> bookRoom(
             @AuthenticationPrincipal HotelUserDetails userDetails,
-            @Valid UserBookRoomRequest requestDto) {
+            @Valid @RequestBody UserBookRoomRequest requestDto) {
 
         userService.bookRoom(userDetails.getId(), requestDto);
         return ResponseEntity.ok("booking processed successfully");
@@ -60,7 +60,7 @@ public class UserController {
      * 4. 用户注册
      */
     @PostMapping("/register")
-    public ResponseEntity<String> register(@Valid UserRegisterRequest request) {
+    public ResponseEntity<String> register(@Valid @RequestBody UserRegisterRequest request) {
         userService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body("User register succeed");
     }

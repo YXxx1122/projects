@@ -19,4 +19,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             "AND b.checkOutDate > :newCheckIn")
     List<Long> findOccupiedRoomIds(@Param("newCheckIn") LocalDate newCheckIn,
                                    @Param("newCheckOut") LocalDate newCheckOut);
+
+    Booking findByBookingId(Long bookingId);
 }

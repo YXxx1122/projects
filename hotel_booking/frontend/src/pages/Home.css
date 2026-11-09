@@ -1,0 +1,66 @@
+/* src/pages/Home.css */
+
+/* Hero Section */
+.home-hero-section {
+    display: flex;
+    max-width: 1300px;
+    margin: 100px auto;
+    padding: 0 40px;
+    align-items: center;
+    gap: 80px;
+}
+
+/* Left Text */
+.home-hero-text {
+    flex: 1;
+}
+
+.home-hero-text h1 {
+    font-size: 46px;
+    font-weight: 300;
+    color: var(--text-black);
+    margin-bottom: 30px;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+.home-hero-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+    text-align: justify;
+}
+
+/* Minimalist Outline Button */
+.home-btn-outline {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: transparent;
+    color: var(--text-black);
+    text-decoration: none;
+    border: 1px solid var(--text-black);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+}
+
+.home-btn-outline:hover {
+    background-color: var(--text-black);
+    color: var(--bg-white);
+}
+
+/* Right Image */
+.home-hero-image {
+    flex: 1.2;
+    overflow: hidden;
+}
+
+.home-hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    filter: brightness(0.95) contrast(1.05); 
+}

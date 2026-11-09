@@ -14,6 +14,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -31,7 +32,7 @@ public class AuthController {
      * 1. C端普通用户登录接口 (暴露在公网)
      */
     @PostMapping("/user/login")
-    public ResponseEntity<?> userLogin(@Valid LoginRequest request) {
+    public ResponseEntity<?> userLogin(@Valid @RequestBody LoginRequest request) {
         try {
             // 1. 封装账号密码交给 Spring Security 校验
             Authentication authentication = userAuthProvider.authenticate(
@@ -60,7 +61,7 @@ public class AuthController {
      * 2. B端管理员登录接口 (仅限内网访问)
      */
     @PostMapping("/admin/login")
-    public ResponseEntity<?> adminLogin(@Valid LoginRequest request) {
+    public ResponseEntity<?> adminLogin(@Valid @RequestBody LoginRequest request) {
         try {
             // 1. 封装账号密码交给 Spring Security 校验
             Authentication authentication = adminAuthProvider.authenticate(

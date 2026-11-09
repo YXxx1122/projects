@@ -1,20 +1,20 @@
-2026-11-08T09:28:50.125+08:00  INFO 4864 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 4864 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
-2026-11-08T09:28:50.130+08:00 DEBUG 4864 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
-2026-11-08T09:28:50.131+08:00  INFO 4864 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
-2026-11-08T09:28:50.955+08:00  INFO 4864 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-08T09:28:51.032+08:00  INFO 4864 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 63 ms. Found 5 JPA repository interfaces.
-2026-11-08T09:28:51.618+08:00  INFO 4864 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
-2026-11-08T09:28:51.633+08:00  INFO 4864 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-08T09:28:51.633+08:00  INFO 4864 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
-2026-11-08T09:28:51.687+08:00  INFO 4864 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1503 ms
-2026-11-08T09:28:51.845+08:00  INFO 4864 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-11-08T09:28:51.936+08:00  INFO 4864 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
-2026-11-08T09:28:52.466+08:00  INFO 4864 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-08T09:28:52.504+08:00  INFO 4864 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-08T09:28:52.935+08:00  INFO 4864 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3d9c8c3c
-2026-11-08T09:28:52.938+08:00  INFO 4864 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-08T09:28:52.998+08:00  WARN 4864 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-08T09:28:53.017+08:00  INFO 4864 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-11-09T10:30:40.483+08:00  INFO 27128 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 27128 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T10:30:40.514+08:00 DEBUG 27128 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T10:30:40.517+08:00  INFO 27128 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T10:30:42.859+08:00  INFO 27128 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T10:30:43.023+08:00  INFO 27128 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 129 ms. Found 5 JPA repository interfaces.
+2026-11-09T10:30:44.365+08:00  INFO 27128 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T10:30:44.398+08:00  INFO 27128 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T10:30:44.399+08:00  INFO 27128 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T10:30:44.512+08:00  INFO 27128 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3760 ms
+2026-11-09T10:30:45.160+08:00  INFO 27128 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T10:30:45.458+08:00  INFO 27128 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T10:30:47.018+08:00  INFO 27128 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T10:30:47.103+08:00  INFO 27128 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T10:30:48.290+08:00  INFO 27128 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1edac3b4
+2026-11-09T10:30:48.293+08:00  INFO 27128 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T10:30:48.485+08:00  WARN 27128 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T10:30:48.557+08:00  INFO 27128 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
@@ -26,313 +26,45 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-08T09:28:54.433+08:00  INFO 4864 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-08T09:28:54.532+08:00  INFO 4864 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-08T09:28:54.609+08:00  INFO 4864 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-08T09:28:54.892+08:00 DEBUG 4864 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
-2026-11-08T09:28:55.581+08:00  WARN 4864 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-08T09:28:55.673+08:00  INFO 4864 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
-2026-11-08T09:28:55.673+08:00  WARN 4864 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
-2026-11-08T09:28:56.203+08:00  INFO 4864 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
-2026-11-08T09:28:56.208+08:00  INFO 4864 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 6.723 seconds (process running for 7.879)
-2026-11-08T09:29:48.802+08:00  INFO 4864 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-08T09:29:48.803+08:00  INFO 4864 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-08T09:29:48.805+08:00  INFO 4864 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2026-11-08T09:30:19.660+08:00 ERROR 4864 --- [hotel_booking] [http-nio-9192-exec-10] c.h.exception.GlobalExceptionHandler     : 系统严重异常: 
-
-org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported
-	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.handleNoMatch(RequestMappingInfoHandlerMapping.java:260) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.lookupHandlerMethod(AbstractHandlerMethodMapping.java:432) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.getHandlerInternal(AbstractHandlerMethodMapping.java:376) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:116) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:68) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.handler.AbstractHandlerMapping.getHandler(AbstractHandlerMapping.java:544) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.DispatcherServlet.getHandler(DispatcherServlet.java:1157) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:951) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.24.jar:6.1]
-	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.24.jar:6.1]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at com.hotel_booking.security.jwt.AuthTokenFilter.doFilterInternal(AuthTokenFilter.java:69) ~[classes/:na]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317) ~[spring-security-config-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
-
-2026-11-08T09:30:25.154+08:00  INFO 4864 --- [hotel_booking] [http-nio-9192-exec-6] c.h.controller.AuthController            : 用户登录成功: username=user1, role=USER
-2026-11-08T09:32:58.728+08:00 ERROR 4864 --- [hotel_booking] [http-nio-9192-exec-5] c.h.exception.GlobalExceptionHandler     : 系统严重异常: 
-
-org.springframework.web.servlet.resource.NoResourceFoundException: No static resource user/my_bookings for request '/user/my_bookings'.
-	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:50) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.24.jar:6.1]
-	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.24.jar:6.1]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at com.hotel_booking.security.jwt.AuthTokenFilter.doFilterInternal(AuthTokenFilter.java:69) ~[classes/:na]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317) ~[spring-security-config-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
-
-2026-11-08T09:33:21.917+08:00 ERROR 4864 --- [hotel_booking] [http-nio-9192-exec-1] c.h.exception.GlobalExceptionHandler     : 系统严重异常: 
-
-org.springframework.web.servlet.resource.NoResourceFoundException: No static resource user/my_bookings for request '/user/my_bookings'.
-	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:50) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.24.jar:6.1]
-	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.9.jar:7.0.9]
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.24.jar:6.1]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at com.hotel_booking.security.jwt.AuthTokenFilter.doFilterInternal(AuthTokenFilter.java:69) ~[classes/:na]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195) ~[spring-security-web-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317) ~[spring-security-config-7.1.1.jar:7.1.1]
-	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
-	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
-
-2026-11-08T09:37:00.256+08:00  INFO 4864 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-08T09:37:00.264+08:00  INFO 4864 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-11-08T09:37:00.273+08:00  INFO 4864 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-08T09:37:00.277+08:00  INFO 4864 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-08T09:37:00.284+08:00  INFO 4864 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-08T09:37:07.393+08:00  INFO 22104 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 22104 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
-2026-11-08T09:37:07.397+08:00 DEBUG 22104 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
-2026-11-08T09:37:07.398+08:00  INFO 22104 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
-2026-11-08T09:37:08.257+08:00  INFO 22104 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-08T09:37:08.338+08:00  INFO 22104 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 68 ms. Found 5 JPA repository interfaces.
-2026-11-08T09:37:08.984+08:00  INFO 22104 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
-2026-11-08T09:37:09.001+08:00  INFO 22104 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-08T09:37:09.002+08:00  INFO 22104 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
-2026-11-08T09:37:09.061+08:00  INFO 22104 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1599 ms
-2026-11-08T09:37:09.228+08:00  INFO 22104 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-11-08T09:37:09.320+08:00  INFO 22104 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
-2026-11-08T09:37:09.830+08:00  INFO 22104 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-08T09:37:09.865+08:00  INFO 22104 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-08T09:37:10.300+08:00  INFO 22104 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3aca2579
-2026-11-08T09:37:10.302+08:00  INFO 22104 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-08T09:37:10.357+08:00  WARN 22104 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-08T09:37:10.376+08:00  INFO 22104 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-11-09T10:30:51.238+08:00  INFO 27128 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T10:30:51.391+08:00  INFO 27128 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T10:30:51.538+08:00  INFO 27128 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T10:30:51.979+08:00 DEBUG 27128 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T10:30:53.838+08:00  WARN 27128 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T10:30:54.029+08:00  INFO 27128 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T10:30:54.030+08:00  WARN 27128 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T10:30:54.864+08:00  INFO 27128 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T10:30:54.875+08:00  INFO 27128 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 15.985 seconds (process running for 20.684)
+2026-11-09T10:31:09.050+08:00  INFO 27128 --- [hotel_booking] [http-nio-9192-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T10:31:09.051+08:00  INFO 27128 --- [hotel_booking] [http-nio-9192-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T10:31:09.054+08:00  INFO 27128 --- [hotel_booking] [http-nio-9192-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-11-09T11:04:11.260+08:00  INFO 27128 --- [hotel_booking] [http-nio-9192-exec-2] com.hotel_booking.service.UserService    : 用户 id 2 预定了房型 1 房间 1
+2026-11-09T11:05:20.855+08:00  WARN 27128 --- [hotel_booking] [http-nio-9192-exec-10] c.h.exception.GlobalExceptionHandler     : 业务异常: Sorry, all rooms of this type are occupied for the selected dates.
+2026-11-09T11:05:36.665+08:00  INFO 27128 --- [hotel_booking] [http-nio-9192-exec-4] com.hotel_booking.service.UserService    : 用户 id 2 取消了订单 bookingId 3
+2026-11-09T11:06:28.073+08:00  INFO 27128 --- [hotel_booking] [http-nio-9192-exec-2] com.hotel_booking.service.UserService    : 用户 id 2 预定了房型 1 房间 1
+2026-11-09T11:07:36.871+08:00  INFO 27128 --- [hotel_booking] [http-nio-9192-exec-3] c.h.controller.AuthController            : 用户登录成功: username=user3, role=USER
+2026-11-09T11:10:28.792+08:00  INFO 27128 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T11:10:28.801+08:00  INFO 27128 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T11:10:28.809+08:00  INFO 27128 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T11:10:28.815+08:00  INFO 27128 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T11:10:28.819+08:00  INFO 27128 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T12:09:48.015+08:00  INFO 19516 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 19516 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T12:09:48.029+08:00 DEBUG 19516 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T12:09:48.032+08:00  INFO 19516 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T12:09:50.713+08:00  INFO 19516 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T12:09:50.870+08:00  INFO 19516 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 126 ms. Found 5 JPA repository interfaces.
+2026-11-09T12:09:52.199+08:00  INFO 19516 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T12:09:52.222+08:00  INFO 19516 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T12:09:52.223+08:00  INFO 19516 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T12:09:52.297+08:00  INFO 19516 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3562 ms
+2026-11-09T12:09:52.531+08:00  INFO 19516 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T12:09:52.629+08:00  INFO 19516 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T12:09:53.460+08:00  INFO 19516 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T12:09:53.521+08:00  INFO 19516 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T12:09:54.194+08:00  INFO 19516 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5a1c7619
+2026-11-09T12:09:54.197+08:00  INFO 19516 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T12:09:54.284+08:00  WARN 19516 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T12:09:54.311+08:00  INFO 19516 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
@@ -344,68 +76,29 @@ org.springframework.web.servlet.resource.NoResourceFoundException: No static res
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-08T09:37:11.760+08:00  INFO 22104 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-08T09:37:11.872+08:00  INFO 22104 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-08T09:37:11.948+08:00  INFO 22104 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-08T09:37:12.196+08:00 DEBUG 22104 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
-2026-11-08T09:37:12.966+08:00  WARN 22104 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-08T09:37:13.054+08:00  INFO 22104 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
-2026-11-08T09:37:13.054+08:00  WARN 22104 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
-2026-11-08T09:37:13.630+08:00  INFO 22104 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
-2026-11-08T09:37:13.635+08:00  INFO 22104 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 6.986 seconds (process running for 7.93)
-2026-11-08T09:37:15.558+08:00  INFO 22104 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-08T09:37:15.559+08:00  INFO 22104 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-08T09:37:15.560+08:00  INFO 22104 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2026-11-08T09:41:53.710+08:00  INFO 22104 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-08T09:41:53.715+08:00  INFO 22104 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-11-08T09:41:53.720+08:00  INFO 22104 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-08T09:41:53.722+08:00  INFO 22104 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-08T09:41:53.728+08:00  INFO 22104 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-08T09:47:49.686+08:00  INFO 14392 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 14392 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
-2026-11-08T09:47:49.689+08:00 DEBUG 14392 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
-2026-11-08T09:47:49.691+08:00  INFO 14392 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
-2026-11-08T09:47:50.504+08:00  INFO 14392 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-08T09:47:50.611+08:00  INFO 14392 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 93 ms. Found 5 JPA repository interfaces.
-2026-11-08T09:47:51.211+08:00  INFO 14392 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
-2026-11-08T09:47:51.233+08:00  INFO 14392 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-08T09:47:51.234+08:00  INFO 14392 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
-2026-11-08T09:47:51.308+08:00  INFO 14392 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1557 ms
-2026-11-08T09:47:51.457+08:00  INFO 14392 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-11-08T09:47:51.645+08:00  INFO 14392 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
-2026-11-08T09:47:52.133+08:00  INFO 14392 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-08T09:47:52.163+08:00  INFO 14392 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-08T09:47:52.506+08:00  INFO 14392 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3aca2579
-2026-11-08T09:47:52.507+08:00  INFO 14392 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-08T09:47:52.577+08:00  WARN 14392 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-08T09:47:52.600+08:00  INFO 14392 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
-	Database driver: MySQL Connector/J
-	Database dialect: MySQLDialect
-	Database version: 8.4.11
-	Default catalog/schema: hotel_booking/undefined
-	Autocommit mode: undefined/unknown
-	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
-	JDBC fetch size: none
-	Pool: DataSourceConnectionProvider
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2026-11-08T09:47:53.849+08:00  INFO 14392 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-08T09:47:53.942+08:00  INFO 14392 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-08T09:47:54.019+08:00  INFO 14392 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-08T09:47:54.256+08:00 DEBUG 14392 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
-2026-11-08T09:47:54.964+08:00  WARN 14392 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-08T09:47:55.056+08:00  INFO 14392 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
-2026-11-08T09:47:55.056+08:00  WARN 14392 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
-2026-11-08T09:47:55.600+08:00  INFO 14392 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
-2026-11-08T09:47:55.605+08:00  INFO 14392 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 6.574 seconds (process running for 7.38)
-2026-11-08T09:48:23.793+08:00  INFO 14392 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-08T09:48:23.794+08:00  INFO 14392 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-08T09:48:23.795+08:00  INFO 14392 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2026-11-08T09:49:24.049+08:00  INFO 14392 --- [hotel_booking] [http-nio-9192-exec-2] c.h.controller.AuthController            : 用户登录成功: username=user2, role=USER
-2026-11-08T09:52:02.177+08:00 ERROR 14392 --- [hotel_booking] [http-nio-9192-exec-10] c.h.exception.GlobalExceptionHandler     : 系统严重异常: 
+2026-11-09T12:09:56.384+08:00  INFO 19516 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T12:09:56.539+08:00  INFO 19516 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T12:09:56.651+08:00  INFO 19516 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T12:09:57.049+08:00 DEBUG 19516 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T12:09:58.132+08:00  WARN 19516 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T12:09:58.299+08:00  INFO 19516 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T12:09:58.300+08:00  WARN 19516 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T12:09:59.136+08:00  INFO 19516 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T12:09:59.143+08:00  INFO 19516 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 12.751 seconds (process running for 15.226)
+2026-11-09T12:12:17.744+08:00  INFO 19516 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T12:12:17.744+08:00  INFO 19516 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T12:12:17.745+08:00  INFO 19516 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-09T12:12:18.328+08:00  INFO 19516 --- [hotel_booking] [http-nio-9192-exec-1] c.h.controller.AuthController            : 管理员登录成功: username=admin1, role=ADMIN
+2026-11-09T12:28:46.695+08:00  INFO 19516 --- [hotel_booking] [http-nio-9192-exec-7] com.hotel_booking.service.AdminService   : 管理员 id 1 级联下架了房间: 202
+2026-11-09T12:28:46.700+08:00  INFO 19516 --- [hotel_booking] [http-nio-9192-exec-7] com.hotel_booking.service.AdminService   : 管理员 id 1 级联下架了房间: 102
+2026-11-09T12:28:46.701+08:00  INFO 19516 --- [hotel_booking] [http-nio-9192-exec-7] com.hotel_booking.service.AdminService   : 管理员 id 1 下架了房型: Garden 66 Suite
+2026-11-09T12:28:50.839+08:00  INFO 19516 --- [hotel_booking] [http-nio-9192-exec-9] com.hotel_booking.service.AdminService   : 管理员 id 1 上架了房型 1
+2026-11-09T12:31:50.082+08:00 ERROR 19516 --- [hotel_booking] [http-nio-9192-exec-10] c.h.exception.GlobalExceptionHandler     : 系统严重异常: 
 
-org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity<java.lang.String> com.hotel_booking.controller.UserController.bookRoom(com.hotel_booking.security.user.HotelUserDetails,com.hotel_booking.dto.user.UserBookRoomRequest): [Field error in object 'userBookRoomRequest' on field 'checkInDate': rejected value [2026-11-9]; codes [typeMismatch.userBookRoomRequest.checkInDate,typeMismatch.checkInDate,typeMismatch.java.time.LocalDate,typeMismatch]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userBookRoomRequest.checkInDate,checkInDate]; arguments []; default message [checkInDate]]; default message [Failed to convert property value of type 'java.lang.String' to required type 'java.time.LocalDate' for property 'checkInDate'; Failed to convert from type [java.lang.String] to type [@jakarta.validation.constraints.NotNull @jakarta.validation.constraints.FutureOrPresent java.time.LocalDate] for value [2026-11-9]]] 
-	at org.springframework.web.method.annotation.ModelAttributeMethodProcessor.resolveArgument(ModelAttributeMethodProcessor.java:157) ~[spring-web-7.0.9.jar:7.0.9]
+org.springframework.web.HttpMediaTypeNotSupportedException: Content-Type 'multipart/form-data;boundary=----WebKitFormBoundaryrGegSaASjJRgh2EG;charset=UTF-8' is not supported
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodArgumentResolver.readWithMessageConverters(AbstractMessageConverterMethodArgumentResolver.java:235) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.readWithMessageConverters(RequestResponseBodyMethodProcessor.java:181) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.resolveArgument(RequestResponseBodyMethodProcessor.java:156) ~[spring-webmvc-7.0.9.jar:7.0.9]
 	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122) ~[spring-web-7.0.9.jar:7.0.9]
 	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224) ~[spring-web-7.0.9.jar:7.0.9]
 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:174) ~[spring-web-7.0.9.jar:7.0.9]
@@ -497,29 +190,30 @@ org.springframework.web.bind.MethodArgumentNotValidException: Validation failed 
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
 	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
 
-2026-11-08T09:53:33.388+08:00  INFO 14392 --- [hotel_booking] [http-nio-9192-exec-7] com.hotel_booking.service.UserService    : 用户 id 2 预定了房型 1 房间 1
-2026-11-08T09:53:54.214+08:00  INFO 14392 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-08T09:53:54.219+08:00  INFO 14392 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-11-08T09:53:54.225+08:00  INFO 14392 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-08T09:53:54.228+08:00  INFO 14392 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-08T09:53:54.233+08:00  INFO 14392 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-11-08T10:50:18.010+08:00  INFO 24704 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 24704 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
-2026-11-08T10:50:18.014+08:00 DEBUG 24704 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
-2026-11-08T10:50:18.015+08:00  INFO 24704 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
-2026-11-08T10:50:18.895+08:00  INFO 24704 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-08T10:50:18.980+08:00  INFO 24704 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 71 ms. Found 5 JPA repository interfaces.
-2026-11-08T10:50:19.667+08:00  INFO 24704 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
-2026-11-08T10:50:19.688+08:00  INFO 24704 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-08T10:50:19.688+08:00  INFO 24704 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
-2026-11-08T10:50:19.750+08:00  INFO 24704 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1663 ms
-2026-11-08T10:50:19.934+08:00  INFO 24704 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-11-08T10:50:20.030+08:00  INFO 24704 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
-2026-11-08T10:50:20.553+08:00  INFO 24704 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-08T10:50:20.598+08:00  INFO 24704 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-08T10:50:21.109+08:00  INFO 24704 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3aca2579
-2026-11-08T10:50:21.111+08:00  INFO 24704 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-08T10:50:21.194+08:00  WARN 24704 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-08T10:50:21.218+08:00  INFO 24704 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-11-09T12:33:52.246+08:00  WARN 19516 --- [hotel_booking] [http-nio-9192-exec-1] c.h.exception.GlobalExceptionHandler     : 业务异常: Type definition error: [simple type, class org.springframework.web.multipart.MultipartFile]
+2026-11-09T12:33:58.832+08:00  WARN 19516 --- [hotel_booking] [http-nio-9192-exec-2] c.h.exception.GlobalExceptionHandler     : 业务异常: Type definition error: [simple type, class org.springframework.web.multipart.MultipartFile]
+2026-11-09T12:37:57.407+08:00  INFO 19516 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T12:37:57.445+08:00  INFO 19516 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T12:37:57.490+08:00  INFO 19516 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T12:37:57.545+08:00  INFO 19516 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T12:37:57.555+08:00  INFO 19516 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T12:38:06.504+08:00  INFO 29136 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 29136 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T12:38:06.510+08:00 DEBUG 29136 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T12:38:06.511+08:00  INFO 29136 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T12:38:08.018+08:00  INFO 29136 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T12:38:08.121+08:00  INFO 29136 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 89 ms. Found 5 JPA repository interfaces.
+2026-11-09T12:38:08.935+08:00  INFO 29136 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T12:38:08.956+08:00  INFO 29136 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T12:38:08.957+08:00  INFO 29136 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T12:38:09.025+08:00  INFO 29136 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2386 ms
+2026-11-09T12:38:09.248+08:00  INFO 29136 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T12:38:09.348+08:00  INFO 29136 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T12:38:10.017+08:00  INFO 29136 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T12:38:10.063+08:00  INFO 29136 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T12:38:10.623+08:00  INFO 29136 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5814b4fb
+2026-11-09T12:38:10.626+08:00  INFO 29136 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T12:38:10.718+08:00  WARN 29136 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T12:38:10.754+08:00  INFO 29136 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
@@ -531,23 +225,188 @@ org.springframework.web.bind.MethodArgumentNotValidException: Validation failed 
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-08T10:50:22.761+08:00  INFO 24704 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-08T10:50:22.891+08:00  INFO 24704 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-08T10:50:22.987+08:00  INFO 24704 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-08T10:50:23.328+08:00 DEBUG 24704 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
-2026-11-08T10:50:24.129+08:00  WARN 24704 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-08T10:50:24.223+08:00  INFO 24704 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
-2026-11-08T10:50:24.223+08:00  WARN 24704 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
-2026-11-08T10:50:24.870+08:00  INFO 24704 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
-2026-11-08T10:50:24.875+08:00  INFO 24704 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 7.558 seconds (process running for 8.452)
-2026-11-08T10:51:56.264+08:00  INFO 24704 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-08T10:51:56.264+08:00  INFO 24704 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-08T10:51:56.266+08:00  INFO 24704 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
-2026-11-08T10:51:56.693+08:00  INFO 24704 --- [hotel_booking] [http-nio-9192-exec-1] com.hotel_booking.service.UserService    : 新用户注册成功: user3
-2026-11-08T10:52:10.958+08:00 ERROR 24704 --- [hotel_booking] [http-nio-9192-exec-3] c.h.exception.GlobalExceptionHandler     : 系统严重异常: 
+2026-11-09T12:38:12.534+08:00  INFO 29136 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T12:38:12.693+08:00  INFO 29136 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T12:38:12.797+08:00  INFO 29136 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T12:38:13.123+08:00 DEBUG 29136 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T12:38:14.034+08:00  WARN 29136 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T12:38:14.162+08:00  INFO 29136 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T12:38:14.163+08:00  WARN 29136 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T12:38:14.920+08:00  INFO 29136 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T12:38:14.926+08:00  INFO 29136 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 9.485 seconds (process running for 10.992)
+2026-11-09T12:38:36.032+08:00  INFO 29136 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T12:38:36.033+08:00  INFO 29136 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T12:38:36.034+08:00  INFO 29136 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-09T12:38:53.920+08:00  INFO 29136 --- [hotel_booking] [http-nio-9192-exec-5] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T12:39:51.040+08:00  INFO 29136 --- [hotel_booking] [http-nio-9192-exec-8] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T12:43:37.228+08:00  INFO 29136 --- [hotel_booking] [http-nio-9192-exec-2] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T12:44:30.827+08:00  INFO 29136 --- [hotel_booking] [http-nio-9192-exec-10] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T12:46:03.773+08:00  INFO 29136 --- [hotel_booking] [http-nio-9192-exec-5] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T12:46:44.778+08:00  INFO 29136 --- [hotel_booking] [http-nio-9192-exec-6] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T12:48:19.434+08:00  INFO 29136 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T12:48:19.462+08:00  INFO 29136 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T12:48:19.489+08:00  INFO 29136 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T12:48:19.523+08:00  INFO 29136 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T12:48:19.548+08:00  INFO 29136 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T12:48:30.317+08:00  INFO 28564 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 28564 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T12:48:30.324+08:00 DEBUG 28564 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T12:48:30.325+08:00  INFO 28564 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T12:48:31.936+08:00  INFO 28564 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T12:48:32.055+08:00  INFO 28564 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 103 ms. Found 5 JPA repository interfaces.
+2026-11-09T12:48:32.973+08:00  INFO 28564 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T12:48:32.996+08:00  INFO 28564 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T12:48:32.997+08:00  INFO 28564 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T12:48:33.075+08:00  INFO 28564 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2648 ms
+2026-11-09T12:48:33.302+08:00  INFO 28564 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T12:48:33.418+08:00  INFO 28564 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T12:48:34.146+08:00  INFO 28564 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T12:48:34.200+08:00  INFO 28564 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T12:48:34.879+08:00  INFO 28564 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7538cfe6
+2026-11-09T12:48:34.882+08:00  INFO 28564 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T12:48:34.966+08:00  WARN 28564 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T12:48:34.996+08:00  INFO 28564 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-09T12:48:36.984+08:00  INFO 28564 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T12:48:37.132+08:00  INFO 28564 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T12:48:37.258+08:00  INFO 28564 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T12:48:37.653+08:00 DEBUG 28564 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T12:48:38.613+08:00  WARN 28564 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T12:48:38.754+08:00  INFO 28564 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T12:48:38.755+08:00  WARN 28564 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T12:48:39.588+08:00  INFO 28564 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T12:48:39.594+08:00  INFO 28564 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 10.379 seconds (process running for 11.94)
+2026-11-09T12:49:04.597+08:00  INFO 28564 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T12:49:04.598+08:00  INFO 28564 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T12:49:04.600+08:00  INFO 28564 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-11-09T12:49:15.443+08:00  INFO 28564 --- [hotel_booking] [http-nio-9192-exec-3] com.hotel_booking.service.AdminService   : AdminRoomTypeUpdateRequest(price=null, description=null, photo=null, totalGuests=null)
+2026-11-09T12:49:15.453+08:00  INFO 28564 --- [hotel_booking] [http-nio-9192-exec-3] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T12:51:28.439+08:00  INFO 28564 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T12:51:28.445+08:00  INFO 28564 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T12:51:28.452+08:00  INFO 28564 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T12:51:28.455+08:00  INFO 28564 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T12:51:28.462+08:00  INFO 28564 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T12:51:36.694+08:00  INFO 9728 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 9728 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T12:51:36.700+08:00 DEBUG 9728 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T12:51:36.702+08:00  INFO 9728 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T12:51:38.309+08:00  INFO 9728 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T12:51:38.422+08:00  INFO 9728 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 98 ms. Found 5 JPA repository interfaces.
+2026-11-09T12:51:39.404+08:00  INFO 9728 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T12:51:39.434+08:00  INFO 9728 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T12:51:39.435+08:00  INFO 9728 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T12:51:39.525+08:00  INFO 9728 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2706 ms
+2026-11-09T12:51:39.786+08:00  INFO 9728 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T12:51:39.928+08:00  INFO 9728 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T12:51:40.714+08:00  INFO 9728 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T12:51:40.773+08:00  INFO 9728 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T12:51:41.371+08:00  INFO 9728 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2e8986b6
+2026-11-09T12:51:41.373+08:00  INFO 9728 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T12:51:41.453+08:00  WARN 9728 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T12:51:41.479+08:00  INFO 9728 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-09T12:51:43.434+08:00  INFO 9728 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T12:51:43.573+08:00  INFO 9728 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T12:51:43.683+08:00  INFO 9728 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T12:51:44.019+08:00 DEBUG 9728 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T12:51:45.060+08:00  WARN 9728 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T12:51:45.194+08:00  INFO 9728 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T12:51:45.195+08:00  WARN 9728 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T12:51:46.021+08:00  INFO 9728 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T12:51:46.026+08:00  INFO 9728 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 10.497 seconds (process running for 12.024)
+2026-11-09T12:51:53.865+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T12:51:53.866+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T12:51:53.867+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-09T12:52:10.003+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-6] com.hotel_booking.service.AdminService   : AdminRoomTypeUpdateRequest(price=null, description=null, photo=null, totalGuests=null)
+2026-11-09T12:52:10.013+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-6] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T13:06:49.576+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-4] com.hotel_booking.service.AdminService   : AdminRoomTypeUpdateRequest(price=null, description=null, photo=null, totalGuests=null)
+2026-11-09T13:06:49.606+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-4] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T13:08:29.514+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-7] com.hotel_booking.service.AdminService   : AdminRoomTypeUpdateRequest(price=300, description=The stylish living and traveling space mixed with the heritage of Lingnan culture.
+Size : 66 sqm
+Location : 11th to 17th floor
+Amenities: Wi-Fi, Bathtub, photo=null, totalGuests=6)
+2026-11-09T13:08:29.514+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-7] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T13:08:45.655+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-10] com.hotel_booking.service.AdminService   : AdminRoomTypeUpdateRequest(price=300, description=The stylish living and traveling space mixed with the heritage of Lingnan culture.
+Size : 66 sqm
+Location : 11th to 17th floor
+Amenities: Wi-Fi, Bathtub, photo=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@19b25e97, totalGuests=3)
+2026-11-09T13:08:45.656+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-10] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T13:09:00.735+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-6] c.h.controller.AuthController            : 管理员登录成功: username=admin1, role=ADMIN
+2026-11-09T13:09:29.457+08:00  WARN 9728 --- [hotel_booking] [http-nio-9192-exec-8] c.h.exception.GlobalExceptionHandler     : 业务异常: Cannot invoke "com.hotel_booking.security.user.HotelUserDetails.getId()" because "userDetails" is null
+2026-11-09T13:09:29.487+08:00  WARN 9728 --- [hotel_booking] [http-nio-9192-exec-9] c.h.exception.GlobalExceptionHandler     : 业务异常: Cannot invoke "com.hotel_booking.security.user.HotelUserDetails.getId()" because "userDetails" is null
+2026-11-09T13:09:46.109+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-10] c.h.controller.AuthController            : 用户登录成功: username=user1, role=USER
+2026-11-09T13:10:05.074+08:00  WARN 9728 --- [hotel_booking] [http-nio-9192-exec-6] c.h.exception.GlobalExceptionHandler     : 业务异常: Access Denied
+2026-11-09T13:10:05.090+08:00  WARN 9728 --- [hotel_booking] [http-nio-9192-exec-4] c.h.exception.GlobalExceptionHandler     : 业务异常: Access Denied
+2026-11-09T13:10:23.931+08:00  INFO 9728 --- [hotel_booking] [http-nio-9192-exec-5] c.h.controller.AuthController            : 管理员登录成功: username=admin1, role=ADMIN
+2026-11-09T13:15:14.661+08:00  INFO 9728 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T13:15:14.676+08:00  INFO 9728 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T13:15:14.695+08:00  INFO 9728 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T13:15:14.707+08:00  INFO 9728 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T13:15:14.713+08:00  INFO 9728 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T13:15:26.521+08:00  INFO 14696 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 14696 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T13:15:26.525+08:00 DEBUG 14696 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T13:15:26.526+08:00  INFO 14696 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T13:15:28.389+08:00  INFO 14696 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T13:15:28.520+08:00  INFO 14696 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 102 ms. Found 5 JPA repository interfaces.
+2026-11-09T13:15:29.610+08:00  INFO 14696 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T13:15:29.641+08:00  INFO 14696 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T13:15:29.642+08:00  INFO 14696 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T13:15:29.742+08:00  INFO 14696 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3074 ms
+2026-11-09T13:15:30.023+08:00  INFO 14696 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T13:15:30.179+08:00  INFO 14696 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T13:15:31.076+08:00  INFO 14696 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T13:15:31.141+08:00  INFO 14696 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T13:15:31.820+08:00  INFO 14696 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1c135f63
+2026-11-09T13:15:31.822+08:00  INFO 14696 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T13:15:31.909+08:00  WARN 14696 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T13:15:31.939+08:00  INFO 14696 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-09T13:15:33.888+08:00  INFO 14696 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T13:15:34.059+08:00  INFO 14696 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T13:15:34.162+08:00  INFO 14696 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T13:15:34.485+08:00 DEBUG 14696 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T13:15:35.398+08:00  WARN 14696 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T13:15:35.536+08:00  INFO 14696 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T13:15:35.536+08:00  WARN 14696 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T13:15:36.248+08:00  INFO 14696 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T13:15:36.253+08:00  INFO 14696 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 11.002 seconds (process running for 12.651)
+2026-11-09T13:20:12.499+08:00  INFO 14696 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T13:20:12.502+08:00  INFO 14696 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T13:20:12.506+08:00  INFO 14696 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-11-09T13:26:10.110+08:00 ERROR 14696 --- [hotel_booking] [http-nio-9192-exec-3] c.h.exception.GlobalExceptionHandler     : 系统严重异常: 
 
-org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<?> com.hotel_booking.controller.AuthController.userLogin(com.hotel_booking.dto.LoginRequest): [Field error in object 'loginRequest' on field 'username': rejected value [null]; codes [NotBlank.loginRequest.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.username,username]; arguments []; default message [username]]; default message [Username cannot be blank]] 
-	at org.springframework.web.method.annotation.ModelAttributeMethodProcessor.resolveArgument(ModelAttributeMethodProcessor.java:157) ~[spring-web-7.0.9.jar:7.0.9]
+org.springframework.web.HttpMediaTypeNotSupportedException: Content-Type 'multipart/form-data;boundary=----WebKitFormBoundaryEPFX0L74bIdtGjvz;charset=UTF-8' is not supported
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodArgumentResolver.readWithMessageConverters(AbstractMessageConverterMethodArgumentResolver.java:235) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.readWithMessageConverters(RequestResponseBodyMethodProcessor.java:181) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.resolveArgument(RequestResponseBodyMethodProcessor.java:156) ~[spring-webmvc-7.0.9.jar:7.0.9]
 	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122) ~[spring-web-7.0.9.jar:7.0.9]
 	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224) ~[spring-web-7.0.9.jar:7.0.9]
 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:174) ~[spring-web-7.0.9.jar:7.0.9]
@@ -639,9 +498,414 @@ org.springframework.web.bind.MethodArgumentNotValidException: Validation failed 
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
 	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
 
-2026-11-08T10:52:44.807+08:00  INFO 24704 --- [hotel_booking] [http-nio-9192-exec-2] c.h.controller.AuthController            : 用户登录成功: username=user3, role=USER
-2026-11-08T10:52:54.998+08:00  INFO 24704 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-08T10:52:55.002+08:00  INFO 24704 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-11-08T10:52:55.007+08:00  INFO 24704 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-08T10:52:55.009+08:00  INFO 24704 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-08T10:52:55.017+08:00  INFO 24704 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T13:26:52.952+08:00  INFO 14696 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T13:26:52.978+08:00  INFO 14696 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T13:26:53.003+08:00  INFO 14696 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T13:26:53.032+08:00  INFO 14696 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T13:26:53.056+08:00  INFO 14696 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T13:27:03.131+08:00  INFO 27040 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 27040 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T13:27:03.140+08:00 DEBUG 27040 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T13:27:03.144+08:00  INFO 27040 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T13:27:05.054+08:00  INFO 27040 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T13:27:05.175+08:00  INFO 27040 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 102 ms. Found 5 JPA repository interfaces.
+2026-11-09T13:27:06.134+08:00  INFO 27040 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T13:27:06.159+08:00  INFO 27040 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T13:27:06.161+08:00  INFO 27040 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T13:27:06.242+08:00  INFO 27040 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2946 ms
+2026-11-09T13:27:06.524+08:00  INFO 27040 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T13:27:06.637+08:00  INFO 27040 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T13:27:07.351+08:00  INFO 27040 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T13:27:07.402+08:00  INFO 27040 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T13:27:08.046+08:00  INFO 27040 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@778197c0
+2026-11-09T13:27:08.050+08:00  INFO 27040 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T13:27:08.150+08:00  WARN 27040 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T13:27:08.180+08:00  INFO 27040 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-09T13:27:10.086+08:00  INFO 27040 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T13:27:10.238+08:00  INFO 27040 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T13:27:10.352+08:00  INFO 27040 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T13:27:10.721+08:00 DEBUG 27040 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T13:27:11.729+08:00  WARN 27040 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T13:27:11.861+08:00  INFO 27040 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T13:27:11.862+08:00  WARN 27040 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T13:27:12.678+08:00  INFO 27040 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T13:27:12.684+08:00  INFO 27040 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 11.62 seconds (process running for 13.492)
+2026-11-09T13:27:19.336+08:00  INFO 27040 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T13:27:19.337+08:00  INFO 27040 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T13:27:19.338+08:00  INFO 27040 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-09T13:27:38.602+08:00 ERROR 27040 --- [hotel_booking] [http-nio-9192-exec-2] c.h.exception.GlobalExceptionHandler     : 系统严重异常: 
+
+org.springframework.web.HttpMediaTypeNotSupportedException: Content-Type 'multipart/form-data;boundary=----WebKitFormBoundaryAttsm8lcVK1lrJWX;charset=UTF-8' is not supported
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodArgumentResolver.readWithMessageConverters(AbstractMessageConverterMethodArgumentResolver.java:235) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.readWithMessageConverters(RequestResponseBodyMethodProcessor.java:181) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.resolveArgument(RequestResponseBodyMethodProcessor.java:156) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:174) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at com.hotel_booking.security.jwt.AuthTokenFilter.doFilterInternal(AuthTokenFilter.java:69) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317) ~[spring-security-config-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+
+2026-11-09T13:31:22.006+08:00  INFO 27040 --- [hotel_booking] [http-nio-9192-exec-6] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T13:31:29.456+08:00  INFO 27040 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T13:31:29.465+08:00  INFO 27040 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T13:31:29.475+08:00  INFO 27040 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T13:31:29.479+08:00  INFO 27040 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T13:31:29.488+08:00  INFO 27040 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T13:31:33.121+08:00  INFO 12472 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 12472 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T13:31:33.126+08:00 DEBUG 12472 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T13:31:33.128+08:00  INFO 12472 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T13:31:34.448+08:00  INFO 12472 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T13:31:34.579+08:00  INFO 12472 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 114 ms. Found 5 JPA repository interfaces.
+2026-11-09T13:31:35.496+08:00  INFO 12472 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T13:31:35.521+08:00  INFO 12472 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T13:31:35.521+08:00  INFO 12472 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T13:31:35.601+08:00  INFO 12472 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2380 ms
+2026-11-09T13:31:35.837+08:00  INFO 12472 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T13:31:36.013+08:00  INFO 12472 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T13:31:37.030+08:00  INFO 12472 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T13:31:37.081+08:00  INFO 12472 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T13:31:37.668+08:00  INFO 12472 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12421766
+2026-11-09T13:31:37.671+08:00  INFO 12472 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T13:31:37.759+08:00  WARN 12472 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T13:31:37.786+08:00  INFO 12472 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-09T13:31:39.633+08:00  INFO 12472 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T13:31:39.767+08:00  INFO 12472 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T13:31:39.873+08:00  INFO 12472 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T13:31:40.211+08:00 DEBUG 12472 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T13:31:41.642+08:00  WARN 12472 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T13:31:41.811+08:00  INFO 12472 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T13:31:41.811+08:00  WARN 12472 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T13:31:42.810+08:00  INFO 12472 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T13:31:42.816+08:00  INFO 12472 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 10.595 seconds (process running for 11.62)
+2026-11-09T13:32:56.999+08:00  INFO 12472 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T13:32:56.999+08:00  INFO 12472 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T13:32:57.001+08:00  INFO 12472 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-11-09T13:33:18.706+08:00 ERROR 12472 --- [hotel_booking] [http-nio-9192-exec-3] c.h.exception.GlobalExceptionHandler     : 系统严重异常: 
+
+org.springframework.web.HttpMediaTypeNotSupportedException: Content-Type 'multipart/form-data;boundary=----WebKitFormBoundaryANvPYcePLfi8AM0f;charset=UTF-8' is not supported
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodArgumentResolver.readWithMessageConverters(AbstractMessageConverterMethodArgumentResolver.java:235) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.readWithMessageConverters(RequestResponseBodyMethodProcessor.java:181) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.resolveArgument(RequestResponseBodyMethodProcessor.java:156) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:174) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at com.hotel_booking.security.jwt.AuthTokenFilter.doFilterInternal(AuthTokenFilter.java:69) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195) ~[spring-security-web-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317) ~[spring-security-config-7.1.1.jar:7.1.1]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+
+2026-11-09T13:35:40.169+08:00  INFO 12472 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T13:35:40.178+08:00  INFO 12472 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T13:35:40.185+08:00  INFO 12472 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T13:35:40.191+08:00  INFO 12472 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T13:35:40.202+08:00  INFO 12472 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T13:35:48.758+08:00  INFO 22396 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 22396 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T13:35:48.765+08:00 DEBUG 22396 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T13:35:48.767+08:00  INFO 22396 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T13:35:50.561+08:00  INFO 22396 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T13:35:50.695+08:00  INFO 22396 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 120 ms. Found 5 JPA repository interfaces.
+2026-11-09T13:35:51.663+08:00  INFO 22396 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T13:35:51.687+08:00  INFO 22396 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T13:35:51.687+08:00  INFO 22396 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T13:35:51.767+08:00  INFO 22396 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2853 ms
+2026-11-09T13:35:52.013+08:00  INFO 22396 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T13:35:52.134+08:00  INFO 22396 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T13:35:52.830+08:00  INFO 22396 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T13:35:52.898+08:00  INFO 22396 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T13:35:54.170+08:00  INFO 22396 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4e647f39
+2026-11-09T13:35:54.175+08:00  INFO 22396 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T13:35:54.283+08:00  WARN 22396 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T13:35:54.328+08:00  INFO 22396 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-09T13:35:56.720+08:00  INFO 22396 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T13:35:56.888+08:00  INFO 22396 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T13:35:57.003+08:00  INFO 22396 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T13:35:57.343+08:00 DEBUG 22396 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T13:35:58.224+08:00  WARN 22396 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T13:35:58.352+08:00  INFO 22396 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T13:35:58.353+08:00  WARN 22396 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T13:35:59.084+08:00  INFO 22396 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T13:35:59.091+08:00  INFO 22396 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 11.742 seconds (process running for 13.179)
+2026-11-09T13:36:13.849+08:00  INFO 22396 --- [hotel_booking] [http-nio-9192-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T13:36:13.850+08:00  INFO 22396 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T13:36:13.857+08:00  INFO 22396 --- [hotel_booking] [http-nio-9192-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-09T13:36:38.927+08:00  WARN 22396 --- [hotel_booking] [http-nio-9192-exec-2] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1406, SQLState: 22001
+2026-11-09T13:36:38.928+08:00  WARN 22396 --- [hotel_booking] [http-nio-9192-exec-2] org.hibernate.orm.jdbc.error             : Data truncation: Data too long for column 'description' at row 1
+2026-11-09T13:36:38.945+08:00  WARN 22396 --- [hotel_booking] [http-nio-9192-exec-2] c.h.exception.GlobalExceptionHandler     : 业务异常: could not execute statement [Data truncation: Data too long for column 'description' at row 1] [insert into room_types (description,is_available,photo,price,room_type,total_guests) values (?,?,?,?,?,?)]; SQL [insert into room_types (description,is_available,photo,price,room_type,total_guests) values (?,?,?,?,?,?)]
+2026-11-09T13:38:14.104+08:00  WARN 22396 --- [hotel_booking] [http-nio-9192-exec-7] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1406, SQLState: 22001
+2026-11-09T13:38:14.104+08:00  WARN 22396 --- [hotel_booking] [http-nio-9192-exec-7] org.hibernate.orm.jdbc.error             : Data truncation: Data too long for column 'description' at row 1
+2026-11-09T13:38:14.107+08:00  WARN 22396 --- [hotel_booking] [http-nio-9192-exec-7] c.h.exception.GlobalExceptionHandler     : 业务异常: could not execute statement [Data truncation: Data too long for column 'description' at row 1] [insert into room_types (description,is_available,photo,price,room_type,total_guests) values (?,?,?,?,?,?)]; SQL [insert into room_types (description,is_available,photo,price,room_type,total_guests) values (?,?,?,?,?,?)]
+2026-11-09T13:38:20.224+08:00  WARN 22396 --- [hotel_booking] [http-nio-9192-exec-8] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1406, SQLState: 22001
+2026-11-09T13:38:20.224+08:00  WARN 22396 --- [hotel_booking] [http-nio-9192-exec-8] org.hibernate.orm.jdbc.error             : Data truncation: Data too long for column 'description' at row 1
+2026-11-09T13:38:20.226+08:00  WARN 22396 --- [hotel_booking] [http-nio-9192-exec-8] c.h.exception.GlobalExceptionHandler     : 业务异常: could not execute statement [Data truncation: Data too long for column 'description' at row 1] [insert into room_types (description,is_available,photo,price,room_type,total_guests) values (?,?,?,?,?,?)]; SQL [insert into room_types (description,is_available,photo,price,room_type,total_guests) values (?,?,?,?,?,?)]
+2026-11-09T13:38:35.175+08:00  INFO 22396 --- [hotel_booking] [http-nio-9192-exec-6] com.hotel_booking.service.AdminService   : 管理员 id 1 新增了房型: E500
+2026-11-09T13:38:44.323+08:00  INFO 22396 --- [hotel_booking] [http-nio-9192-exec-9] com.hotel_booking.service.AdminService   : 管理员 id 1 上架了房型 2
+2026-11-09T13:38:56.041+08:00  INFO 22396 --- [hotel_booking] [http-nio-9192-exec-1] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房型 ID: 1
+2026-11-09T13:39:37.587+08:00  INFO 22396 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T13:39:37.596+08:00  INFO 22396 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T13:39:37.605+08:00  INFO 22396 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T13:39:37.609+08:00  INFO 22396 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T13:39:37.626+08:00  INFO 22396 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-09T16:54:28.163+08:00  INFO 23672 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Starting HotelBookingApplication using Java 25.0.4.1 with PID 23672 (C:\Users\10526\Desktop\projects\hotel_booking\backend\target\classes started by 10526 in C:\Users\10526\Desktop\projects\hotel_booking)
+2026-11-09T16:54:28.176+08:00 DEBUG 23672 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-09T16:54:28.178+08:00  INFO 23672 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T16:54:30.265+08:00  INFO 23672 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-09T16:54:30.365+08:00  INFO 23672 --- [hotel_booking] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 86 ms. Found 5 JPA repository interfaces.
+2026-11-09T16:54:31.203+08:00  INFO 23672 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 9192 (http)
+2026-11-09T16:54:31.233+08:00  INFO 23672 --- [hotel_booking] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-09T16:54:31.233+08:00  INFO 23672 --- [hotel_booking] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-09T16:54:31.333+08:00  INFO 23672 --- [hotel_booking] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2963 ms
+2026-11-09T16:54:31.693+08:00  INFO 23672 --- [hotel_booking] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-09T16:54:31.909+08:00  INFO 23672 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-09T16:54:33.389+08:00  INFO 23672 --- [hotel_booking] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-09T16:54:33.472+08:00  INFO 23672 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-09T16:54:34.335+08:00  INFO 23672 --- [hotel_booking] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@50734cea
+2026-11-09T16:54:34.338+08:00  INFO 23672 --- [hotel_booking] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-09T16:54:34.459+08:00  WARN 23672 --- [hotel_booking] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-09T16:54:34.502+08:00  INFO 23672 --- [hotel_booking] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/hotel_booking]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: hotel_booking/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-09T16:54:39.200+08:00  INFO 23672 --- [hotel_booking] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-09T16:54:39.439+08:00  INFO 23672 --- [hotel_booking] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T16:54:39.573+08:00  INFO 23672 --- [hotel_booking] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-09T16:54:40.051+08:00 DEBUG 23672 --- [hotel_booking] [main] c.h.security.jwt.AuthTokenFilter         : Filter 'authTokenFilter' configured for use
+2026-11-09T16:54:41.051+08:00  WARN 23672 --- [hotel_booking] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-09T16:54:41.176+08:00  INFO 23672 --- [hotel_booking] [main] eAuthenticationProviderManagerConfigurer : Found 2 AuthenticationProvider beans, with names [userAuthProvider, adminAuthProvider]. Global Authentication Manager will not be configured with AuthenticationProviders. Consider publishing a single AuthenticationProvider bean, or wiring your Providers directly using the DSL.
+2026-11-09T16:54:41.177+08:00  WARN 23672 --- [hotel_booking] [main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [adminDetailsService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-11-09T16:54:42.370+08:00  INFO 23672 --- [hotel_booking] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9192 (http) with context path '/'
+2026-11-09T16:54:42.379+08:00  INFO 23672 --- [hotel_booking] [main] c.hotel_booking.HotelBookingApplication  : Started HotelBookingApplication in 16.351 seconds (process running for 18.55)
+2026-11-09T16:55:21.333+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-09T16:55:21.334+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-09T16:55:21.335+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-09T17:06:49.416+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-2] com.hotel_booking.service.AdminService   : 管理员 id 1 上架了房间 202，并确保其所属房型已上架
+2026-11-09T17:06:59.609+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-8] com.hotel_booking.service.AdminService   : 管理员 id 1 更新了房间 ID: 1
+2026-11-09T17:07:06.386+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-6] com.hotel_booking.service.AdminService   : 管理员 id 1 上架了房间 102，并确保其所属房型已上架
+2026-11-09T17:07:17.587+08:00  WARN 23672 --- [hotel_booking] [http-nio-9192-exec-9] c.h.exception.GlobalExceptionHandler     : 业务异常: Room number 102 already exists.
+2026-11-09T17:07:21.862+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-3] com.hotel_booking.service.AdminService   : 管理员 id 1 新增了房间: 103, 所属房型: E500
+2026-11-09T17:07:28.714+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-10] com.hotel_booking.service.AdminService   : 管理员 id 1 上架了房间 103，并确保其所属房型已上架
+2026-11-09T17:07:31.591+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-1] com.hotel_booking.service.AdminService   : 管理员 id 1 下架了房间: 202
+2026-11-09T17:16:26.120+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-10] com.hotel_booking.service.AdminService   : 管理员 id 1 将订单 id 4 状态改为 CHECKIN
+2026-11-09T17:16:33.235+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-1] com.hotel_booking.service.AdminService   : 管理员 id 1 将订单 id 4 状态改为 COMPLETED
+2026-11-09T17:28:38.971+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-6] c.h.controller.AuthController            : 管理员登录成功: username=admin1, role=ADMIN
+2026-11-09T17:29:10.065+08:00  WARN 23672 --- [hotel_booking] [http-nio-9192-exec-2] c.h.exception.GlobalExceptionHandler     : 业务异常: Cannot invoke "com.hotel_booking.security.user.HotelUserDetails.getId()" because "userDetails" is null
+2026-11-09T17:29:10.081+08:00  WARN 23672 --- [hotel_booking] [http-nio-9192-exec-1] c.h.exception.GlobalExceptionHandler     : 业务异常: Cannot invoke "com.hotel_booking.security.user.HotelUserDetails.getId()" because "userDetails" is null
+2026-11-09T17:41:04.727+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-4] c.h.controller.AuthController            : 用户登录成功: username=user1, role=USER
+2026-11-09T17:41:32.804+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-5] c.h.controller.AuthController            : 管理员登录成功: username=admin1, role=ADMIN
+2026-11-09T17:42:11.440+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-3] c.h.controller.AuthController            : 管理员登录成功: username=admin1, role=ADMIN
+2026-11-09T17:42:35.033+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-10] c.h.controller.AuthController            : 用户登录成功: username=user1, role=USER
+2026-11-09T17:43:01.083+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-8] com.hotel_booking.service.UserService    : 用户 id 1 预定了房型 2 房间 3
+2026-11-09T17:46:34.211+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-10] c.h.controller.AuthController            : 管理员登录成功: username=admin1, role=ADMIN
+2026-11-09T17:47:09.625+08:00  INFO 23672 --- [hotel_booking] [http-nio-9192-exec-2] c.h.controller.AuthController            : 用户登录成功: username=user1, role=USER
+2026-11-09T17:51:05.709+08:00  INFO 23672 --- [hotel_booking] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-09T17:51:05.720+08:00  INFO 23672 --- [hotel_booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-09T17:51:05.739+08:00  INFO 23672 --- [hotel_booking] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-09T17:51:05.753+08:00  INFO 23672 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-09T17:51:05.757+08:00  INFO 23672 --- [hotel_booking] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

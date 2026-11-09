@@ -1,0 +1,106 @@
+/* src/pages/Register.css */
+.register-page-container {
+    display: flex;
+    /* 👇 关键：用 min-height 代替 height，让内容多的时候能自动往下撑开 */
+    min-height: calc(100vh - 90px); 
+    background-color: #FAFAFA; /* 添加一个极淡的底色，让表单好看点 */
+    justify-content: center;
+    align-items: center; /* 让表单在屏幕中居中 */
+    padding: 40px 20px;
+}
+
+/* 隐藏原先左侧图片的样式，保留不影响 */
+.reg-image-section { display: none; }
+
+/* Right Side Form */
+.reg-form-section {
+    width: 100%;
+    max-width: 500px; /* 限制表单的最大宽度 */
+    background-color: var(--bg-white);
+    padding: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); /* 加一点阴影，让白色表单浮起来 */
+    border: 1px solid var(--border-light);
+}
+
+.reg-container {
+    width: 100%;
+}
+
+.reg-title {
+    font-size: 32px;
+    font-weight: 300;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+    text-align: center; /* 标题居中 */
+}
+
+/* Inputs */
+.reg-input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+}
+
+.reg-input-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-gray);
+    margin-bottom: 8px;
+}
+
+.reg-input-group input {
+    border: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 10px 0;
+    font-size: 15px;
+    color: var(--text-black);
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.reg-input-group input:focus {
+    border-bottom-color: var(--accent-gold);
+}
+
+/* Submit Button */
+.reg-btn-submit {
+    width: 100%;
+    background-color: var(--text-black);
+    color: var(--bg-white);
+    border: none;
+    padding: 16px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+.reg-btn-submit:hover {
+    background-color: var(--accent-gold);
+}
+
+/* Footer (Login Link) */
+.reg-login-link {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.reg-login-link a {
+    color: var(--text-black);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 5px;
+    transition: color 0.3s;
+}
+
+.reg-login-link a:hover {
+    color: var(--accent-gold);
+}

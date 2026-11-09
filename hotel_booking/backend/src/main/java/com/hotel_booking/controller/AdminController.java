@@ -47,7 +47,7 @@ public class AdminController {
     @PostMapping("/room_type/add")
     public ResponseEntity<String> addRoomType(
             @AuthenticationPrincipal HotelAdminDetails adminDetails,
-            AdminRoomTypeAddRequest dto) {
+            @ModelAttribute AdminRoomTypeAddRequest dto) {
         adminService.addRoomType(adminDetails.getId(), dto);
         return ResponseEntity.ok("RoomType added successfully.");
     }
@@ -55,11 +55,12 @@ public class AdminController {
     /**
      * 修改房型（局部更新）
      */
-    @PostMapping("/room_type/{roomTypeId}/update")
+    @PostMapping("/room_type/update/{roomTypeId}")
     public ResponseEntity<String> updateRoomType(
             @AuthenticationPrincipal HotelAdminDetails adminDetails,
             @PathVariable Long roomTypeId,
-            AdminRoomTypeUpdateRequest dto) {
+            @ModelAttribute AdminRoomTypeUpdateRequest dto) {
+
         adminService.updateRoomType(adminDetails.getId(), roomTypeId, dto);
         return ResponseEntity.ok("RoomType updated successfully.");
     }
@@ -67,7 +68,7 @@ public class AdminController {
     /**
      * 上架房型
      */
-    @PutMapping("/room_type/{roomTypeId}/enable")
+    @PutMapping("/room_type/enable/{roomTypeId}")
     public ResponseEntity<String> enableRoomType(
             @AuthenticationPrincipal HotelAdminDetails adminDetails,
             @PathVariable Long roomTypeId) {
@@ -78,7 +79,7 @@ public class AdminController {
     /**
      * 下架房型
      */
-    @PutMapping("/room_type/{roomTypeId}/disable")
+    @PutMapping("/room_type/disable/{roomTypeId}")
     public ResponseEntity<String> disableRoomType(
             @AuthenticationPrincipal HotelAdminDetails adminDetails,
             @PathVariable Long roomTypeId) {
@@ -103,7 +104,7 @@ public class AdminController {
     @PostMapping("/room/add")
     public ResponseEntity<String> addRoom(
             @AuthenticationPrincipal HotelAdminDetails adminDetails,
-            AdminRoomAddRequest dto) {
+            @RequestBody AdminRoomAddRequest dto) {
         adminService.addRoom(adminDetails.getId(), dto);
         return ResponseEntity.ok("Room added successfully.");
     }
@@ -111,11 +112,11 @@ public class AdminController {
     /**
      * 修改物理房间（局部更新）
      */
-    @PostMapping("/room/{roomId}/update")
+    @PostMapping("/room/update/{roomId}")
     public ResponseEntity<String> updateRoom(
             @AuthenticationPrincipal HotelAdminDetails adminDetails,
             @PathVariable Long roomId,
-            AdminRoomUpdateRequest dto) {
+            @RequestBody AdminRoomUpdateRequest dto) {
         adminService.updateRoom(adminDetails.getId(), roomId, dto);
         return ResponseEntity.ok("Room updated successfully.");
     }
@@ -123,7 +124,7 @@ public class AdminController {
     /**
      * 上架物理房间（会联动上架房型）
      */
-    @PutMapping("/room/{roomId}/enable")
+    @PutMapping("/room/enable/{roomId}")
     public ResponseEntity<String> enableRoom(
             @AuthenticationPrincipal HotelAdminDetails adminDetails,
             @PathVariable Long roomId) {
@@ -134,11 +135,33 @@ public class AdminController {
     /**
      * 下架物理房间
      */
-    @PutMapping("/room/{roomId}/disable")
+    @PutMapping("/room/disable/{roomId}")
     public ResponseEntity<String> disableRoom(
             @AuthenticationPrincipal HotelAdminDetails adminDetails,
             @PathVariable Long roomId) {
         adminService.disableRoom(adminDetails.getId(), roomId);
         return ResponseEntity.ok("room disabled successfully.");
+    }
+
+    /**
+     * 更改订单状态pending -> check_in
+     */
+    @PutMapping("/booking/check_in/{bookingId}")
+    public ResponseEntity<String> checkInBooking(
+            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @PathVariable Long bookingId) {
+        adminService.checkInBooking(adminDetails.getId(), bookingId);
+        return ResponseEntity.ok("booking check in successfully.");
+    }
+
+    /**
+     * 更改订单状态 check_in -> completed
+     */
+    @PutMapping("/booking/completed/{bookingId}")
+    public ResponseEntity<String> completedBooking(
+            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @PathVariable Long bookingId) {
+        adminService.completedBooking(adminDetails.getId(), bookingId);
+        return ResponseEntity.ok("booking completed successfully.");
     }
 }

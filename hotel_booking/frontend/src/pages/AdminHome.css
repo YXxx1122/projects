@@ -1,0 +1,51 @@
+/* src/pages/AdminHome.css */
+.admin-hero-section {
+    display: flex;
+    max-width: 1300px;
+    margin: 100px auto;
+    padding: 0 40px;
+    align-items: center;
+    gap: 80px;
+}
+
+.admin-hero-text {
+    flex: 1;
+}
+
+.admin-hero-text h1 {
+    font-size: 46px;
+    font-weight: 300;
+    color: var(--text-black);
+    margin-bottom: 30px;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+.admin-hero-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+    text-align: justify;
+}
+
+.admin-hero-image {
+    flex: 1.2;
+    overflow: hidden;
+}
+
+.admin-hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    filter: brightness(0.9) contrast(1.1); 
+}
+
+/* 响应式：小屏幕变成上下排列 */
+@media (max-width: 900px) {
+    .admin-hero-section {
+        flex-direction: column;
+        margin: 50px auto;
+    }
+}

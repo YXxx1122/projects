@@ -1,0 +1,15 @@
+/* src/App.css */
+:root {
+    --bg-white: #FFFFFF;
+    --text-black: #1A1A1A;
+    --text-gray: #666666;
+    --accent-gold: #BFA15F;
+    --border-light: #EAEAEA;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--bg-white);
+    color: var(--text-black);
+    -webkit-font-smoothing: antialiased;
+}

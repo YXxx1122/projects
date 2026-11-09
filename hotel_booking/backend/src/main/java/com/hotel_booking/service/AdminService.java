@@ -1,10 +1,7 @@
 package com.hotel_booking.service;
 
 import com.hotel_booking.dto.admin.*;
-import com.hotel_booking.model.Admin;
-import com.hotel_booking.model.Booking;
-import com.hotel_booking.model.Room;
-import com.hotel_booking.model.RoomType;
+import com.hotel_booking.model.*;
 import com.hotel_booking.repository.AdminRepository;
 import com.hotel_booking.repository.BookingRepository;
 import com.hotel_booking.repository.RoomRepository;
@@ -106,6 +103,36 @@ public class AdminService implements IAdminService {
         roomTypeRepository.save(roomType);
 
         log.info("管理员 id {} 上架了房型 {}", adminId, roomTypeId);
+    }
+
+    @Override
+    public void checkInBooking(Long adminId, Long bookingId) {
+        Booking booking = bookingRepository.findByBookingId(bookingId);
+        if (booking == null) {
+            throw new RuntimeException("booking does not exist");
+        }
+        if (booking.getStatus() != BookingStatus.PENDING) {
+            throw new RuntimeException("booking status cannot change to CHECKIN");
+        }
+        booking.setStatus(BookingStatus.CHECKED_IN);
+        bookingRepository.save(booking);
+
+        log.info("管理员 id {} 将订单 id {} 状态改为 CHECKIN", adminId, bookingId);
+    }
+
+    @Override
+    public void completedBooking(Long adminId, Long bookingId) {
+        Booking booking = bookingRepository.findByBookingId(bookingId);
+        if (booking == null) {
+            throw new RuntimeException("booking does not exist");
+        }
+        if (booking.getStatus() != BookingStatus.CHECKED_IN) {
+            throw new RuntimeException("booking status cannot change to COMPLETED");
+        }
+        booking.setStatus(BookingStatus.COMPLETED);
+        bookingRepository.save(booking);
+
+        log.info("管理员 id {} 将订单 id {} 状态改为 COMPLETED", adminId, bookingId);
     }
 
     @Override

@@ -1,0 +1,70 @@
+/* src/components/Navbar.css */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    height: 90px;
+    background-color: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-black);
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: var(--accent-gold);
+}
+
+/* Active State */
+.nav-links a.active {
+    color: var(--accent-gold) !important;
+    font-weight: 500;
+    border-bottom: 1px solid var(--accent-gold);
+    padding-bottom: 5px;
+}
+
+.nav-username {
+    color: var(--text-black);
+    font-size: 14px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.nav-logout-btn {
+    background: transparent;
+    border: none;
+    color: #C62828; /* 红色区分 */
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.3s;
+}
+
+.nav-logout-btn:hover {
+    opacity: 0.7;
+}

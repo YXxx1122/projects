@@ -1,0 +1,175 @@
+/* src/pages/admin/AdminRoomTypeEdit.css */
+.admin-edit-container {
+    max-width: 900px;
+    margin: 60px auto 100px;
+    padding: 0 20px;
+}
+
+.admin-edit-header {
+    margin-bottom: 40px;
+}
+
+.admin-edit-header h1 {
+    font-size: 32px;
+    font-weight: 300;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+}
+
+.admin-edit-header p {
+    color: var(--text-gray);
+    font-size: 16px;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.admin-edit-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+.admin-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* 上传区域 */
+.admin-upload-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-upload-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-gray);
+    margin-bottom: 15px;
+}
+
+.admin-upload-box {
+    width: 100%;
+    height: 300px;
+    border: 1px dashed var(--border-light);
+    background: #FAFAFA;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.admin-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-file-input {
+    display: none;
+}
+
+.admin-upload-btn {
+    position: absolute;
+    bottom: 20px;
+    background: var(--bg-white);
+    border: 1px solid var(--text-black);
+    padding: 8px 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.admin-upload-btn:hover {
+    background: var(--text-black);
+    color: var(--bg-white);
+}
+
+/* 字段区域 */
+.admin-edit-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.admin-input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-input-group.full-width {
+    grid-column: span 2;
+}
+
+.admin-input-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-gray);
+    margin-bottom: 10px;
+}
+
+.admin-input-group input,
+.admin-input-group textarea {
+    border: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 10px 0;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text-black);
+    background: transparent;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.admin-input-group textarea {
+    border: 1px solid var(--border-light);
+    padding: 15px;
+    resize: vertical;
+}
+
+.admin-input-group input:focus,
+.admin-input-group textarea:focus {
+    border-color: var(--accent-gold);
+}
+
+/* 底部按钮 */
+.admin-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+}
+
+.admin-btn-cancel {
+    background: transparent;
+    border: 1px solid var(--border-light);
+    padding: 15px 30px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-btn-cancel:hover { border-color: var(--text-black); }
+
+.admin-btn-save {
+    background: var(--text-black);
+    color: var(--bg-white);
+    border: none;
+    padding: 15px 40px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-btn-save:hover { background: var(--accent-gold); }

@@ -26,4 +26,8 @@ public interface IAdminService {
     void enableRoom(Long adminId, Long roomId);
 
     void enableRoomType(Long adminId, Long roomTypeId);
+
+    void checkInBooking(Long adminId, Long bookingId);
+
+    void completedBooking(Long adminId, Long bookingId);
 }
