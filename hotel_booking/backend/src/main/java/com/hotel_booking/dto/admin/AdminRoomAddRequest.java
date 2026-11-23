@@ -1,5 +1,6 @@
 package com.hotel_booking.dto.admin;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 /**
@@ -7,6 +8,8 @@ import lombok.Data;
  */
 @Data
 public class AdminRoomAddRequest {
+    @NotBlank(message = "roomNum cannot be blank")
     private String roomNum;
+    @NotBlank(message = "roomType cannot be blank")
     private String roomType;
 }

@@ -7,7 +7,6 @@ import com.hotel_booking.model.*;
 import com.hotel_booking.repository.BookingRepository;
 import com.hotel_booking.repository.RoomTypeRepository;
 import com.hotel_booking.repository.UserRepository;
-import com.hotel_booking.utils.Utils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
