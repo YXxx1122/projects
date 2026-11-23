@@ -14,6 +14,8 @@ The two sides log in with different accounts and use different perspectives of t
 
 ## 2.1 Architecture
 
+![](./imgs/system_framework.png)
+
 The system adopts a front-end/back-end separated architecture: React handles the page interaction, Spring Boot handles the business logic and data storage, and the two communicate only through HTTP interfaces.
 
 **(1) Overall Structure**
@@ -63,7 +65,7 @@ The system adopts a front-end/back-end separated architecture: React handles the
 
 ## 3.1 Entity-Relationship diagram
 
-<img src="./imgs/E-R.png" width="400" height="400" alt="ER Diagram">
+<img src="./imgs/E-R.png" alt="ER Diagram">
 
 ## 3.2 Table Field Details
 
@@ -214,29 +216,13 @@ Every failure returns a uniform JSON body, so the front end never receives a raw
 
 ### 4.3.1 Public Functions
 
-#### 4.3.1.1 Endpoints
-
 Base path: `/public`. These endpoints are permitted by the security filter chain and require no token.
 
 | Method | Endpoint | Request Body | Response Body | Status | Description |
 | --- | --- | --- | --- | --- | --- |
 | `GET` | `/room_types` | — | Array of `PublicRoomTypeCheckResponse` | `200` | List all available room types for public display |
 
-#### 4.3.1.2 Response fields
-    
-1. `PublicRoomTypeCheckResponse`
-
-    | Field | Type | Description |
-    | --- | --- | --- |
-    | `roomType` | `String` | Room type name |
-    | `price` | `BigDecimal` | Base price per night |
-    | `description` | `String` | Description of the room type |
-    | `photo` | `String` | Room photo as a Base64-encoded string |
-    | `totalGuests` | `Integer` | Maximum number of guests |
-
 ### 4.3.2 User Business Functions
-
-#### 4.3.2.1 Endpoints
 
 Base path: `/user`.
 
@@ -254,41 +240,7 @@ Base path: `/user`.
     | --- | --- | --- | --- | --- | --- |
     | `POST` | `/register` | `UserRegisterRequest` | registration succeed message | `200` | Process the user registration request |
 
-#### 4.3.2.2 Request fields
-
-1. `UserBookRoomRequest`
-
-    | Field | Type | Validation | Description |
-    | --- | --- | --- | --- |
-    | `roomType` | `String` | `@NotBlank` | Room type name |
-    | `checkInDate` | `LocalDate` | `@NotNull` `@FutureOrPresent` | Check-in date; must not be in the past |
-    | `checkOutDate` | `LocalDate` | `@NotNull` `@FutureOrPresent` | Check-out date; must not be in the past |
-
-2. `UserRegisterRequest`
-
-    | Field | Type | Validation | Description |
-    | --- | --- | --- | --- |
-    | `userName` | String | `@NotBlank` | Login account, unique across `users` |
-    | `firstName` | String | — | First name |
-    | `lastName` | String | — | Last name |
-    | `email` | String | `@NotBlank` | Contact email, unique across `users` |
-    | `password` | String | `@NotBlank` | Raw password, hashed with BCrypt before storage |
-
-#### 4.3.2.3 Response fields
-
-1. `UserBookingCheckResponse`
-
-    | Field | Type | Description |
-    | --- | --- | --- |
-    | `id` | `Long` | Unique identifier of the booking |
-    | `checkInDate` | `LocalDate` | Check-in date, ISO-8601 (`yyyy-MM-dd`) |
-    | `checkOutDate` | `LocalDate` | Check-out date, ISO-8601 (`yyyy-MM-dd`) |
-    | `totalPrice` | `BigDecimal` | Total price frozen at the moment the booking was placed |
-    | `status` | `BookingStatus` | Current booking status: `PENDING` / `CHECKED_IN` / `COMPLETED` / `CANCELLED` |
-    | `roomTypeSnapshot` | `String` | Room type name recorded at booking time |
-    | `roomPriceSnapshot` | `BigDecimal` | Room type unit price recorded at booking time |
-
-#### 4.3.2.4 Design highlights
+**Design highlights:**
 
 1. **Booking Flow (`/book_room`)**
 
@@ -318,8 +270,6 @@ Base path: `/user`.
 
 ### 4.3.3 Admin Business Functions
 
-#### 4.3.3.1 Endpoints
-
 Base path: `/admin`. These endpoints require a valid JWT carrying `ROLE_ADMIN`.
 
 | Method | Endpoint | Request Body | Response Body | Status | Description |
@@ -337,80 +287,6 @@ Base path: `/admin`. These endpoints require a valid JWT carrying `ROLE_ADMIN`.
 | `PUT` | `/room/disable/{roomId}` | - | plain text success message | `200` | Take the room offline |
 | `PUT` | `/booking/check_in/{bookingId}` | - | plain text success message | `200` | Advance the booking status from PENDING to CHECKED_IN |
 | `PUT` | `/booking/completed/{bookingId}` | - | plain text success message | `200` | Advance the booking status from CHECKED_IN to COMPLETED |
-
-#### 4.3.3.2 Request fields
-
-1. `AdminRoomTypeAddRequest`
-
-    | Field | Type | Validation | Description |
-    | --- | --- | --- | --- |
-    | `roomType` | `String` | `@NotBlank` | Room type name, unique across room_types |
-    | `price` | `BigDecimal` | `@NotNull` | Unit price per night |
-    | `description` | `String` | — | Room type description |
-    | `photo` | `MultipartFile` | — | Room image uploaded as a file part, stored as LONGBLOB |
-    | `totalGuests` | `Integer` | `@NotNull` | Maximum number of guests the room type holds |
-
-2. `AdminRoomTypeUpdateRequest`
-
-    | Field | Type | Validation | Description |
-    | --- | --- | --- | --- |
-    | `price` | `BigDecimal` | — | New unit price; applied only when not null |
-    | `description` | `String` | — | New description; applied only when it contains text |
-    | `photo` | `MultipartFile` | — | Replacement image; applied only when a non-empty file is sent |
-    | `totalGuests` | `Integer` | —	| New guest capacity; applied only when not null |
-
-3. `AdminRoomAddRequest`
-
-    | Field | Type | Validation | Description |
-    | --- | --- | --- | --- |
-    | `roomNum` | `String` | `@NotBlank` | Physical room number, unique across rooms |
-    | `roomType` | `String` | `@NotBlank` | Name of the existing room type this room belongs to |
-
-4. `AdminRoomUpdateRequest`
-
-    | Field | Type | Validation | Description |
-    | --- | --- | --- | --- |
-    | `roomNum` | `String` | — | New room number; applied only when non-blank, must stay unique |
-    | `roomType` | `String` | — | Move the room to another existing room type; applied only when not null |
-
-#### 4.3.3.3 Response fields
-
-1. `AdminBookingCheckResponse`
-
-    | Field | Type | Description |
-    | --- | --- | --- |
-    | `bookingId` | `Long` | Unique identifier of the booking |
-    | `userName` | `String` | Login account of the guest who placed the booking |
-    | `userLastName` | `String` | Last name of the guest |
-    | `userEmail` | `String` | Contact email of the guest |
-    | `roomDto` | `AdminRoomCheckResponse` | Nested physical room assigned to the booking |
-    | `checkInDate` | `LocalDate` | Check-in date, ISO-8601 (yyyy-MM-dd) |
-    | `checkOutDate` | `LocalDate` | Check-out date, ISO-8601 (yyyy-MM-dd) |
-    | `totalPrice` | `BigDecimal` | Total price frozen at the moment the booking was placed |
-    | `status` | `BookingStatus` | Current booking status: `PENDING` / `CHECKED_IN` / `COMPLETED` / `CANCELLED` |
-    | `roomTypeSnapshot` | `String` | Room type name recorded at booking time |
-    | `roomPriceSnapshot` | `BigDecimal` | Room type unit price recorded at booking time |
-
-2. `AdminRoomCheckResponse`
-
-    | Field | Type | Description |
-    | --- | --- | --- |
-    | `id` | `Long` | Unique identifier of the room |
-    | `roomNum` | `String` | Physical room number |
-    | `roomTypeDto` | `AdminRoomTypeCheckResponse` | Nested room type this room belongs to |
-    | `isAvailable` | `Boolean` | Availability flag; false means the room is offline |
-
-3. `AdminRoomTypeCheckResponse`
-
-    | Field | Type | Description |
-    | --- | --- | --- |
-    | `id` | `Long` | Unique identifier of the room type |
-    | `roomType` | `String` | Room type name |
-    | `price` | `BigDecimal` | Unit price per night |
-    | `description` | `String` | Room type description |
-    | `photo` | `String` | Room image encoded as a Base64 string |
-    | `totalGuests` | `Integer` | Maximum number of guests the room type holds |
-    | `isAvailable` | `Boolean` | Availability flag; false means the room type is offline or still a draft |
 
 ### 4.3.4 Auth Functions
 
@@ -434,3 +310,115 @@ Base path: `/admin`. These endpoints require a valid JWT carrying `ROLE_ADMIN`.
 规范化返回值状态，比如200、201等等
 
 把user login挪到authcontroller里面，然后在usercontroller前面加检查hasrole role_user
+
+# 9. DTOs
+
+1. `PublicRoomTypeCheckResponse`
+
+   | Field | Type | Description |
+   | --- | --- | --- |
+   | `roomType` | `String` | Room type name |
+   | `price` | `BigDecimal` | Base price per night |
+   | `description` | `String` | Description of the room type |
+   | `photo` | `String` | Room photo as a Base64-encoded string |
+   | `totalGuests` | `Integer` | Maximum number of guests |
+
+2. `UserBookRoomRequest`
+
+   | Field | Type | Validation | Description |
+   | --- | --- | --- | --- |
+   | `roomType` | `String` | `@NotBlank` | Room type name |
+   | `checkInDate` | `LocalDate` | `@NotNull` `@FutureOrPresent` | Check-in date; must not be in the past |
+   | `checkOutDate` | `LocalDate` | `@NotNull` `@FutureOrPresent` | Check-out date; must not be in the past |
+
+3. `UserRegisterRequest`
+
+   | Field | Type | Validation | Description |
+   | --- | --- | --- | --- |
+   | `userName` | String | `@NotBlank` | Login account, unique across `users` |
+   | `firstName` | String | — | First name |
+   | `lastName` | String | — | Last name |
+   | `email` | String | `@NotBlank` | Contact email, unique across `users` |
+   | `password` | String | `@NotBlank` | Raw password, hashed with BCrypt before storage |
+
+4. `UserBookingCheckResponse`
+
+   | Field | Type | Description |
+   | --- | --- | --- |
+   | `id` | `Long` | Unique identifier of the booking |
+   | `checkInDate` | `LocalDate` | Check-in date, ISO-8601 (`yyyy-MM-dd`) |
+   | `checkOutDate` | `LocalDate` | Check-out date, ISO-8601 (`yyyy-MM-dd`) |
+   | `totalPrice` | `BigDecimal` | Total price frozen at the moment the booking was placed |
+   | `status` | `BookingStatus` | Current booking status: `PENDING` / `CHECKED_IN` / `COMPLETED` / `CANCELLED` |
+   | `roomTypeSnapshot` | `String` | Room type name recorded at booking time |
+   | `roomPriceSnapshot` | `BigDecimal` | Room type unit price recorded at booking time |
+
+5. `AdminRoomTypeAddRequest`
+
+   | Field | Type | Validation | Description |
+   | --- | --- | --- | --- |
+   | `roomType` | `String` | `@NotBlank` | Room type name, unique across room_types |
+   | `price` | `BigDecimal` | `@NotNull` | Unit price per night |
+   | `description` | `String` | — | Room type description |
+   | `photo` | `MultipartFile` | — | Room image uploaded as a file part, stored as LONGBLOB |
+   | `totalGuests` | `Integer` | `@NotNull` | Maximum number of guests the room type holds |
+
+6. `AdminRoomTypeUpdateRequest`
+
+   | Field | Type | Validation | Description |
+   | --- | --- | --- | --- |
+   | `price` | `BigDecimal` | — | New unit price; applied only when not null |
+   | `description` | `String` | — | New description; applied only when it contains text |
+   | `photo` | `MultipartFile` | — | Replacement image; applied only when a non-empty file is sent |
+   | `totalGuests` | `Integer` | —	| New guest capacity; applied only when not null |
+
+7. `AdminRoomAddRequest`
+
+   | Field | Type | Validation | Description |
+   | --- | --- | --- | --- |
+   | `roomNum` | `String` | `@NotBlank` | Physical room number, unique across rooms |
+   | `roomType` | `String` | `@NotBlank` | Name of the existing room type this room belongs to |
+
+8. `AdminRoomUpdateRequest`
+
+   | Field | Type | Validation | Description |
+   | --- | --- | --- | --- |
+   | `roomNum` | `String` | — | New room number; applied only when non-blank, must stay unique |
+   | `roomType` | `String` | — | Move the room to another existing room type; applied only when not null |
+
+9. `AdminBookingCheckResponse`
+
+   | Field | Type | Description |
+   | --- | --- | --- |
+   | `bookingId` | `Long` | Unique identifier of the booking |
+   | `userName` | `String` | Login account of the guest who placed the booking |
+   | `userLastName` | `String` | Last name of the guest |
+   | `userEmail` | `String` | Contact email of the guest |
+   | `roomDto` | `AdminRoomCheckResponse` | Nested physical room assigned to the booking |
+   | `checkInDate` | `LocalDate` | Check-in date, ISO-8601 (yyyy-MM-dd) |
+   | `checkOutDate` | `LocalDate` | Check-out date, ISO-8601 (yyyy-MM-dd) |
+   | `totalPrice` | `BigDecimal` | Total price frozen at the moment the booking was placed |
+   | `status` | `BookingStatus` | Current booking status: `PENDING` / `CHECKED_IN` / `COMPLETED` / `CANCELLED` |
+   | `roomTypeSnapshot` | `String` | Room type name recorded at booking time |
+   | `roomPriceSnapshot` | `BigDecimal` | Room type unit price recorded at booking time |
+
+10. `AdminRoomCheckResponse`
+
+   | Field | Type | Description |
+   | --- | --- | --- |
+   | `id` | `Long` | Unique identifier of the room |
+   | `roomNum` | `String` | Physical room number |
+   | `roomTypeDto` | `AdminRoomTypeCheckResponse` | Nested room type this room belongs to |
+   | `isAvailable` | `Boolean` | Availability flag; false means the room is offline |
+
+11. `AdminRoomTypeCheckResponse`
+
+   | Field | Type | Description |
+   | --- | --- | --- |
+   | `id` | `Long` | Unique identifier of the room type |
+   | `roomType` | `String` | Room type name |
+   | `price` | `BigDecimal` | Unit price per night |
+   | `description` | `String` | Room type description |
+   | `photo` | `String` | Room image encoded as a Base64 string |
+   | `totalGuests` | `Integer` | Maximum number of guests the room type holds |
+   | `isAvailable` | `Boolean` | Availability flag; false means the room type is offline or still a draft |
