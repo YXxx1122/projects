@@ -56,7 +56,7 @@ The system adopts a front-end/back-end separated architecture: React handles the
 
 - **Business divided by role**: Administrators and users each follow their own independent flow, with two separate route sets on the front end and accounts stored in separate tables in the database, so the permission boundary runs all the way from the page down to the data layer.
 - **Strict DTO isolation**: Interfaces only accept and return dedicated DTOs; entity objects never appear in request or response parameters, so the database structure is not exposed through the interfaces.
-- **Overbooking prevention**: Concurrency is controlled with MySQL optimistic locking, so the same room cannot be sold twice.
+- **Overbooking prevention**: Allocation never trusts a read. Each candidate room is claimed with one conditional `UPDATE ... WHERE version = ?` against a `@Version` column, so the database decides which concurrent request wins; the request that loses simply moves on to the next free room instead of failing the booking.
 - **JWT authentication**: A token serves as the credential and is validated on the server before access is granted; the token is deleted when the user logs out, which revokes it immediately, with expiry as a fallback.
 - **Logging**: Key business points and exceptions are recorded, making it easy to diagnose problems and trace online behavior.
 - **Layered exception handling**: Utility classes catch exceptions and return safe defaults so the flow can continue; the service layer throws as soon as a rule is violated; a global interceptor finally converts every exception into a standard response.
@@ -109,6 +109,7 @@ The system adopts a front-end/back-end separated architecture: React handles the
 | `room_num` / `roomNum` | VARCHAR / String | NOT NULL, UNIQUE | Physical room number (e.g. 101, 202) |
 | `room_type_id` / `roomType` | BIGINT / Long | FK, NOT NULL | ID of the room type it belongs to |
 | `is_available` / `isAvailable` | BIT(1) / Boolean | NOT NULL, Default 0 | Whether it is listed for booking (soft-delete flag) |
+| `version` / `version` | INT / Integer | NOT NULL, Default 0 | Optimistic-lock version. Advanced by every successful claim; managed by JPA through `@Version` and never assigned by application code |
 
 ### 3.2.5 `bookings` (MySQL) / `Booking` (Java Class)
 
@@ -135,6 +136,11 @@ The system adopts a front-end/back-end separated architecture: React handles the
 
 - **Design rationale**: To protect data integrity and to prevent configuration errors on the administrator's side (such as missing price or photo) from polluting what the front end displays.
 - **Business value**: Both `RoomType` and `Room` use the `isAvailable` field to control soft-delete status, and the value defaults to `false` (draft state). A newly created room or room type is therefore invisible to guests; the administrator must finish configuring all details in the back office, verify them, and then manually set the flag to `true` (listed). This not only provides the soft-delete behavior that preserves historical booking information when a room is taken off the shelf, but also prevents dirty data from ever being exposed to users.
+
+**(3) Row version on `rooms` for allocation**
+
+- **Design rationale**: Guarantee that the same physical room is never assigned to two overlapping bookings when requests arrive concurrently.
+- **Business value**: `rooms` carries a `version` column annotated with `@Version`. Allocation deliberately does not rely on JPA's dirty checking: a booking flow that only reads the room emits no `UPDATE`, so the version comparison would never execute and the "lock" would be decorative. The claim is instead written explicitly as `UPDATE rooms SET version = version + 1 WHERE id = ? AND version = ?`, which lets the row lock and the version predicate decide the winner inside one statement. The value is never assigned by application code — only `claimRoom()` advances it, and its type stays `Integer` so that a `NULL` from a legacy row can be normalised to `0` in the service layer.
 
 # 4. Core Functions Description
 
@@ -185,33 +191,6 @@ Every later request passes through `AuthTokenFilter`, a `OncePerRequestFilter` r
 
 Every failure returns a uniform JSON body, so the front end never receives a raw Java stack trace.
 
-### 4.2.4 Authentication flow
-
-<img src="./imgs/jwt-flow.png" width="860" alt="JWT Authentication Flow">
-
-
-[//]: # (这一段JWT流程4.1-4.2还需要改进，回头看吧，以下是豆包给的建议)
-[//]: # (## 写文档前必须处理的三件事)
-
-[//]: # ()
-[//]: # (这几处如果直接写进项目书而不先处理，评审时容易被追问或质疑：)
-
-[//]: # ()
-[//]: # (**1. 2.2 里「token 在 Redis 中留存，登出即删除」与这 8 个类对不上。** 这几个安全类里没有任何 Redis 调用，`JwtUtils` 只做纯 JWT 签发与校验。如果登出逻辑在别的 `LogoutController` 或 `TokenService` 里，那就没问题，把那个类也找出来核对；如果还没写，建议把 2.2 那句话暂时删掉或改成「登出由前端清除本地 token，服务端依靠过期时间自然失效」——否则文档描述的能力比代码多，是明显的减分项。)
-
-[//]: # ()
-[//]: # (**2. 非匿名接口的角色隔离完全依赖 `@PreAuthorize`。** `HotelConfig` 的 URL 规则只有 `anyRequest&#40;&#41;.authenticated&#40;&#41;`，没有 `hasRole` 之类的路径级约束。也就是说，只要某个 `/admin/**` 方法忘了加注解，普通用户拿着自己的合法 token 就能调通。这是这个设计里唯一的真实风险点，建议二选一：要么给 `/admin/**` 加 `.requestMatchers&#40;"/admin/**"&#41;.hasRole&#40;"ADMIN"&#41;` 做兜底，要么在文档里明确写「角色约束由方法级注解保证」，并说明你已逐个核对过。)
-
-[//]: # ()
-[//]: # (**3. 未知账号的 token 会返回 500 而不是 401。** `loadUserByUsername` 抛出的 `UsernameNotFoundException` 属于 `Exception`，会落到 `catch &#40;Exception e&#41;` 分支，返回 `{"error":"Authentication failed"}` + 500。语义上这更像 401/403。只需把 `UsernameNotFoundException` 挪到单独的 catch 里返回 401 即可，也可以在编译阶段就给出修正。)
-
-[//]: # ()
-[//]: # (顺带一个小优化：`validateToken` 内部已经解析了一遍，紧接着又调 `getUsernameFromToken` 和 `getRolesFromToken`，同一个 token 被解析了三次。改成解析一次、取出 `Claims` 再取值，性能和可读性都会更好。)
-
-[//]: # ()
-[//]: # (需要的话，我可以把这个 Mermaid 图渲染成 PNG 给你放进 `imgs`，方便打印或转 Word；或者你把 Controller 发我，我接着把接口文档那一节写完。)
-
-
 ## 4.3 Basic Business Functions
 
 ### 4.3.1 Public Functions
@@ -249,7 +228,7 @@ Base path: `/user`.
    - **Resolve the user by proxy.** `userRepository.getReferenceById(userId)` returns a JPA reference instead of loading the full entity — the booking only needs the user's identifier, so no extra query is issued.
    - **Validate the dates.** Check-in must not fall in the past, and check-out must be later than check-in; both violations raise immediately.
    - **Resolve and verify the room type.** The room type is looked up by name; a missing record or a room type whose `isAvailable` is `false` is rejected before any allocation happens.
-   - **Assign a physical room.** Candidates are the room type's own rooms whose `isAvailable` is `true`; all rooms already occupied within the requested window are fetched in **one** query and removed from the candidate set; the first remaining room is assigned.
+   - **Claim a physical room.** Candidates are the room type's own rooms whose `isAvailable` is `true`, minus every room already occupied within the requested window — fetched in **one** query to avoid an N+1 pattern. The candidates are then shuffled, and each one is claimed in turn with the conditional update described in highlight 3: the first room whose statement affects a row is reserved, while a room that affects zero rows was taken by a competing request and the loop simply moves on to the next candidate. Running out of candidates is the only failure case, and it means the room type really is sold out for those dates.
    - **Price the booking.** `totalPrice = room type unit price × nights`, where nights come from `ChronoUnit.DAYS` between the two dates.
    - **Freeze the snapshot and persist.** The booking is created with status `PENDING`, together with `roomTypeSnapshot` and `roomPriceSnapshot` captured at that moment, then saved.
 
@@ -267,6 +246,17 @@ Base path: `/user`.
    - A valid JWT only proves *who the caller is* — it does not prove that the caller owns the booking named in the request. Since `bookingId` travels in the request and is an easily guessed sequential value, an authenticated user could otherwise submit a token issued to their own account together with somebody else's booking identifier and cancel a reservation that is not theirs.
    - This is a **horizontal privilege escalation** (IDOR / broken object-level authorization) pattern: the attacker never needs to steal credentials or forge a token — a legitimate token issued to their own account is enough, because the endpoint trusts the identity check performed by the filter and stops there.
    - The explicit `booking.user.id == caller.userId` comparison closes that gap: authentication answers *"is this a logged-in user?"*, and this check answers *"is this **that user's** resource?"*. The two questions must be answered separately, otherwise every authenticated user has implicit write access to every other user's data.
+
+3. **Overbooking is prevented by the database, not by the application**
+
+    ![](./imgs/overbooking.png)
+
+    - **The read is never trusted.** The candidate list, the occupied-room query and the `version` values all come from a snapshot taken near the start of the transaction. By the time the booking is written another request may already hold that room, so the snapshot is treated as a hint rather than as a fact.
+    - **One statement settles the race.** `RoomRepository.claimRoom()` issues `UPDATE rooms SET version = version + 1 WHERE id = :roomId AND version = :expectedVersion`. MySQL evaluates the predicate and the increment inside a single row lock, so of several concurrent statements on the same row exactly one can affect a row: `1` means the room now belongs to this booking, `0` means somebody was faster.
+    - **A lost race is not an error.** Because the loser receives `0` instead of an exception, the transaction stays healthy and the loop continues with the next candidate. Nothing is marked rollback-only and the client does not have to retry, so a room type with five free rooms can serve five simultaneous guests instead of failing four of them.
+    - **Shuffling removes the herd effect.** Candidates are shuffled before the loop; otherwise every concurrent request would start from the lowest room id and collide on the same first candidate, turning one free room into four avoidable failures.
+    - **`@Version` alone would not have worked.** An earlier version relied on JPA's dirty checking to emit the `UPDATE`. It silently produces no statement when no field changed, and it surfaces a conflict only at commit time — outside the `try` block that was meant to catch it. Writing the conditional update explicitly makes the check observable at the exact moment it matters.
+    - **The invariant holds under any interleaving.** `rooms.version` advances exactly once per successful claim, and two bookings whose date ranges overlap can never carry the same `room_id`.
 
 ### 4.3.3 Admin Business Functions
 
@@ -290,7 +280,33 @@ Base path: `/admin`. These endpoints require a valid JWT carrying `ROLE_ADMIN`.
 
 ### 4.3.4 Auth Functions
 
-#### 4.3.4.1 Endpoints
+| Method | Endpoint | Request Body | Response Body | Status | Description |
+| --- | --- | --- | --- | --- | --- |
+| `POST` | `/user/login` | `LoginRequest` | `JwtResponse` | `200` | Authenticate a guest account against the users table and issue a `ROLE_USER` token |
+| `POST` | `/admin/login` | `LoginRequest` | `JwtResponse` | `200` | Authenticate a staff account against the admins table and issue a `ROLE_ADMIN` token |
+
+1. `/user/login` requires a guest account and `/admin/login` requires a staff account. Each endpoint is bound to its own `DaoAuthenticationProvider`, so an account stored in `users` cannot log in through `/admin/login` and vice versa.
+2. Invalid credentials return `401` with message `error: Username or password is incorrect`, or `error: Account or password is incorrect`; in both cases `token` is `null`.
+
+![](./imgs/auth_controller.png)
+
+**Design highlights:**
+
+1. **Two identity channels, one issuer**  
+   `HotelConfig` declares two `DaoAuthenticationProvider` beans. `userAuthProvider` is qualified with `userDetailsService` and reads the `users` table; `adminAuthProvider` is qualified with `adminDetailsService` and reads the `admins` table. The authority is not stored in either table: `HotelUserDetails` hard-codes `ROLE_USER` and `HotelAdminDetails` hard-codes `ROLE_ADMIN`, so a single account can never hold both roles, no matter what it submits.  
+   Both channels then converge on the same `JwtUtils.generateTokenForUser()`; `AuthController` only selects the provider and delegates token generation.
+2. **The issuer is identity-agnostic**  
+   `generateTokenForUser(Authentication authentication)` reads `authentication.getName()` for the subject and one role list from `authentication.getAuthorities()` for the `roles` claim. It never casts the principal to a concrete `UserDetails` type, which is exactly why one method can serve both tables; a cast to `HotelUserDetails` would break the admin channel at runtime.  
+   The token carries four parts: `subject` = username, a `roles` claim, `issuedAt`, and `expiration` (`auth.token.expirationInMils`), signed with HS256 using the Base64-decoded `auth.token.jwtSecret` and then returned to the client in the response body.
+3. **The token is a pointer, not an authority**  
+   This is the part worth reading carefully in the diagram. `AuthTokenFilter` decrypts the token to obtain two facts: **who the caller claims to be**, and **which table to look up**. The `roles` claim does exactly one job: `roles.contains("ROLE_ADMIN")` decides whether `HotelAdminDetailsService` or `HotelUserDetailsService` is called.  
+   After that, the account is reloaded, `loadUserByUsername()` rebuilds the authority list from the stored row, and only those authorities are placed into `SecurityContextHolder`. Therefore permission is never read back from the claim. Renaming, role changes, or deleted records take effect on the next request, because the claim is only a hint and the database row is the single source of truth.
+4. **Stateless by construction**  
+   `SessionCreationPolicy.STATELESS` and `csrf().disable()` mean there is no server-side session and no cookie to protect against CSRF: the credential lives in the `Authorization: Bearer <token>` header, which the client has to attach on every request. `AuthTokenFilter` is registered with `addFilterBefore(..., UsernamePasswordAuthenticationFilter.class)`, so verification happens before Spring Security's own authentication filter runs.
+5. **Two enforcement layers, neither redundant**  
+   `HotelConfig` decides **whether a request is authenticated at all** (`/public/**`, `/user/login`, `/admin/login`, `/user/register` → `permitAll()`; everything else → `authenticated()`). `@EnableMethodSecurity` then enables `@PreAuthorize`, which decides **which role may execute the handler**. A request missing these layers fails at the first one with `401`; a request with a valid but insufficient role fails at the second one with `403`.
+6. **Every failure returns JSON, never an HTML error page**  
+   `JwtAuthEntryPoint` covers the "no token on a protected path" case with `401` and `{"error": "Unauthorized", "message": "You may log in and try again!"}`. `AuthTokenFilter` covers "invalid or expired token" with `401` and `{"error": "Invalid or expired token"}`, and sends every other unexpected failure down the `catch (Exception)` branch as `500` and `{"error": "Authentication failed"}`. The front end can therefore decode a single failure shape and never receives a raw stack trace.
 
 # 5. AI 相关
 
@@ -300,16 +316,11 @@ Base path: `/admin`. These endpoints require a valid JWT carrying `ROLE_ADMIN`.
 
 # 8. Future Direction
 
+删掉数据库重新建，写个sql文件最好。测试mysql乐观锁到底能不能用。重新写bookroom功能的readme
+
 增加用户评论，用ai进行情感分析等等
 
-**3. `photo` 用 Base64 塞进 JSON，是个明确的性能坑。** 一张 300KB 的图片转成 Base64 约 400KB，房型列表返回 10 条就是 4MB 的 JSON，首屏会很慢，而且无法被浏览器缓存。常见解法有两种：
-
-- 列表接口不返回 `photo`，改成 `photoUrl`，图片走独立接口 `/public/room_types/{id}/photo` 直接返回二进制，可缓存、可懒加载；
-- 或者保留 Base64，但只在详情接口里返回，列表里给缩略图的 URL。
-
-规范化返回值状态，比如200、201等等
-
-把user login挪到authcontroller里面，然后在usercontroller前面加检查hasrole role_user
+规范化返回值状态，比如200、201等等，检查readme里面说的返回状态和返回值
 
 # 9. DTOs
 
@@ -422,3 +433,17 @@ Base path: `/admin`. These endpoints require a valid JWT carrying `ROLE_ADMIN`.
    | `photo` | `String` | Room image encoded as a Base64 string |
    | `totalGuests` | `Integer` | Maximum number of guests the room type holds |
    | `isAvailable` | `Boolean` | Availability flag; false means the room type is offline or still a draft |
+
+12. `LoginRequest`
+
+    | Field | Type | Validation | Description |
+    | --- | --- | --- | --- |
+    | `username` | `String` | `@NotBlank` | Login account; matched against user_name in `users` table or `admins` table |
+    | `password` | `String` | `@NotBlank` | Raw password; compared inside `DaoAuthenticationProvider` through `BCryptPasswordEncoder.matches()`, never compared as plain strings |
+
+13. `JwtResponse`
+
+    | Field | Type | Description |
+    | --- | --- | --- |
+    | `message` | `String` | Login Successful on success; error: <reason> on failure |
+    | `token` | `String` | The signed JWT, present on success and null on failure |

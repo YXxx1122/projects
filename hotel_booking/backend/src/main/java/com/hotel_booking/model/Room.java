@@ -34,4 +34,8 @@ public class Room {
     @JsonIgnore // 避免转 JSON 时死循环
     @OneToMany(mappedBy = "room", fetch = FetchType.LAZY)
     private List<Booking> bookings;
+
+    @Version
+    @Setter(AccessLevel.NONE) // 防止外部手动乱改版本号
+    private Integer version; // MySQL 乐观锁防超卖
 }
