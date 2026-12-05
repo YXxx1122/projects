@@ -159,7 +159,7 @@ All endpoints fall into one of three classes according to the identity required 
 ### 4.2.1 Login and token issuance
 
 1. The client posts the account and password to `/user/login` or `/admin/login`. Both paths are `permitAll()`, so the JWT filter does not block them.
-2. The matching `DaoAuthenticationProvider` (`userAuthProvider` or `adminAuthProvider`) calls its own `UserDetailsService` — `userDetailsService` queries the `users` table, `adminDetailsService` queries the `admins` table — and wraps the result into `HotelUserDetails` or `HotelAdminDetails`, which hard-code `ROLE_USER` and `ROLE_ADMIN` respectively.
+2. The matching `DaoAuthenticationProvider` (`userAuthProvider` or `adminAuthProvider`) calls its own `UserDetailsService` — `userDetailsService` queries the `users` table, `adminDetailsService` queries the `admins` table — and wraps the result into `UserDetails` or `AdminDetails`, which hard-code `ROLE_USER` and `ROLE_ADMIN` respectively.
 3. The password is compared with `BCryptPasswordEncoder.matches()`, never by string equality.
 4. On success, `JwtUtils.generateTokenForUser()` builds the token: `subject` = username, claim `roles` = the authority list, `issuedAt`, `expiration` = `auth.token.expirationInMils`, signed with **HS256** using the Base64-decoded secret from `auth.token.jwtSecret`.
 5. The token is returned in the response body. The server keeps no session — `SessionCreationPolicy.STATELESS`, and CSRF is disabled because the credential travels in a header rather than a cookie.
@@ -171,7 +171,7 @@ Every later request passes through `AuthTokenFilter`, a `OncePerRequestFilter` r
 1. `parseJwt()` reads the `Authorization` header and accepts only the `Bearer ` prefix; anything else yields no token.
 2. If no token exists, the filter simply continues the chain and lets the authorization rules decide — a public path is served, a protected path is rejected by `JwtAuthEntryPoint` with `401`.
 3. If a token exists, `validateToken()` verifies the signature and the expiration date. Any failure is wrapped into a `JwtException`.
-4. The filter then reads `subject` (username) and the `roles` claim, and chooses the corresponding service: `ROLE_ADMIN` → `HotelAdminDetailsService`, otherwise `HotelUserDetailsService`.
+4. The filter then reads `subject` (username) and the `roles` claim, and chooses the corresponding service: `ROLE_ADMIN` → `AdminDetailsService`, otherwise `UserDetailsService`.
 5. The account is reloaded from the database, so the authorities placed into `SecurityContextHolder` come from the stored record, not from the token payload. The `UsernamePasswordAuthenticationToken` is finally stored in the security context.
 6. The chain continues. The request is now either served, or rejected by the role check with `403`.
 
@@ -277,18 +277,18 @@ Base path: `/admin`. These endpoints require a valid JWT carrying `ROLE_ADMIN`.
 **Design highlights:**
 
 1. **Two identity channels, one issuer**  
-   `HotelConfig` declares two `DaoAuthenticationProvider` beans. `userAuthProvider` is qualified with `userDetailsService` and reads the `users` table; `adminAuthProvider` is qualified with `adminDetailsService` and reads the `admins` table. The authority is not stored in either table: `HotelUserDetails` hard-codes `ROLE_USER` and `HotelAdminDetails` hard-codes `ROLE_ADMIN`, so a single account can never hold both roles, no matter what it submits.  
+   `SecurityConfig` declares two `DaoAuthenticationProvider` beans. `userAuthProvider` is qualified with `userDetailsService` and reads the `users` table; `adminAuthProvider` is qualified with `adminDetailsService` and reads the `admins` table. The authority is not stored in either table: `UserDetails` hard-codes `ROLE_USER` and `AdminDetails` hard-codes `ROLE_ADMIN`, so a single account can never hold both roles, no matter what it submits.  
    Both channels then converge on the same `JwtUtils.generateTokenForUser()`; `AuthController` only selects the provider and delegates token generation.
 2. **The issuer is identity-agnostic**  
-   `generateTokenForUser(Authentication authentication)` reads `authentication.getName()` for the subject and one role list from `authentication.getAuthorities()` for the `roles` claim. It never casts the principal to a concrete `UserDetails` type, which is exactly why one method can serve both tables; a cast to `HotelUserDetails` would break the admin channel at runtime.  
+   `generateTokenForUser(Authentication authentication)` reads `authentication.getName()` for the subject and one role list from `authentication.getAuthorities()` for the `roles` claim. It never casts the principal to a concrete `UserDetails` type, which is exactly why one method can serve both tables; a cast to `UserDetails` would break the admin channel at runtime.  
    The token carries four parts: `subject` = username, a `roles` claim, `issuedAt`, and `expiration` (`auth.token.expirationInMils`), signed with HS256 using the Base64-decoded `auth.token.jwtSecret` and then returned to the client in the response body.
 3. **The token is a pointer, not an authority**  
-   This is the part worth reading carefully in the diagram. `AuthTokenFilter` decrypts the token to obtain two facts: **who the caller claims to be**, and **which table to look up**. The `roles` claim does exactly one job: `roles.contains("ROLE_ADMIN")` decides whether `HotelAdminDetailsService` or `HotelUserDetailsService` is called.  
+   This is the part worth reading carefully in the diagram. `AuthTokenFilter` decrypts the token to obtain two facts: **who the caller claims to be**, and **which table to look up**. The `roles` claim does exactly one job: `roles.contains("ROLE_ADMIN")` decides whether `AdminDetailsService` or `UserDetailsService` is called.  
    After that, the account is reloaded, `loadUserByUsername()` rebuilds the authority list from the stored row, and only those authorities are placed into `SecurityContextHolder`. Therefore permission is never read back from the claim. Renaming, role changes, or deleted records take effect on the next request, because the claim is only a hint and the database row is the single source of truth.
 4. **Stateless by construction**  
    `SessionCreationPolicy.STATELESS` and `csrf().disable()` mean there is no server-side session and no cookie to protect against CSRF: the credential lives in the `Authorization: Bearer <token>` header, which the client has to attach on every request. `AuthTokenFilter` is registered with `addFilterBefore(..., UsernamePasswordAuthenticationFilter.class)`, so verification happens before Spring Security's own authentication filter runs.
 5. **Two enforcement layers, neither redundant**  
-   `HotelConfig` decides **whether a request is authenticated at all** (`/public/**`, `/user/login`, `/admin/login`, `/user/register` → `permitAll()`; everything else → `authenticated()`). `@EnableMethodSecurity` then enables `@PreAuthorize`, which decides **which role may execute the handler**. A request missing these layers fails at the first one with `401`; a request with a valid but insufficient role fails at the second one with `403`.
+   `SecurityConfig` decides **whether a request is authenticated at all** (`/public/**`, `/user/login`, `/admin/login`, `/user/register` → `permitAll()`; everything else → `authenticated()`). `@EnableMethodSecurity` then enables `@PreAuthorize`, which decides **which role may execute the handler**. A request missing these layers fails at the first one with `401`; a request with a valid but insufficient role fails at the second one with `403`.
 6. **Every failure returns JSON, never an HTML error page**  
    `JwtAuthEntryPoint` covers the "no token on a protected path" case with `401` and `{"error": "Unauthorized", "message": "You may log in and try again!"}`. `AuthTokenFilter` covers "invalid or expired token" with `401` and `{"error": "Invalid or expired token"}`, and sends every other unexpected failure down the `catch (Exception)` branch as `500` and `{"error": "Authentication failed"}`. The front end can therefore decode a single failure shape and never receives a raw stack trace.
 

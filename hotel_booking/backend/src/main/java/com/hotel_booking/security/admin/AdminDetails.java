@@ -1,6 +1,6 @@
-package com.hotel_booking.security.user;
+package com.hotel_booking.security.admin;
 
-import com.hotel_booking.model.User;
+import com.hotel_booking.model.Admin;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
@@ -12,28 +12,24 @@ import java.util.List;
 
 @Getter
 @AllArgsConstructor
-public class HotelUserDetails implements UserDetails {
+public class AdminDetails implements UserDetails {
     private final Long id;
     private final String username;
     private final String password;
     private final String email;
-    private final String firstName;
-    private final String lastName;
 
-    public static HotelUserDetails build(User user) {
-        return new HotelUserDetails(
-                user.getId(),
-                user.getUserName(),
-                user.getPassword(),
-                user.getEmail(),
-                user.getFirstName(),
-                user.getLastName()
+    public static AdminDetails build(Admin admin) {
+        return new AdminDetails(
+                admin.getId(),
+                admin.getUserName(),
+                admin.getPassword(),
+                admin.getEmail()
         );
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+        return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
     }
 
     @Override public String getPassword() { return password; }

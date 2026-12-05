@@ -1,7 +1,7 @@
 package com.hotel_booking.controller;
 
 import com.hotel_booking.dto.admin.*;
-import com.hotel_booking.security.admin.HotelAdminDetails;
+import com.hotel_booking.security.admin.AdminDetails;
 import com.hotel_booking.service.IAdminService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -46,7 +46,7 @@ public class AdminController {
      */
     @PostMapping("/room_type/add")
     public ResponseEntity<String> addRoomType(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @ModelAttribute AdminRoomTypeAddRequest dto) {
         adminService.addRoomType(adminDetails.getId(), dto);
         return ResponseEntity.ok("RoomType added successfully.");
@@ -57,7 +57,7 @@ public class AdminController {
      */
     @PostMapping("/room_type/update/{roomTypeId}")
     public ResponseEntity<String> updateRoomType(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @PathVariable Long roomTypeId,
             @ModelAttribute AdminRoomTypeUpdateRequest dto) {
 
@@ -70,7 +70,7 @@ public class AdminController {
      */
     @PutMapping("/room_type/enable/{roomTypeId}")
     public ResponseEntity<String> enableRoomType(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @PathVariable Long roomTypeId) {
         adminService.enableRoomType(adminDetails.getId(), roomTypeId);
         return ResponseEntity.ok("roomType enabled successfully.");
@@ -81,7 +81,7 @@ public class AdminController {
      */
     @PutMapping("/room_type/disable/{roomTypeId}")
     public ResponseEntity<String> disableRoomType(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @PathVariable Long roomTypeId) {
         adminService.disableRoomType(adminDetails.getId(), roomTypeId);
         return ResponseEntity.ok("roomType disabled successfully.");
@@ -103,7 +103,7 @@ public class AdminController {
      */
     @PostMapping("/room/add")
     public ResponseEntity<String> addRoom(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @RequestBody AdminRoomAddRequest dto) {
         adminService.addRoom(adminDetails.getId(), dto);
         return ResponseEntity.ok("Room added successfully.");
@@ -114,7 +114,7 @@ public class AdminController {
      */
     @PostMapping("/room/update/{roomId}")
     public ResponseEntity<String> updateRoom(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @PathVariable Long roomId,
             @RequestBody AdminRoomUpdateRequest dto) {
         adminService.updateRoom(adminDetails.getId(), roomId, dto);
@@ -126,7 +126,7 @@ public class AdminController {
      */
     @PutMapping("/room/enable/{roomId}")
     public ResponseEntity<String> enableRoom(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @PathVariable Long roomId) {
         adminService.enableRoom(adminDetails.getId(), roomId);
         return ResponseEntity.ok("room enabled successfully.");
@@ -137,7 +137,7 @@ public class AdminController {
      */
     @PutMapping("/room/disable/{roomId}")
     public ResponseEntity<String> disableRoom(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @PathVariable Long roomId) {
         adminService.disableRoom(adminDetails.getId(), roomId);
         return ResponseEntity.ok("room disabled successfully.");
@@ -148,7 +148,7 @@ public class AdminController {
      */
     @PutMapping("/booking/check_in/{bookingId}")
     public ResponseEntity<String> checkInBooking(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @PathVariable Long bookingId) {
         adminService.checkInBooking(adminDetails.getId(), bookingId);
         return ResponseEntity.ok("booking check in successfully.");
@@ -159,7 +159,7 @@ public class AdminController {
      */
     @PutMapping("/booking/completed/{bookingId}")
     public ResponseEntity<String> completedBooking(
-            @AuthenticationPrincipal HotelAdminDetails adminDetails,
+            @AuthenticationPrincipal AdminDetails adminDetails,
             @PathVariable Long bookingId) {
         adminService.completedBooking(adminDetails.getId(), bookingId);
         return ResponseEntity.ok("booking completed successfully.");

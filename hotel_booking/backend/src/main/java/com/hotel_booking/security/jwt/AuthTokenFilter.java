@@ -1,7 +1,7 @@
 package com.hotel_booking.security.jwt;
 
-import com.hotel_booking.security.admin.HotelAdminDetailsService;
-import com.hotel_booking.security.user.HotelUserDetailsService;
+import com.hotel_booking.security.admin.AdminDetailsService;
+import com.hotel_booking.security.user.UserDetailsService;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -12,7 +12,6 @@ import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
@@ -26,8 +25,8 @@ import java.util.List;
 public class AuthTokenFilter extends OncePerRequestFilter {
 
     private final JwtUtils jwtUtils;
-    private final HotelUserDetailsService userDetailsService;
-    private final HotelAdminDetailsService adminDetailsService;
+    private final UserDetailsService userDetailsService;
+    private final AdminDetailsService adminDetailsService;
 
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request,
@@ -42,7 +41,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
                 List<String> roles = jwtUtils.getRolesFromToken(jwt);
 
                 // 按角色选对应的 UserDetailsService
-                UserDetailsService service = roles != null && roles.contains("ROLE_ADMIN")
+                org.springframework.security.core.userdetails.UserDetailsService service = roles != null && roles.contains("ROLE_ADMIN")
                         ? adminDetailsService
                         : userDetailsService;
 
@@ -59,13 +58,22 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             response.setContentType("application/json;charset=UTF-8");
             response.getWriter().write("{\"error\":\"Invalid or expired token\"}");
             return;
+
+//            // 👇 关键修改：不要直接返回 401，只清理上下文，让请求继续走！
+//            SecurityContextHolder.clearContext();
+//            // 如果你为了方便调试，可以在控制台打印一下异常，但千万别给 response 写 401
+//            System.out.println("Token 无效或过期，已忽略: " + e.getMessage());
+
         } catch (Exception e) {
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.setContentType("application/json;charset=UTF-8");
             response.getWriter().write("{\"error\":\"Authentication failed\"}");
             return;
+
+//            SecurityContextHolder.clearContext();
+//            System.out.println("认证发生未知异常，已忽略: " + e.getMessage());
         }
-        // 关键：没有 return 的分支必须继续走链，否则请求会挂在这
+//        // 关键：没有 return 的分支必须继续走链，否则请求会挂在这
         filterChain.doFilter(request, response);
     }
 

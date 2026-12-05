@@ -8,23 +8,54 @@ spring:
         ansi:
             enabled: always  # 强制开启彩色日志（ERROR 红色，WARN 黄色，INFO 绿色）
     datasource:
-        username: root
-        password: root
-        url: "jdbc:mysql://localhost:3306/hotel_booking"
-        driver-class-name: com.mysql.cj.jdbc.Driver
+        # 业务库 MySQL
+        mysql:
+            username: root
+            password: root
+            jdbc-url: "jdbc:mysql://localhost:3306/hotel_booking"
+            driver-class-name: com.mysql.cj.jdbc.Driver
+        # 向量库 PostgreSQL
+        pg:
+            driver-class-name: org.postgresql.Driver
+            jdbc-url: "jdbc:postgresql://127.0.0.1:5434/docmind?currentSchema=public"
+            username: postgres
+            password: postgres
+    # JPA 只作用于业务库（MySQL），靠 @Primary 的 EMF 接管
     jpa:
-        database-platform: org.hibernate.dialect.MySQLDialect
         show-sql: true
         hibernate:
             ddl-auto: update
         properties:
             hibernate:
                 format_sql: true
+                dialect: org.hibernate.dialect.MySQLDialect
     servlet:
         multipart:
-            max-file-size: 5MB
-            max-request-size: 5MB
+            max-file-size: 25MB
+            max-request-size: 50MB
             file-size-threshold: 2KB
+    ai:
+        # ===== 云端部署的 Qwen（对话模型），走 OpenAI 兼容接口 =====
+        openai:
+            api-key: "EMPTY"    # 自部署不校验
+            chat:
+                base-url: "https://c7d5887b61d84f9fb627f529a7f3da3e--8000.ap-shanghai2.cloudstudio.club/v1"
+                options:
+                    model: "./models/Qwen2.5-7B-Instruct-AWQ"    # 云端对话模型名
+            embedding:
+                base-url: "https://c7d5887b61d84f9fb627f529a7f3da3e--8001.ap-shanghai2.cloudstudio.club/v1"
+                options:
+                    model: "./models/Qwen3-Embedding-0.6B"
+                    dimensions: 1024    # 必须和向量模型实际输出维度一致
+        # 向量库参数
+        vectorstore:
+            pgvector:
+                index-type: HNSW
+                distance-type: COSINE_DISTANCE
+                dimensions: 1024    # 和上面 embedding.dimensions 保持一致
+                table-name: vector_store
+                schema-name: public
+                initialize-schema: true
 
 logging:
     file:
@@ -36,4 +67,11 @@ logging:
 auth:
     token:
         jwtSecret: "3rJiylO+dP+gHoholg88F4z/MJVDVzdXF4qTQP7d/z4="
-        expirationInMils: 86400000
+        expirationInMils: 3600000
+
+app:
+    rag:
+        chunk-size: 700
+#        chunk-overlap: 100
+        top-k: 5
+        similarity-threshold: 0.0

@@ -1,35 +1,38 @@
-package com.hotel_booking.security.admin;
+package com.hotel_booking.security.user;
 
-import com.hotel_booking.model.Admin;
+import com.hotel_booking.model.User;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
 
 @Getter
 @AllArgsConstructor
-public class HotelAdminDetails implements UserDetails {
+public class UserDetails implements org.springframework.security.core.userdetails.UserDetails {
     private final Long id;
     private final String username;
     private final String password;
     private final String email;
+    private final String firstName;
+    private final String lastName;
 
-    public static HotelAdminDetails build(Admin admin) {
-        return new HotelAdminDetails(
-                admin.getId(),
-                admin.getUserName(),
-                admin.getPassword(),
-                admin.getEmail()
+    public static UserDetails build(User user) {
+        return new UserDetails(
+                user.getId(),
+                user.getUserName(),
+                user.getPassword(),
+                user.getEmail(),
+                user.getFirstName(),
+                user.getLastName()
         );
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
+        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
     }
 
     @Override public String getPassword() { return password; }

@@ -9,13 +9,13 @@ import org.springframework.stereotype.Service;
 
 @Service("adminDetailsService") // 两个实现必须命名
 @RequiredArgsConstructor
-public class HotelAdminDetailsService implements UserDetailsService {
+public class AdminDetailsService implements UserDetailsService {
     private final AdminRepository adminRepository;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return adminRepository.findByUserName(username)
-                .map(HotelAdminDetails::build)
+                .map(AdminDetails::build)
                 .orElseThrow(() -> new UsernameNotFoundException("账号或密码错误"));
     }
 }
