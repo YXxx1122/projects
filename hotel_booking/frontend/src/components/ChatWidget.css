@@ -1,0 +1,225 @@
+/* src/components/ChatWidget.css */
+.chat-widget-container {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 9999;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* 悬浮球 */
+.chat-fab {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.chat-fab:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(191, 161, 95, 0.2);
+  border-color: var(--accent-gold);
+}
+
+/* 聊天窗口 */
+.chat-window {
+  width: 400px; /* 稍微宽了一点点 */
+  height: 650px;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--bg-white);
+}
+
+.chat-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-black);
+  text-transform: uppercase;
+}
+
+.chat-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text-gray);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.chat-close:hover { color: var(--text-black); }
+
+/* 聊天记录区 */
+.chat-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #FAFAFA;
+}
+
+/* 滚动条美化 */
+.chat-body::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-body::-webkit-scrollbar-thumb {
+  background-color: #E0E0E0;
+  border-radius: 3px;
+}
+
+.chat-message {
+  display: flex;
+  gap: 12px;
+  max-width: 90%;
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.chat-message.assistant {
+  align-self: flex-start;
+}
+
+/* 头像 */
+.chat-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.chat-message.assistant .chat-avatar {
+  background-color: var(--accent-gold);
+  color: var(--bg-white);
+}
+
+.chat-message.user .chat-avatar {
+  background-color: var(--text-black);
+  color: var(--bg-white);
+}
+
+/* 气泡内容 */
+.chat-content {
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.chat-message.assistant .chat-content {
+  background-color: var(--bg-white);
+  color: var(--text-black);
+  border: 1px solid var(--border-light);
+  border-top-left-radius: 2px;
+}
+
+.chat-message.user .chat-content {
+  background-color: var(--text-black);
+  color: var(--bg-white);
+  border-top-right-radius: 2px;
+}
+
+/* 输入区 */
+.chat-input-area {
+  display: flex;
+  padding: 15px 20px;
+  border-top: 1px solid var(--border-light);
+  background-color: var(--bg-white);
+  gap: 10px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  padding: 8px 0;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+
+.chat-input-area input:focus {
+  border-bottom-color: var(--accent-gold);
+}
+
+.chat-input-area button {
+  background-color: var(--text-black);
+  color: var(--bg-white);
+  border: none;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.chat-input-area button:hover {
+  background-color: var(--accent-gold);
+}
+
+.chat-input-area button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* 打字机等待动画 */
+.typing-indicator span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background-color: var(--text-gray);
+  border-radius: 50%;
+  margin-right: 4px;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}

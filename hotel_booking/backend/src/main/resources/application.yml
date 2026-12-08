@@ -46,7 +46,7 @@ spring:
                 base-url: "https://c7d5887b61d84f9fb627f529a7f3da3e--8001.ap-shanghai2.cloudstudio.club/v1"
                 options:
                     model: "./models/Qwen3-Embedding-0.6B"
-                    dimensions: 1024    # 必须和向量模型实际输出维度一致
+#                    dimensions: 1024    # 必须和向量模型实际输出维度一致
         # 向量库参数
         vectorstore:
             pgvector:
@@ -75,3 +75,5 @@ app:
 #        chunk-overlap: 100
         top-k: 5
         similarity-threshold: 0.0
+    memory:
+        max-messages: 10

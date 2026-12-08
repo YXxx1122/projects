@@ -27,6 +27,7 @@ export default function AdminNavbar() {
         <li><NavLink to="/admin/bookings" className={getNavLinkClass}>Bookings</NavLink></li>
         <li><NavLink to="/admin/room-types" className={getNavLinkClass}>Room Types</NavLink></li>
         <li><NavLink to="/admin/rooms" className={getNavLinkClass}>Rooms</NavLink></li>
+        <li><NavLink to="/admin/documents" className={getNavLinkClass}>Documents</NavLink></li>
         
         {/* 👇 核心判断逻辑 */}
         {adminToken ? (

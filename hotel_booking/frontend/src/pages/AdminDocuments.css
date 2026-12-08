@@ -1,0 +1,39 @@
+/* src/pages/admin/AdminDocuments.css */
+@import './AdminRooms.css'; /* 复用基础表格和按钮样式 */
+
+/* 状态颜色映射 */
+/* 状态颜色映射 */
+.status-UPLOADING { color: var(--accent-gold); }
+.status-PROCESSING { color: #1976D2; } /* 蓝色 */
+.status-INDEXED { color: #2E7D32; }    /* 绿色 */
+.status-FAILED { color: #C62828; }     /* 红色 */
+
+/* ================= 拖拽上传区域 ================= */
+.upload-container {
+    border: 2px dashed var(--border-light);
+    background-color: #FAFAFA;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+    border-radius: 4px;
+}
+
+.upload-container:hover {
+    border-color: var(--accent-gold);
+    background-color: var(--bg-white);
+}
+
+.upload-icon {
+    font-size: 24px;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.upload-text {
+    font-size: 14px;
+    color: var(--text-gray);
+    letter-spacing: 0.5px;
+}

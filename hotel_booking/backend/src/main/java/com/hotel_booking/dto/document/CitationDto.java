@@ -1,4 +1,4 @@
-package com.hotel_booking.dto;
+package com.hotel_booking.dto.document;
 
 import lombok.*;
 

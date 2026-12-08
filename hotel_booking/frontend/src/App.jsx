@@ -21,6 +21,7 @@ import AdminRoomTypeAdd from './pages/AdminRoomTypeAdd';
 import AdminRooms from './pages/AdminRooms';
 import AdminRoomForm from './pages/AdminRoomForm';
 import AdminBookings from './pages/AdminBookings';
+import AdminDocuments from './pages/AdminDocuments';
 
 import './App.css';
 
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/admin/rooms/add" element={<AdminRoomForm />} />
           <Route path="/admin/rooms/edit/:id" element={<AdminRoomForm />} />
           <Route path="/admin/bookings" element={<AdminBookings />} />
+          <Route path="/admin/documents" element={<AdminDocuments />} />
         </Route>
       </Routes>
     </BrowserRouter>

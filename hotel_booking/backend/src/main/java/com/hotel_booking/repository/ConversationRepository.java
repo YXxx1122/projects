@@ -9,6 +9,6 @@ import java.util.Optional;
 
 public interface ConversationRepository extends JpaRepository<Conversation, String> {
     List<Conversation> findByUserOrderByUpdatedAtDesc(User user);
-    Optional<Conversation> findByIdAndUser(String id, User user);
+    Optional<Conversation> findByIdAndUserId(String id, Long userId);
     void deleteByIdAndUser(String id, User user);
 }

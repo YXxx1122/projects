@@ -1,9 +1,7 @@
-package com.hotel_booking.dto;
+package com.hotel_booking.dto.chat;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
-
-import java.util.UUID;
 
 @Getter
 @Setter

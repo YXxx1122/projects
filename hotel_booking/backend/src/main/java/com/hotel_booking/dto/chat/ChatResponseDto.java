@@ -1,5 +1,6 @@
-package com.hotel_booking.dto;
+package com.hotel_booking.dto.chat;
 
+import com.hotel_booking.dto.document.CitationDto;
 import lombok.*;
 
 import java.util.List;

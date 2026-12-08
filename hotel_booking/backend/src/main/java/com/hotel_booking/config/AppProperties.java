@@ -14,6 +14,7 @@ import org.springframework.context.annotation.Configuration;
 public class AppProperties {
 
     private RagProperties rag = new RagProperties();
+    private MemoryProperties memory = new MemoryProperties();
 
     @Getter
     @Setter
@@ -27,5 +28,13 @@ public class AppProperties {
 //        private int chunkOverlap = 100;
         private int topK = 5;
         private double similarityThreshold = 0.0;
+    }
+
+    @Getter
+    @Setter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    public static class MemoryProperties {
+        private int maxMessages = 10;   // 历史窗口条数，默认给个比 10 更合理的值
     }
 }
