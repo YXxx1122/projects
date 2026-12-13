@@ -3,7 +3,7 @@ package com.hotel_booking.controller;
 import com.hotel_booking.dto.user.UserBookingCheckResponse;
 import com.hotel_booking.dto.user.UserBookRoomRequest;
 import com.hotel_booking.dto.user.UserRegisterRequest;
-import com.hotel_booking.security.user.UserDetails;
+import com.hotel_booking.security.user.HotelUserDetails;
 import com.hotel_booking.service.IUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +26,7 @@ public class UserController {
      */
     @GetMapping("/my_bookings")
     public ResponseEntity<List<UserBookingCheckResponse>> getMyBookings(
-            @AuthenticationPrincipal UserDetails userDetails) {
+            @AuthenticationPrincipal HotelUserDetails userDetails) {
         List<UserBookingCheckResponse> bookings = userService.getMyBookings(userDetails.getId());
         return ResponseEntity.ok(bookings);
     }
@@ -37,7 +37,7 @@ public class UserController {
      */
     @PostMapping("/book_room")
     public ResponseEntity<String> bookRoom(
-            @AuthenticationPrincipal UserDetails userDetails,
+            @AuthenticationPrincipal HotelUserDetails userDetails,
             @Valid @RequestBody UserBookRoomRequest requestDto) {
 
         userService.bookRoom(userDetails.getId(), requestDto);
@@ -49,7 +49,7 @@ public class UserController {
      */
     @PutMapping("/cancel_booking/{bookingId}")
     public ResponseEntity<String> cancelBooking(
-            @AuthenticationPrincipal UserDetails userDetails,
+            @AuthenticationPrincipal HotelUserDetails userDetails,
             @PathVariable Long bookingId) {
 
         userService.cancelBooking(userDetails.getId(), bookingId);

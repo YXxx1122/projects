@@ -1,6 +1,7 @@
 // src/components/ChatWidget.jsx
 import { useState, useRef, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import axiosClient from '../api/axiosClient'; // 👈 引入 axiosClient 用于发真实请求
 import './ChatWidget.css';
 
 export default function ChatWidget() {
@@ -16,7 +17,6 @@ export default function ChatWidget() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // 判断是否是管理员页面（管理员页面不需要这个悬浮球）
   const isAdminPath = location.pathname.startsWith('/admin');
 
   const scrollToBottom = () => {
@@ -47,64 +47,31 @@ export default function ChatWidget() {
     setInput('');
     setMessages((prev) => [...prev, { role: 'user', content: userMsg }]);
     setLoading(true);
-
-    // 先插入一条空的 assistant 消息，用于接收流式输出
+    // 占位消息：loading 期间显示 typing-indicator 三点动画
     setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
 
     try {
-      const token = localStorage.getItem('token');
-      
-      // 使用原生的 fetch 处理 SSE 流式输出
-      const response = await fetch('/api/chat/stream', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          question: userMsg,
-          conversationId: conversationId
-        })
+      // 一次性请求，不再走流式 /stream
+      const res = await axiosClient.post('/api/chat/query', {
+        question: userMsg,
+        conversationId: conversationId
       });
 
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
+      // axios 响应体在 .data；若你的拦截器已直接返回 body 也能兜底
+      const payload = res?.data ?? res;
+      const answer = payload.answer || 'Sorry, I am having trouble connecting right now.';
+
+      // 回填多轮会话 ID，下一轮带上，对应后端 ChatMemory
+      if (payload.conversationId) {
+        setConversationId(payload.conversationId);
       }
 
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder('utf-8');
-      let fullContent = '';
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        // 解码当前收到的数据块
-        const chunk = decoder.decode(value, { stream: true });
-        
-        // 按照 SSE 格式，每一行是以 data: 开头的，我们把它切分并清洗
-        const lines = chunk.split('\n');
-        for (const line of lines) {
-          if (line.trim().startsWith('data:')) {
-            // 提取 data: 后面的真实文本，并去掉 [DONE] 标记
-            let text = line.substring(5).trim();
-            if (text === '[DONE]') continue;
-            
-            fullContent += text;
-
-            // 实时更新最后一条消息的内容
-            setMessages((prev) => {
-              const newMessages = [...prev];
-              newMessages[newMessages.length - 1] = { role: 'assistant', content: fullContent };
-              return newMessages;
-            });
-          }
-        }
-      }
-
-      // 如果后端在响应头里返回了 conversationId，可以在这里捕获（可选）
-      // 目前先假设后端没有传，前端每次新建对话时传 null 即可
-
+      // 一次性整条替换占位消息（不再 += 累加）
+      setMessages((prev) => {
+        const newMessages = [...prev];
+        newMessages[newMessages.length - 1] = { role: 'assistant', content: answer };
+        return newMessages;
+      });
     } catch (error) {
       console.error('Chat error:', error);
       setMessages((prev) => {
@@ -117,9 +84,99 @@ export default function ChatWidget() {
     }
   };
 
+  // 👇 真实调用后端接口的方法
+  const executeBook = async (roomType, checkIn, checkOut, msgIndex) => {
+    try {
+      await axiosClient.post('/api/user/book_room', {
+        roomType, checkInDate: checkIn, checkOutDate: checkOut
+      });
+      // 成功后，修改这条卡片消息的状态，防止重复点击
+      setMessages(prev => {
+        const newMsgs = [...prev];
+        newMsgs[msgIndex].content = `✅ Booking Confirmed! Room: ${roomType} from ${checkIn} to ${checkOut}.`;
+        return newMsgs;
+      });
+    } catch (error) {
+      alert(error.response?.data?.message || 'Booking failed.');
+    }
+  };
+
+  const executeCancel = async (bookingId, msgIndex) => {
+    try {
+      await axiosClient.put(`/api/user/cancel_booking/${bookingId}`);
+      setMessages(prev => {
+        const newMsgs = [...prev];
+        newMsgs[msgIndex].content = `✅ Order ${bookingId} has been successfully cancelled.`;
+        return newMsgs;
+      });
+    } catch (error) {
+      alert(error.response?.data?.message || 'Cancel failed.');
+    }
+  };
+
+  // 👇 核心：解析内容，渲染为普通文本或交互卡片
+  const renderMessageContent = (msg, msgIndex) => {
+    const content = msg.content;
+
+    // 正则匹配大模型返回的特定标记 (假设后端 Prompt 让你这么输出)
+    // 订房提案： [ACTION: PROPOSE_BOOK] roomType: xxx | checkIn: yyyy-MM-dd | checkOut: yyyy-MM-dd
+    const bookMatch = content.match(/\[ACTION: PROPOSE_BOOK\]\s*roomType:\s*(.*?)\s*\|\s*checkIn:\s*(.*?)\s*\|\s*checkOut:\s*(.*?)$/);
+    
+    // 取消提案： [ACTION: PROPOSE_CANCEL] bookingId: 123
+    const cancelMatch = content.match(/\[ACTION: PROPOSE_CANCEL\]\s*bookingId:\s*(\d+)/);
+
+    if (bookMatch) {
+      const [_, roomType, checkIn, checkOut] = bookMatch;
+      return (
+        <div className="proposal-card">
+          <h4>Confirm Your Booking</h4>
+          <p><strong>Room:</strong> {roomType}</p>
+          <p><strong>Dates:</strong> {checkIn} to {checkOut}</p>
+          <div className="proposal-actions">
+            <button className="proposal-btn-cancel" onClick={() => {
+               setMessages(prev => { const m = [...prev]; m[msgIndex].content = 'Booking cancelled.'; return m; });
+            }}>Cancel</button>
+            <button className="proposal-btn-confirm" onClick={() => executeBook(roomType, checkIn, checkOut, msgIndex)}>
+              Confirm
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    if (cancelMatch) {
+      const bookingId = cancelMatch[1];
+      return (
+        <div className="proposal-card">
+          <h4>Cancel Order</h4>
+          <p>Are you sure you want to cancel Order <strong>#{bookingId}</strong>?</p>
+          <div className="proposal-actions">
+            <button className="proposal-btn-cancel" onClick={() => {
+               setMessages(prev => { const m = [...prev]; m[msgIndex].content = 'Cancellation aborted.'; return m; });
+            }}>No, Keep it</button>
+            <button className="proposal-btn-confirm" onClick={() => executeCancel(bookingId, msgIndex)}>
+              Yes, Cancel
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    // 普通文本
+    return (
+      <div className="chat-content">
+        {content}
+        {msg.role === 'assistant' && !content && loading && (
+          <div className="typing-indicator">
+            <span></span><span></span><span></span>
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="chat-widget-container">
-      {/* 悬浮的金色小球 */}
       {!isOpen && (
         <button className="chat-fab" onClick={handleToggleOpen}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -128,7 +185,6 @@ export default function ChatWidget() {
         </button>
       )}
 
-      {/* 聊天面板 */}
       {isOpen && (
         <div className="chat-window">
           <div className="chat-header">
@@ -142,15 +198,8 @@ export default function ChatWidget() {
                 <div className="chat-avatar">
                   {msg.role === 'assistant' ? 'GH' : 'Me'}
                 </div>
-                <div className="chat-content">
-                  {msg.content}
-                  {/* 如果内容为空且正在加载，显示打字圈圈 */}
-                  {msg.role === 'assistant' && !msg.content && loading && (
-                    <div className="typing-indicator">
-                      <span></span><span></span><span></span>
-                    </div>
-                  )}
-                </div>
+                {/* 👇 使用解析函数渲染 */}
+                {renderMessageContent(msg, index)}
               </div>
             ))}
             <div ref={messagesEndRef} />

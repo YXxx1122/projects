@@ -317,7 +317,7 @@ pip install modelscope
 
 modelscope download --model Qwen/Qwen2.5-7B-Instruct-AWQ --local_dir ./models/Qwen2.5-7B-Instruct-AWQ
 
-vllm serve ./models/Qwen2.5-7B-Instruct-AWQ --quantization awq --host 0.0.0.0 --port 8000 --trust-remote-code --dtype auto --max-model-len {8192/16384/32768} --gpu-memory-utilization {0.6/0.9}
+vllm serve ./models/Qwen2.5-7B-Instruct-AWQ --quantization awq --host 0.0.0.0 --port 8000 --trust-remote-code --dtype auto --max-model-len {8192/16384/32768} --gpu-memory-utilization {0.6/0.9} --enable-auto-tool-choice --tool-call-parser hermes
 
 modelscope download --model Qwen/Qwen3-Embedding-0.6B --local_dir ./models/Qwen3-Embedding-0.6B
 

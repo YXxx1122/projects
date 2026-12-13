@@ -1,7 +1,7 @@
 package com.hotel_booking.security.jwt;
 
-import com.hotel_booking.security.admin.AdminDetailsService;
-import com.hotel_booking.security.user.UserDetailsService;
+import com.hotel_booking.security.admin.HotelAdminService;
+import com.hotel_booking.security.user.HotelUserDetailsService;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -25,8 +25,8 @@ import java.util.List;
 public class AuthTokenFilter extends OncePerRequestFilter {
 
     private final JwtUtils jwtUtils;
-    private final UserDetailsService userDetailsService;
-    private final AdminDetailsService adminDetailsService;
+    private final HotelUserDetailsService userDetailsService;
+    private final HotelAdminService adminDetailsService;
 
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request,

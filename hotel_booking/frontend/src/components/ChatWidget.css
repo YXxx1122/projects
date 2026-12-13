@@ -223,3 +223,58 @@
   0%, 80%, 100% { transform: scale(0); }
   40% { transform: scale(1); }
 }
+
+/* 待确认卡片 */
+.proposal-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--accent-gold);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(191, 161, 95, 0.1);
+}
+
+.proposal-card h4 {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  color: var(--text-black);
+}
+
+.proposal-card p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: var(--text-gray);
+}
+
+.proposal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.proposal-btn-confirm {
+  background-color: var(--accent-gold);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  flex: 1;
+  transition: opacity 0.3s;
+}
+
+.proposal-btn-cancel {
+  background-color: transparent;
+  color: var(--text-gray);
+  border: 1px solid var(--border-light);
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  flex: 1;
+  transition: all 0.3s;
+}
+
+.proposal-btn-confirm:hover { opacity: 0.8; }
+.proposal-btn-cancel:hover { border-color: var(--text-black); color: var(--text-black); }

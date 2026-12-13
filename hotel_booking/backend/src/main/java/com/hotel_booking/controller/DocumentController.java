@@ -2,10 +2,9 @@ package com.hotel_booking.controller;
 
 import com.hotel_booking.dto.ApiResponse;
 import com.hotel_booking.dto.document.DocumentMetadataDto;
-import com.hotel_booking.security.admin.AdminDetails;
+import com.hotel_booking.security.admin.HotelAdminDetails;
 import com.hotel_booking.service.IDocumentService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -28,7 +27,7 @@ public class DocumentController {
 
     @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ApiResponse<DocumentMetadataDto>> uploadDocument(
-            @AuthenticationPrincipal AdminDetails adminDetails,
+            @AuthenticationPrincipal HotelAdminDetails adminDetails,
             @RequestParam("file") MultipartFile file
     ) {
 //        process the files
@@ -73,7 +72,7 @@ public class DocumentController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> deleteDocument(@AuthenticationPrincipal AdminDetails adminDetails, @PathVariable UUID id) {
+    public ResponseEntity<ApiResponse<Void>> deleteDocument(@AuthenticationPrincipal HotelAdminDetails adminDetails, @PathVariable UUID id) {
         documentService.deleteDocument(id, adminDetails.getId());
         return ResponseEntity.ok(
                 ApiResponse.<Void>

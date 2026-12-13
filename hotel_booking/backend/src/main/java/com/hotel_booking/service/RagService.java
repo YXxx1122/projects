@@ -15,7 +15,7 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
-import org.springframework.context.annotation.Profile;
+import org.springframework.context.annotation.Lazy; // 👈 引入 Lazy
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import org.springframework.ai.document.Document;
@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
+//@RequiredArgsConstructor
 public class RagService implements IRagService {
 
     private final AppProperties appProperties;
@@ -37,6 +37,23 @@ public class RagService implements IRagService {
     private final VectorStore vectorStore;
     private final ConversationRepository conversationRepository;
     private final UserRepository userRepository;
+    private final HotelTools hotelTools;
+
+    // 👇 手动写构造函数，把 @Lazy 加在 HotelTools 前面
+    public RagService(
+            AppProperties appProperties,
+            ChatClient chatClient,
+            VectorStore vectorStore,
+            ConversationRepository conversationRepository,
+            UserRepository userRepository,
+            @Lazy HotelTools hotelTools) { // 👈 核心在这！
+        this.appProperties = appProperties;
+        this.chatClient = chatClient;
+        this.vectorStore = vectorStore;
+        this.conversationRepository = conversationRepository;
+        this.userRepository = userRepository;
+        this.hotelTools = hotelTools;
+    }
 
     // to ask any thing related to document
     public ChatResponseDto askQuestion(ChatRequestDto request, Long userId) {
@@ -46,60 +63,62 @@ public class RagService implements IRagService {
         String conversationId = request.getConversationId() != null ? request.getConversationId() : UUID.randomUUID().toString();
         request.setConversationId(conversationId);
 
-        // 防水平越权
         ensureConversationExists(conversationId, userId, request.getQuestion());
-
         log.info("Processing query: '{}'", request.getQuestion());
 
-        List<Document> similarDocuments = retrieveRelevantDocuments(request.getQuestion());
+        // ❌ 删掉前置查库代码
+        // List<Document> similarDocuments = retrieveRelevantDocuments(request.getQuestion());
+        // String contextText = buildContextString(similarDocuments);
 
-        List<CitationDto> citationDtos = similarDocuments.stream().map(this::mapToCitation).toList();
-
-        String contextText = buildContextString(similarDocuments);
-
-//        String prompt = buildPrompt(request.getQuestion(), contextText);
-
-        //you have to use conversationId to remember the conversation
-        //ChatMemory
-        //ChatMemoryRepository
+        // ✅ 真正交给大模型自主决策，并在局部绑定工具！
         String answer = this.chatClient
                 .prompt()
-                .system(s -> s.param("doc_context", contextText))
                 .user(request.getQuestion())
+                .tools(hotelTools) // 👈 绑定工具
                 .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, request.getConversationId()))
                 .call().content();
+
         long responseTime = System.currentTimeMillis() - startTime;
-        log.info("Completed Q&A in {} ms with {} citations", responseTime, citationDtos.size());
-        return ChatResponseDto.builder().answer(answer).conversationId(request.getConversationId() != null ? request.getConversationId() : UUID.randomUUID().toString()).citations(citationDtos).responseTimeMs(responseTime).build();
+
+        // 因为拿不到 Citation 了，这里返回空列表
+        return ChatResponseDto.builder()
+                .answer(answer)
+                .conversationId(conversationId)
+                .citations(Collections.emptyList())
+                .responseTimeMs(responseTime)
+                .build();
     }
 
     // this streams
-    public Flux<String> streamQuestionAnswer(ChatRequestDto requestDto, Long userId) {
-        log.info("Streaming query: '{}'", requestDto.getQuestion());
-        String conversationId = requestDto.getConversationId() != null ? requestDto.getConversationId() : UUID.randomUUID().toString();
-        requestDto.setConversationId(conversationId);
+//    public Flux<String> streamQuestionAnswer(ChatRequestDto requestDto, Long userId) {
+//        log.info("Streaming query: '{}'", requestDto.getQuestion());
+//        String conversationId = requestDto.getConversationId() != null ? requestDto.getConversationId() : UUID.randomUUID().toString();
+//        requestDto.setConversationId(conversationId);
+//
+//        ensureConversationExists(conversationId, userId, requestDto.getQuestion());
+//
+//        // ❌ 删掉前置查库
+//        // List<Document> relevantDocuments = retrieveRelevantDocuments(requestDto.getQuestion());
+//        // String contextText = buildContextString(relevantDocuments);
+//
+//        // ✅ 绑定工具，直接流式请求
+//        return chatClient.prompt()
+//                .user(requestDto.getQuestion())
+//                .tools(hotelTools) // 👈 绑定工具
+//                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, requestDto.getConversationId()))
+//                .stream()
+//                .content()
+//                .concatWith(Flux.just("[DONE]"));
+//    }
 
-        // 防水平越权
-        ensureConversationExists(conversationId, userId, requestDto.getQuestion());
-
-        List<Document> relevantDocuments = retrieveRelevantDocuments(requestDto.getQuestion());
-
-        String contextText = buildContextString(relevantDocuments);
-//        String userPrompt = buildPrompt(requestDto.getQuestion(), contextText);
-        return chatClient.prompt()
-                .system(s-> s.param("doc_context",contextText))
-                .user(requestDto.getQuestion())
-                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, requestDto.getConversationId()))
-                .stream()
-                .content()
-                .concatWith(Flux.just("[DONE]"));
+    // 供 HotelTools 调用的底层方法
+    public String getContextForAgent(String query) {
+        List<Document> docs = retrieveRelevantDocuments(query);
+        return buildContextString(docs);
     }
 
     private void ensureConversationExists(String conversationId, Long userId, @NotBlank(message = "Question cannot be empty") String question) {
-
-        // 1. 查找用户，使用 JPA 代理引用，防止每次都要查出 User 的完整字段
         User userProxy = userRepository.getReferenceById(userId);
-
         conversationRepository.findByIdAndUserId(conversationId, userId)
                 .orElseGet(() -> {
                     String title = question.length() > 50 ? question.substring(0, 47) + "....." : question;
@@ -114,16 +133,14 @@ public class RagService implements IRagService {
                 });
     }
 
-    // this is very important document that fetches the similar result from vector db
+    // 👇 在这里打印日志
     private List<Document> retrieveRelevantDocuments(@NotBlank(message = "Query cannot be empty") String query) {
-
         int effectiveTopK = appProperties.getRag().getTopK();
-
         double effectiveSimilarity = appProperties.getRag().getSimilarityThreshold();
 
-        SearchRequest.Builder searchRequestBuilder = SearchRequest.builder().
-                query(query).
-                topK(effectiveTopK);
+        SearchRequest.Builder searchRequestBuilder = SearchRequest.builder()
+                .query(query)
+                .topK(effectiveTopK);
 
         if (effectiveSimilarity > 0.0) {
             searchRequestBuilder.similarityThreshold(effectiveSimilarity);
@@ -131,7 +148,17 @@ public class RagService implements IRagService {
 
         try {
             List<Document> documents = vectorStore.similaritySearch(searchRequestBuilder.build());
-            log.info("Retrieved {} chunks for query: '{}'", documents.size(), query);
+
+            // 👇 新增：打印 Citation
+            log.info("🔍 [RAG 检索] 针对查询 '{}' 召回了 {} 个片段:", query, documents.size());
+            for (int i = 0; i < documents.size(); i++) {
+                Document doc = documents.get(i);
+                String fileName = (String) doc.getMetadata().getOrDefault("fileName", "Unknown File");
+                Object page = doc.getMetadata().getOrDefault("pageNumber", "N/A");
+                String snippet = doc.getText().length() > 50 ? doc.getText().substring(0, 50) + "..." : doc.getText();
+                log.info("   [{}] 来源: {}, 页码: {}, 内容: {}", i + 1, fileName, page, snippet.replace("\n", " "));
+            }
+
             return documents;
         } catch (Exception e) {
             log.error("Similarity search failed for query: '{}'", query, e);
@@ -143,57 +170,10 @@ public class RagService implements IRagService {
         if (similarDocuments == null || similarDocuments.isEmpty()) {
             return "";
         }
-
         return similarDocuments.stream().map(doc -> {
             String fileName = (String) doc.getMetadata().getOrDefault("fileName", "Unknown File");
             Object page = doc.getMetadata().getOrDefault("pageNumber", "N/A");
             return String.format("[Source: %s | Page: %s]\n%s", fileName, page, doc.getText());
         }).collect(Collectors.joining("\n\n---\n\n"));
     }
-
-    private CitationDto mapToCitation(Document document) {
-
-        Map<String, Object> meta = document.getMetadata();
-        UUID docId = null;
-        if (meta.get("documentId") != null) {
-            try {
-                docId = UUID.fromString(meta.get("documentId").toString());
-            } catch (Exception ignore) {
-            }
-        }
-
-        Integer chunkIndex = null;
-        if (meta.get("chunkIndex") instanceof Number n) {
-            chunkIndex = n.intValue();
-        }
-
-        Integer pageNumber = null;
-        if (meta.get("pageNumber") instanceof Number n) {
-            pageNumber = n.intValue();
-        } else if (meta.get("page_number") instanceof Number n) {
-            pageNumber = n.intValue();
-        }
-
-        Double score = null;
-        if (meta.get("distance") instanceof Number n) {
-            score = 1.0 - n.doubleValue();
-        }
-
-//        return CitationDto.builder()
-//                .documentId(docId)
-//                .fileName((String) meta.getOrDefault("fileName", "Unknown"))
-//                .chunkIndex(chunkIndex)
-//                .pageNumber(pageNumber)
-//                .snippet(document.getText())
-//                .similarityScore(score)
-//                .metadata(meta)
-//                .build();
-
-        return CitationDto.builder()
-                .fileName((String) meta.getOrDefault("fileName", "Unknown"))
-                .pageNumber(pageNumber)
-                .snippet(document.getText())
-                .build();
-    }
-
 }

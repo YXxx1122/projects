@@ -8,5 +8,5 @@ import reactor.core.publisher.Flux;
 public interface IRagService {
     ChatResponseDto askQuestion(@Valid ChatRequestDto requestDto, Long userId);
 
-    Flux<String> streamQuestionAnswer(@Valid ChatRequestDto requestDto, Long userId);
+//    Flux<String> streamQuestionAnswer(@Valid ChatRequestDto requestDto, Long userId);
 }
