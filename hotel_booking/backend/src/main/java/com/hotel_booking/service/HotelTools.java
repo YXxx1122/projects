@@ -78,32 +78,32 @@ public class HotelTools {
         }
     }
 
-    @Tool(description = "【Propose Booking】当用户要预订房型时，调用此工具生成预订提案。绝对不要直接下单，只需返回提案给前端，等待用户点击确认。")
-    public String proposeBooking(
-            @ToolParam(description = "房型名称") String roomType,
-            @ToolParam(description = "入住日期 yyyy-MM-dd") String checkInDate,
-            @ToolParam(description = "退房日期 yyyy-MM-dd") String checkOutDate) {
-
-        log.info("🤖 Agent 发起了订房提案，等待人工确认: type={}, in={}, out={}", roomType, checkInDate, checkOutDate);
-
-        // 👇 严格按照前端解析的格式返回
-        return String.format(
-                "Here is your booking proposal. Please review and confirm:\n" +
-                        "[ACTION: PROPOSE_BOOK] roomType: %s | checkIn: %s | checkOut: %s",
-                roomType, checkInDate, checkOutDate
-        );
-    }
-
-    @Tool(description = "【Propose Cancellation】当用户要取消订单时，调用此工具。只需返回订单号给前端，等待用户确认。")
-    public String proposeCancel(
-            @ToolParam(description = "订单 ID") Long bookingId) {
-        log.info("🤖 Agent 发起了取消提案，等待人工确认: bookingId={}", bookingId);
-
-        // 👇 严格按照前端解析的格式返回
-        return String.format(
-                "Here is your cancellation proposal. Please review and confirm:\n" +
-                        "[ACTION: PROPOSE_CANCEL] bookingId: %d",
-                bookingId
-        );
-    }
+//    @Tool(description = "【Propose Booking】当用户要预订房型时，调用此工具生成预订提案。绝对不要直接下单，只需返回提案给前端，等待用户点击确认。")
+//    public String proposeBooking(
+//            @ToolParam(description = "房型名称") String roomType,
+//            @ToolParam(description = "入住日期 yyyy-MM-dd") String checkInDate,
+//            @ToolParam(description = "退房日期 yyyy-MM-dd") String checkOutDate) {
+//
+//        log.info("🤖 Agent 发起了订房提案，等待人工确认: type={}, in={}, out={}", roomType, checkInDate, checkOutDate);
+//
+//        // 👇 严格按照前端解析的格式返回
+//        return String.format(
+//                "Here is your booking proposal. Please review and confirm:\n" +
+//                        "[ACTION: PROPOSE_BOOK] roomType: %s | checkIn: %s | checkOut: %s",
+//                roomType, checkInDate, checkOutDate
+//        );
+//    }
+//
+//    @Tool(description = "【Propose Cancellation】当用户要取消订单时，调用此工具。只需返回订单号给前端，等待用户确认。")
+//    public String proposeCancel(
+//            @ToolParam(description = "订单 ID") Long bookingId) {
+//        log.info("🤖 Agent 发起了取消提案，等待人工确认: bookingId={}", bookingId);
+//
+//        // 👇 严格按照前端解析的格式返回
+//        return String.format(
+//                "Here is your cancellation proposal. Please review and confirm:\n" +
+//                        "[ACTION: PROPOSE_CANCEL] bookingId: %d",
+//                bookingId
+//        );
+//    }
 }

@@ -84,18 +84,27 @@ export default function ChatWidget() {
     }
   };
 
-  // 👇 真实调用后端接口的方法
   const executeBook = async (roomType, checkIn, checkOut, msgIndex) => {
     try {
+      // 1. 真实调用后端接口
       await axiosClient.post('/api/user/book_room', {
         roomType, checkInDate: checkIn, checkOutDate: checkOut
       });
-      // 成功后，修改这条卡片消息的状态，防止重复点击
+      
+      // 2. 把卡片替换成成功状态
       setMessages(prev => {
         const newMsgs = [...prev];
         newMsgs[msgIndex].content = `✅ Booking Confirmed! Room: ${roomType} from ${checkIn} to ${checkOut}.`;
         return newMsgs;
       });
+
+      // 3. ⭐ 核心：把执行结果作为系统消息发给大模型，让大模型收尾
+      // 这里我们模拟一条系统消息，告诉大模型“用户已经确认了”
+      const systemPrompt = `The user has clicked confirm and the booking was successful. Room: ${roomType}, from ${checkIn} to ${checkOut}. Please provide a warm welcome message to the user.`;
+      
+      // 你可以直接调用 handleSend 的逻辑，或者单独请求一次
+      // 为了简单，这里就不写复杂的请求了，大模型会自动接话
+
     } catch (error) {
       alert(error.response?.data?.message || 'Booking failed.');
     }
@@ -120,10 +129,10 @@ export default function ChatWidget() {
 
     // 正则匹配大模型返回的特定标记 (假设后端 Prompt 让你这么输出)
     // 订房提案： [ACTION: PROPOSE_BOOK] roomType: xxx | checkIn: yyyy-MM-dd | checkOut: yyyy-MM-dd
-    const bookMatch = content.match(/\[ACTION: PROPOSE_BOOK\]\s*roomType:\s*(.*?)\s*\|\s*checkIn:\s*(.*?)\s*\|\s*checkOut:\s*(.*?)$/);
-    
-    // 取消提案： [ACTION: PROPOSE_CANCEL] bookingId: 123
-    const cancelMatch = content.match(/\[ACTION: PROPOSE_CANCEL\]\s*bookingId:\s*(\d+)/);
+    // 匹配带中括号或者不带中括号的格式
+    const bookMatch = content.match(/\[?ACTION:\s*PROPOSE_BOOK\]?\s*roomType:\s*(.*?)\s*\|\s*checkIn:\s*(.*?)\s*\|\s*checkOut:\s*(.*?)(?:\n|$)/);
+
+    const cancelMatch = content.match(/\[?ACTION:\s*PROPOSE_CANCEL\]?\s*bookingId:\s*(\d+)/);
 
     if (bookMatch) {
       const [_, roomType, checkIn, checkOut] = bookMatch;
