@@ -75,6 +75,47 @@ The development of this project follows a complete engineering lifecycle, from i
 
 # Phase 2
 
+**⚙️ RAG System Architecture**
+
 ![](./imgs/phase2_doc_process.png)
 
 **Figure: RAG Document Ingestion Pipeline**
+
+- Routing by file type: PDFs are processed via `PagePdfDocumentReader` to preserve page_number for precise page-level traceability during retrieval, while other formats (Word/PPT/TXT/HTML) are handled by `TikaDocumentReader` for generic text extraction.
+
+- Dual-database architecture: Document metadata is stored in MySQL, while vector embeddings are persisted in pgvector.
+
+- Embedding model: `Qwen3-Embedding-0.6B`
+
+**⚙️ Agent System Design**
+
+![](./imgs/phase2_agent.png)
+
+**Figure：ReAct Agent & Human-in-the-Loop Design**
+
+**⭐ Highlight 1: ReAct Paradigm & Tool-Centric Architecture**
+
+- Engineered an autonomous Agent leveraging `Qwen2.5-7B-Instruct-AWQ`, strictly adhering to the ReAct (Reasoning and Acting) paradigm.
+
+- Encapsulated RAG retrieval, inventory lookup, and order tracking as Spring AI `@Tools`, enabling dynamic, model-driven tool orchestration instead of rigid, unconditional pre-retrieval at the Service layer.
+
+**⭐ Highlight 2: Human-in-the-Loop (HITL) Safety Mechanism**
+
+- Enforced a strict read-only database access policy for the Agent (e.g., querying room types, policies, and historical orders).
+
+- Implemented a "Propose-then-Confirm" workflow for write operations: the Agent outputs structured proposals (e.g., `[ACTION: PROPOSE_BOOK]`), which the frontend parses via regex to render interactive confirmation cards. Actual persistence (`POST` `/user/book_room`) occurs only upon explicit user consent.
+
+**⭐ Highlight 3: Zero-Trust Identity Management**
+
+- Bypassed the LLM entirely for identity resolution by extracting `HotelUserDetails.getId()` directly from the `SecurityContextHolder`, ensuring `userId` is never derived from conversation history or model output.
+
+- Fortified the Phase 1 stateless JWT authentication and horizontal privilege escalation (BOLA/IDOR) defenses: the architecture is inherently immune to prompt injection attacks (e.g., "Use user 2's account to cancel my order"), as the underlying layer strictly enforces the authenticated user context from the JWT.
+
+**⭐ Highlight 4: Persistent Conversational Memory & Sliding Window**
+
+- Persistent Storage: Conversations and messages are durably stored in MySQL (`conversations`, `chat_messages`). For each request, historical messages are retrieved from the database via `conversationId`, ensuring context is preserved across service restarts and multi-instance deployments.
+
+- Sliding Window for Token Optimization: `JpaChatMemory.get()` implements a sliding window mechanism using findLastNMessages(`conversationId`, `window`) to fetch only the most recent `appProperties.memory.maxMessages` entries. This prevents the prompt from growing indefinitely during long conversations, effectively controlling token costs. The window size is fully configurable, allowing for easy tuning based on model context limits and budget constraints.
+
+# Phase 3
+
