@@ -77,3 +77,6 @@ app:
         similarity-threshold: 0.0
     memory:
         max-messages: 10
+    chat-log:
+        enabled: true          # 改成 false 就关闭落盘
+        dir: ./chat-logs       # 输出目录

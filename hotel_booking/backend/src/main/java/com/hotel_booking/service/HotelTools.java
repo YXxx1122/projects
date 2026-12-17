@@ -34,9 +34,9 @@ public class HotelTools {
         return ((HotelUserDetails) authentication.getPrincipal()).getId();
     }
 
-    @Tool(description = "当用户询问酒店政策、退房规则、设施服务等业务知识时，调用此工具检索本地酒店知识库。")
+    @Tool(description = "Retrieves information from the local hotel knowledge base when the user asks about business-related topics such as hotel policies, checkout rules, or facility services.")
     public String searchHotelKnowledge(
-            @ToolParam(description = "用户要检索的具体问题，例如：退房时间、宠物政策") String query) {
+            @ToolParam(description = "The specific question the user wants to retrieve, e.g., check-out time, pet policy.") String query) {
         log.info("🤖 [Agent 动作] 触发了 RAG 检索工具，查询词: {}", query);
 
         String context = ragService.getContextForAgent(query);
@@ -48,7 +48,7 @@ public class HotelTools {
         return context;
     }
 
-    @Tool(description = "查询酒店当前有哪些房型、价格以及是否可预订。")
+    @Tool(description = "Queries the hotel's currently available room types, along with their corresponding prices, occupancy limits, and other details.")
     public String getAvailableRoomTypes() {
         log.info("🤖 Agent 触发了房型查询工具");
         return roomTypeRepository.findByIsAvailableTrue().stream()
@@ -57,7 +57,7 @@ public class HotelTools {
                 .collect(Collectors.joining("\n"));
     }
 
-    @Tool(description = "查询当前登录用户的所有历史订单和当前订单状态。")
+    @Tool(description = "Queries all historical order statuses of the user.")
     public String getMyBookings() {
         log.info("🤖 Agent 触发了历史订单查询工具");
         try {

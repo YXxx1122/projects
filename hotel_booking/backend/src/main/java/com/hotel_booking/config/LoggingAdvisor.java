@@ -1,5 +1,7 @@
 package com.hotel_booking.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClientRequest;
 import org.springframework.ai.chat.client.ChatClientResponse;
@@ -7,57 +9,65 @@ import org.springframework.ai.chat.client.advisor.api.CallAdvisor;
 import org.springframework.ai.chat.client.advisor.api.CallAdvisorChain;
 import org.springframework.ai.chat.client.advisor.api.StreamAdvisor;
 import org.springframework.ai.chat.client.advisor.api.StreamAdvisorChain;
+import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.chat.messages.ToolResponseMessage;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class LoggingAdvisor implements CallAdvisor, StreamAdvisor {
+
+    private final ChatLogProperties chatLogProperties;
+    private final ObjectMapper objectMapper;
 
     // 同步调用的拦截
     @Override
     public ChatClientResponse adviseCall(ChatClientRequest chatClientRequest, CallAdvisorChain callAdvisorChain) {
 
-        // 1. 打印发给模型的 Prompt（你可以获取到完整的 instructions 和 options）
-        java.util.List<org.springframework.ai.chat.messages.Message> instructions =
-                chatClientRequest.prompt().getInstructions();
+        List<Message> instructions = chatClientRequest.prompt().getInstructions();
         for (int i = 0; i < instructions.size(); i++) {
-            org.springframework.ai.chat.messages.Message msg = instructions.get(i);
+            Message msg = instructions.get(i);
             log.info("📤 [Request][{} type={}] {}", i, msg.getMessageType(), msg.getText());
 
-            // 上一轮"模型请求调用的工具"详情（含 args）
-            if (msg instanceof org.springframework.ai.chat.messages.AssistantMessage am && am.hasToolCalls()) {
+            if (msg instanceof AssistantMessage am && am.hasToolCalls()) {
                 am.getToolCalls().forEach(tc -> log.info(
                         "    🔧 [ToolCall] name={}, args={}", tc.name(), tc.arguments()));
             }
-            // 上一轮"工具执行后回填给模型的结果"（这就是模型据以续答的数据）
-            if (msg instanceof org.springframework.ai.chat.messages.ToolResponseMessage trm) {
+            if (msg instanceof ToolResponseMessage trm) {
                 trm.getResponses().forEach(r -> log.info(
                         "    📦 [ToolResponse] name={}, data={}", r.name(), r.responseData()));
             }
         }
 
-        // 2. 执行模型调用
         ChatClientResponse response = callAdvisorChain.nextCall(chatClientRequest);
 
-        // 3. 打印模型返回的内容
         if (response != null && response.chatResponse() != null && response.chatResponse().getResult() != null) {
             var output = response.chatResponse().getResult().getOutput();
 
-            // 1) 模型要调用的工具详情（name + 入参 args）
             if (output.hasToolCalls()) {
                 output.getToolCalls().forEach(tc -> log.info(
                         "🔧 [Model→Tool] name={}, args={}", tc.name(), tc.arguments()));
             }
 
-            // 2) 模型的文本内容
             log.info("📥 [Agent Response] content: {}", output.getText());
 
-            // 3) 结束原因 + token 用量（看记忆越拼越长后的 prompt token 膨胀）
             var chatResponse = response.chatResponse();
             var meta = chatResponse.getMetadata();
-
-            // finishReason 在 2.0 里挂在 Generation 的 metadata 上，不在 ChatResponseMetadata 上
             var genMeta = chatResponse.getResult().getMetadata();
             String finishReason = genMeta == null ? "n/a" : genMeta.getFinishReason();
 
@@ -66,8 +76,16 @@ public class LoggingAdvisor implements CallAdvisor, StreamAdvisor {
                     meta.getUsage() == null ? "n/a"
                             : String.format("prompt=%d, completion=%d, total=%d",
                             meta.getUsage().getPromptTokens(),
-                            meta.getUsage().getCompletionTokens(),   // ← 原 getGenerationTokens 改成这个
+                            meta.getUsage().getCompletionTokens(),
                             meta.getUsage().getTotalTokens()));
+
+            // 👇 新增：落盘
+            if (chatLogProperties.isEnabled()) {
+                String conversationId = extractConversationId(chatClientRequest);
+                if (conversationId != null) {
+                    persistTurn(conversationId, chatClientRequest, output);
+                }
+            }
         }
 
         return response;
@@ -76,29 +94,118 @@ public class LoggingAdvisor implements CallAdvisor, StreamAdvisor {
     // 流式调用的拦截
     @Override
     public Flux<ChatClientResponse> adviseStream(ChatClientRequest chatClientRequest, StreamAdvisorChain streamAdvisorChain) {
-
         log.info("📤 [Agent Request - Stream] 发送给模型的提示词: \n{}\n", chatClientRequest.prompt().getInstructions());
 
         return streamAdvisorChain.nextStream(chatClientRequest)
                 .doOnNext(response -> {
                     if (response != null && response.chatResponse() != null && response.chatResponse().getResult() != null) {
-                        // 流式输出是一段段的，这里会打印出每一个 token
-                        // 如果嫌太吵，流式输出这里可以不打印，只打印同步请求的日志
-                        // 流式输出由于是一段段的，打 INFO 会刷屏，通常用 DEBUG
-                        log.debug("📥 [Agent Response - Stream Chunk]: \n{}\n", response.chatResponse().getResult().getOutput().getText());
+                        log.debug("📥 [Agent Response - Stream Chunk]: \n{}\n",
+                                response.chatResponse().getResult().getOutput().getText());
                     }
                 });
     }
 
-    // 设置 Advisor 的执行顺序，数字越小越先执行
     @Override
     public int getOrder() {
         return Integer.MAX_VALUE;
     }
 
-    // 给 Advisor 起个名字
     @Override
     public String getName() {
         return "LoggingAdvisor";
+    }
+
+    // ==================== 落盘逻辑 ====================
+
+    /** 从请求的 advisor 参数里取 conversationId */
+    private String extractConversationId(ChatClientRequest request) {
+        Object ctx = request.context().get(ChatMemory.CONVERSATION_ID);
+        return ctx == null ? null : ctx.toString();
+    }
+
+    private void persistTurn(String conversationId, ChatClientRequest request, AssistantMessage output) {
+        try {
+            Path dir = Paths.get(chatLogProperties.getDir());
+            Files.createDirectories(dir);
+            Path file = dir.resolve(conversationId + ".json");
+
+            List<Map<String, Object>> turns = new ArrayList<>();
+            if (Files.exists(file)) {
+                String existing = Files.readString(file, StandardCharsets.UTF_8).trim();
+                if (!existing.isEmpty()) {
+                    turns = objectMapper.readValue(existing, List.class);
+                }
+            }
+
+            List<Message> instructions = request.prompt().getInstructions();
+
+            // 本轮最新的 user 内容
+            String latestUserContent = null;
+            for (int i = instructions.size() - 1; i >= 0; i--) {
+                if (instructions.get(i).getMessageType() == org.springframework.ai.chat.messages.MessageType.USER) {
+                    latestUserContent = instructions.get(i).getText();
+                    break;
+                }
+            }
+
+            // 去重
+            String lastUserInTurns = null;
+            for (int i = turns.size() - 1; i >= 0; i--) {
+                if ("user".equals(turns.get(i).get("role"))) {
+                    lastUserInTurns = (String) turns.get(i).get("content");
+                    break;
+                }
+            }
+            boolean shouldAddUser = latestUserContent != null
+                    && !latestUserContent.equals(lastUserInTurns);
+
+            if (shouldAddUser) {
+                Map<String, Object> userTurn = new LinkedHashMap<>();
+                userTurn.put("role", "user");
+                userTurn.put("content", latestUserContent);
+                turns.add(userTurn);
+            }
+
+            // 👇 新增：收集本轮 instructions 里的工具返回
+            List<Map<String, Object>> toolResults = new ArrayList<>();
+            for (Message msg : instructions) {
+                if (msg instanceof ToolResponseMessage trm) {
+                    trm.getResponses().forEach(r -> {
+                        Map<String, Object> tr = new LinkedHashMap<>();
+                        tr.put("name", r.name());
+                        tr.put("data", r.responseData());
+                        toolResults.add(tr);
+                    });
+                }
+            }
+
+            // 追加 assistant 轮
+            Map<String, Object> assistantTurn = new LinkedHashMap<>();
+            assistantTurn.put("role", "assistant");
+            assistantTurn.put("content", output.getText() == null ? "" : output.getText());
+            if (output.hasToolCalls()) {
+                List<Map<String, Object>> toolCalls = new ArrayList<>();
+                output.getToolCalls().forEach(tc -> {
+                    Map<String, Object> t = new LinkedHashMap<>();
+                    t.put("name", tc.name());
+                    t.put("input_parameters", tc.arguments());
+                    toolCalls.add(t);
+                });
+                assistantTurn.put("tools_called", toolCalls);
+            }
+            // 👇 新增：把工具返回挂到这一轮 assistant 上
+            if (!toolResults.isEmpty()) {
+                assistantTurn.put("tool_results", toolResults);
+            }
+            turns.add(assistantTurn);
+
+            String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(turns);
+            Files.writeString(file, json, StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+
+            log.debug("💾 已落盘 conversation={} -> {}", conversationId, file);
+        } catch (IOException e) {
+            log.warn("对话历史落盘失败 conversation={}: {}", conversationId, e.getMessage());
+        }
     }
 }
