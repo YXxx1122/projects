@@ -1,0 +1,77 @@
+DeepEval RAG Evaluation Report
+Generated at: 2026-12-20 16:54:25
+RAG_CSV: rag.csv
+Mapping: eval-logs\mapping.csv
+Cases: 3
+
+================================================================================
+rag_case_0
+  Input:           My friend is only visiting for dinner. What's the parking fee for them?
+  Actual Output:   The parking fee for non-staying guests at Garden Hotel is $8 per hour. There is a minimum charge of 1 hour. 
+
+Would you like me to proceed with checking the availability for your friend's parking needs during their visit? Please provide the check-in and check-out dates for their visit.
+[Proposal] type=BOOK roomType=ParkingOnly checkIn=2023-10-01 checkOut=2023-10-01
+  Expected Output: For non-guests (such as dining or event visitors), parking is $8 per hour with a minimum charge of 1 hour.
+  Retrieval Ctx:   [Source: Garden Hotel - Parking & Valet Service Regulations.docx | Page: N/A]
+Garden Hotel - Parking & Valet Service Regulations
+1. Parking Facilities & Capacity
+The hotel features an underground parking garage with 150 spaces. 
+- 20 spaces are equipped with EV charging stations (Complimentary charg...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.05     0.7        The score is 0.05 because the retrieval context contains information about parking fees for non-guests, but it's not relevant to the parking fee for a friend visiting for dinner, and the relevant statement 'My friend is only visiting for dinner.' is actually part of the input, not the retrieval context.
+    ERROR    Contextual Recall        N/A      0.7        [str] call timed out after 300s (per attempt). Increase DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE (None disables) or reduce work per attempt.
+    FAIL     Contextual Precision     0.25     0.7        The score is 0.25 because the first three nodes in the retrieval contexts are irrelevant nodes, with the reason being 'The text does not mention anything about parking fees for non-guests.' for all of them, and the relevant node is ranked fourth, with the reason being 'The text clearly states that for non-guests (e.g., dining or event visitors), parking is $8 per hour with a minimum charge of 1 hour.' for the fourth node.
+    PASS     Faithfulness             0.80     0.7        The score is 0.80 because the actual output is mostly faithful to the retrieval context, but there's a minor contradiction where the provided claim is a proposal to book a parking spot, not a question about the parking fee, indicating a slight deviation from the expected context.
+    ERROR    Answer Relevancy         N/A      0.7        [str] call timed out after 300s (per attempt). Increase DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE (None disables) or reduce work per attempt.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts all provided contexts, indicating no alignment at all.
+
+================================================================================
+rag_case_1
+  Input:           Do you have electric vehicle charging, and is it free?
+  Actual Output:   Garden Hotel offers complimentary EV charging for 20 parking spots in the underground garage. These spots are exclusively for hotel guests who have a valid parking pass. 
+
+Would you like to proceed with booking a room?
+[Proposal] type=BOOK roomType={roomType} checkIn={yyyy-MM-dd} checkOut={yyyy-MM-dd}
+  Expected Output: Yes — the underground garage has 20 spaces equipped with EV charging stations, and charging is complimentary for hotel guests. The stations are exclusively for parking pass holders. Once your vehicle is fully charged (usually 4-6 hours), please move it to a regular spot; idle fees of $5 per hour apply after a 1-hour grace period following the completion of charging.
+  Retrieval Ctx:   [Source: Garden Hotel - Parking & Valet Service Regulations.docx | Page: N/A]
+Garden Hotel - Parking & Valet Service Regulations
+1. Parking Facilities & Capacity
+The hotel features an underground parking garage with 150 spaces. 
+- 20 spaces are equipped with EV charging stations (Complimentary charg...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.06     0.7        The score is 0.06 because the retrieval context is mostly about parking garage services, hotel regulations, and shuttle services, which have nothing to do with electric vehicle charging, and the few relevant statements are about EV charging stations, but they are overshadowed by the irrelevant information.
+    ERROR    Contextual Recall        N/A      0.7        [str] call timed out after 300s (per attempt). Increase DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE (None disables) or reduce work per attempt.
+    PASS     Contextual Precision     1.00     0.7        The score is 1.00 because all relevant nodes ('The text clearly states that the underground garage has 20 spaces equipped with EV charging stations, and charging is complimentary for hotel guests.' and 'The text also mentions that charging is complimentary for hotel guests, which directly addresses the question of whether EV charging is free.') are ranked higher than irrelevant nodes ('The text does not mention anything about the availability of EV charging stations for non-hotel guests, so it is not relevant to the question.' and 'The text does not mention anything about EV charging stations, so it is not relevant to the question.') in the retrieval contexts.
+    FAIL     Faithfulness             0.00     0.7        The score is 0.00 because the actual output is entirely unrelated to the retrieval context, as it's a booking inquiry, and the hotel's services or policies, such as EV charging, are not applicable in this case.
+    FAIL     Answer Relevancy         0.33     0.7        The score is 0.33 because the actual output contains irrelevant statements about a different hotel, EV charging spot locations, eligibility criteria, and booking a room, which do not address the input question about electric vehicle charging and its cost.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts the provided context in multiple instances, indicating a complete lack of alignment.
+
+================================================================================
+rag_case_2
+  Input:           Can you guarantee me a parking space when I arrive?
+  Actual Output:   I'm sorry, I couldn't find specific information regarding guaranteed parking spots. However, I can provide you with details on our parking services. 
+
+Do you need assistance with booking a parking space or would you like to know more about our parking policies and fees?
+
+  Expected Output: Unfortunately not. The garage has 150 spaces available on a first-come, first-served basis, and we cannot guarantee a spot if the garage is already full.
+  Retrieval Ctx:   [Source: Garden Hotel - Parking & Valet Service Regulations.docx | Page: N/A]
+Garden Hotel - Parking & Valet Service Regulations
+1. Parking Facilities & Capacity
+The hotel features an underground parking garage with 150 spaces. 
+- 20 spaces are equipped with EV charging stations (Complimentary charg...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.01     0.7        The score is 0.01 because the retrieval context contained information about hotel policies and regulations that are unrelated to guaranteeing a parking space, such as refund and cancellation policies, registration and check-in requirements, and quiet hours. However, one relevant statement is 'The hotel cannot guarantee a parking spot if the garage is full.' which is not present in the given retrieval context, but it is the only relevant statement that could be related to the input.
+    ERROR    Contextual Recall        N/A      0.7        [str] call timed out after 300s (per attempt). Increase DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE (None disables) or reduce work per attempt.
+    FAIL     Contextual Precision     0.50     0.7        The score is 0.50 because the first irrelevant node ('The text does not mention anything about guaranteeing a parking space, it only talks about the hotel's policies and regulations.') is ranked higher than the second relevant node ('The text states that parking spaces are available on a first-come, first-served basis, which implies that there are spaces available.') and the third irrelevant node ('The text does not mention anything about guaranteeing a parking space, it only talks about the parking facilities and fees.') is ranked higher than the second relevant node.
+    FAIL     Faithfulness             0.33     0.7        The score is 0.33 because the actual output contradicts the retrieval context in two instances: it claims the hotel cannot guarantee a parking spot when the garage is full, but also states that parking spaces are available on a first-come, first-served basis, indicating a lack of consistency in the information provided.
+    PASS     Answer Relevancy         0.75     0.7        The score is 0.75 because the model failed to directly address the input question about guaranteed parking space, making the statement irrelevant to the user's inquiry.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts multiple provided contexts regarding parking garage features, availability, and fees, indicating a complete lack of alignment.
+
+
+Finished at: 2026-12-20 17:09:56

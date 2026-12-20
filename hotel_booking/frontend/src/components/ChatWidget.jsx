@@ -127,15 +127,19 @@ export default function ChatWidget() {
   const renderMessageContent = (msg, msgIndex) => {
     const content = msg.content;
 
-    // 正则匹配大模型返回的特定标记 (假设后端 Prompt 让你这么输出)
-    // 订房提案： [ACTION: PROPOSE_BOOK] roomType: xxx | checkIn: yyyy-MM-dd | checkOut: yyyy-MM-dd
-    // 匹配带中括号或者不带中括号的格式
-    const bookMatch = content.match(/\[?ACTION:\s*PROPOSE_BOOK\]?\s*roomType:\s*(.*?)\s*\|\s*checkIn:\s*(.*?)\s*\|\s*checkOut:\s*(.*?)(?:\n|$)/);
-
-    const cancelMatch = content.match(/\[?ACTION:\s*PROPOSE_CANCEL\]?\s*bookingId:\s*(\d+)/);
+    // 正则匹配大模型返回的特定标记
+    // BOOK 和 CANCEL 分开匹配，给日期加硬边界，避免非贪婪把 checkOut 吃空
+    const bookMatch = content.match(
+      /\[Proposal\]\s*type=BOOK\s+roomType=(.+?)\s+checkIn=(\d{4}-\d{2}-\d{2})\s+checkOut=(\d{4}-\d{2}-\d{2})/i
+    );
+    const cancelMatch = content.match(
+      /\[Proposal\]\s*type=CANCEL\s+bookingId=(\d+)/i
+    );
 
     if (bookMatch) {
-      const [_, roomType, checkIn, checkOut] = bookMatch;
+      const roomType = bookMatch[1].trim();
+      const checkIn = bookMatch[2];
+      const checkOut = bookMatch[3];
       return (
         <div className="proposal-card">
           <h4>Confirm Your Booking</h4>
@@ -143,7 +147,7 @@ export default function ChatWidget() {
           <p><strong>Dates:</strong> {checkIn} to {checkOut}</p>
           <div className="proposal-actions">
             <button className="proposal-btn-cancel" onClick={() => {
-               setMessages(prev => { const m = [...prev]; m[msgIndex].content = 'Booking cancelled.'; return m; });
+              setMessages(prev => { const m = [...prev]; m[msgIndex] = { ...m[msgIndex], content: 'Booking cancelled.' }; return m; });
             }}>Cancel</button>
             <button className="proposal-btn-confirm" onClick={() => executeBook(roomType, checkIn, checkOut, msgIndex)}>
               Confirm
@@ -161,7 +165,7 @@ export default function ChatWidget() {
           <p>Are you sure you want to cancel Order <strong>#{bookingId}</strong>?</p>
           <div className="proposal-actions">
             <button className="proposal-btn-cancel" onClick={() => {
-               setMessages(prev => { const m = [...prev]; m[msgIndex].content = 'Cancellation aborted.'; return m; });
+              setMessages(prev => { const m = [...prev]; m[msgIndex] = { ...m[msgIndex], content: 'Cancellation aborted.' }; return m; });
             }}>No, Keep it</button>
             <button className="proposal-btn-confirm" onClick={() => executeCancel(bookingId, msgIndex)}>
               Yes, Cancel

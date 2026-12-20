@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "How many bookings do I have for the year 2027?"
+}, {
+  "role" : "assistant",
+  "content" : "I can help with that. Could you please provide your booking ID or any specific dates to proceed? If you're unsure, I can fetch your recent bookings and we can work from there."
+} ]

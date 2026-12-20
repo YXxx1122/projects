@@ -52,37 +52,37 @@ public class HotelTools {
     public String getAvailableRoomTypes() {
         log.info("🤖 Agent 触发了房型查询工具");
         return roomTypeRepository.findByIsAvailableTrue().stream()
-                .map(rt -> String.format("房型: %s, 价格: %s, 最大入住: %d人",
-                        rt.getRoomType(), rt.getPrice(), rt.getTotalGuests()))
+                .map(rt -> String.format("Room Type: %s, Price: %s, Max Occupancy: %d, Description: %s",
+                        rt.getRoomType(), rt.getPrice(), rt.getTotalGuests(), rt.getDescription()))
                 .collect(Collectors.joining("\n"));
     }
 
     @Tool(description = "Queries all historical order statuses of the user.")
-    public String getMyBookings() {
+    public String getUserBookings() {
         log.info("🤖 Agent 触发了历史订单查询工具");
         try {
             Long userId = getCurrentUserId();
             List<UserBookingCheckResponse> bookings = userService.getMyBookings(userId);
 
             if (bookings.isEmpty()) {
-                return "您目前没有任何预订记录。";
+                return "This user has no booking records.";
             }
 
             return bookings.stream()
-                    .map(b -> String.format("订单ID: %d, 房型: %s, 入住: %s, 离店: %s, 状态: %s, 总价: %s",
+                    .map(b -> String.format("Booking ID: %d, Room Type: %s, Check-in: %s, Check-out: %s, Status: %s, Total Price: %s",
                             b.getId(), b.getRoomTypeSnapshot(), b.getCheckInDate(),
                             b.getCheckOutDate(), b.getStatus(), b.getTotalPrice()))
                     .collect(Collectors.joining("\n"));
         } catch (Exception e) {
-            return "查询失败，原因: " + e.getMessage();
+            return "Query failed, reason: " + e.getMessage();
         }
     }
 
-//    @Tool(description = "【Propose Booking】当用户要预订房型时，调用此工具生成预订提案。绝对不要直接下单，只需返回提案给前端，等待用户点击确认。")
+//    @Tool(description = "Generates a booking proposal when the user wants to reserve a room type. Never place the order directly; only return the proposal to the frontend and wait for the user to click confirm.")
 //    public String proposeBooking(
-//            @ToolParam(description = "房型名称") String roomType,
-//            @ToolParam(description = "入住日期 yyyy-MM-dd") String checkInDate,
-//            @ToolParam(description = "退房日期 yyyy-MM-dd") String checkOutDate) {
+//            @ToolParam(description = "Room Type") String roomType,
+//            @ToolParam(description = "check-in date: yyyy-MM-dd") String checkInDate,
+//            @ToolParam(description = "check-out date: yyyy-MM-dd") String checkOutDate) {
 //
 //        log.info("🤖 Agent 发起了订房提案，等待人工确认: type={}, in={}, out={}", roomType, checkInDate, checkOutDate);
 //
@@ -94,9 +94,9 @@ public class HotelTools {
 //        );
 //    }
 //
-//    @Tool(description = "【Propose Cancellation】当用户要取消订单时，调用此工具。只需返回订单号给前端，等待用户确认。")
+//    @Tool(description = "Generates a cancellation proposal when the user wants to cancel an order. Only return the order number to the frontend and wait for the user to confirm.")
 //    public String proposeCancel(
-//            @ToolParam(description = "订单 ID") Long bookingId) {
+//            @ToolParam(description = "booking ID") Long bookingId) {
 //        log.info("🤖 Agent 发起了取消提案，等待人工确认: bookingId={}", bookingId);
 //
 //        // 👇 严格按照前端解析的格式返回

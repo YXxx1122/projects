@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "I'd like the E500, checking in on 2027-02-01."
+}, {
+  "role" : "assistant",
+  "content" : "Do you confirm to book E500 from 2027-02-01 to 2027-02-01?"
+} ]

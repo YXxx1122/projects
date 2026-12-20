@@ -1,0 +1,451 @@
+DeepEval RAG Evaluation Report
+Generated at: 2026-12-20 15:29:05
+RAG_CSV: rag.csv
+Mapping: eval-logs\mapping.csv
+Cases: 23
+
+================================================================================
+rag_case_0
+  Input:           If I cancel my flexible booking 5 days before check-in, how much will I be refunded?
+  Actual Output:   I'm sorry, I couldn't find the specific refund policy for flexible bookings in the hotel's knowledge base. Could you please provide me with your booking reference number so I can look up the details?
+  Expected Output: For a standard flexible booking cancelled between 48 hours and 7 days before check-in, you will receive an 80% refund; the remaining 20% of the total booking amount is charged as a service fee.
+  Retrieval Ctx:   (no relevant context retrieved)...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.00     0.7        The score is 0.00 because no relevant statements were found in the context, as stated: 'No statements found in provided context.'
+    FAIL     Contextual Recall        0.67     0.7        The score is 0.67 because the expected output is partially matched with the 1st node in retrieval context, but no relevant context was retrieved for the sentence 'No relevant context retrieved.'
+    FAIL     Contextual Precision     0.00     0.7        The score is 0.00 because the first node in the retrieval contexts is irrelevant, with a reason of 'No relevant context was retrieved, making it impossible to determine the refund amount.'
+    FAIL     Faithfulness             0.00     0.7        The score is 0.00 because the actual output directly contradicts the retrieval context in two instances: it claims to not be able to find details when a booking reference number is required, and it does not address the lack of a specific refund policy for flexible bookings.
+    FAIL     Answer Relevancy         0.50     0.7        The score is 0.50 because the actual output contains irrelevant statements about the inability to find the policy and asking for additional information, which are not relevant to the refund amount for a flexible booking.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output does not contradict the provided context, but rather states that no relevant context was retrieved.
+
+================================================================================
+rag_case_1
+  Input:           I cancelled less than 24 hours before my arrival. Will I get anything back?
+  Actual Output:   I'll need to check your booking details to determine if there are any refunds available. Could you please provide your booking ID?
+  Expected Output: Unfortunately not. Cancellations made less than 24 hours before check-in (or a No-Show) receive a 0% refund — the full amount is forfeited and no refund will be issued.
+  Retrieval Ctx:   (no relevant context retrieved)...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.00     0.7        The score is 0.00 because No statements found in provided context.
+    FAIL     Contextual Recall        0.50     0.7        The score is 0.50 because the expected output about cancellations and refunds is partially attributed to the 1st node in retrieval context, but unfortunately, no relevant context was retrieved to support the rest of the expected output.
+    FAIL     Contextual Precision     0.00     0.7        The score is 0.00 because the first node in the retrieval contexts is a node with a 'no' verdict, indicating that it's irrelevant to the input, and the reason is that 'The context does not provide any relevant information about the refund policy.'
+    PASS     Faithfulness             1.00     0.7        The score is 1.00 because the actual output perfectly aligns with the retrieval context, with no discrepancies or contradictions found!
+    ERROR    Answer Relevancy         N/A      0.7        [str] call timed out after 300s (per attempt). Increase DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE (None disables) or reduce work per attempt.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output does not agree with the provided context which is empty, but it is not a contradiction. The actual output is a relevant response to a missing context.
+
+================================================================================
+rag_case_2
+  Input:           Do you make exceptions to the cancellation policy if there's a typhoon warning?
+  Actual Output:   According to the hotel's Refund & Cancellation Policy, during a typhoon warning, a full 100% refund will be issued if the natural disaster is officially warned by the government. Would you like to proceed with booking a room under this condition? Please provide the room type, check-in date, and check-out date.
+  Expected Output: Yes. In force majeure situations — including typhoons, earthquakes, or floods officially warned by the government — the standard penalty table does not apply and a full 100% refund will be issued.
+  Retrieval Ctx:   [Source: Garden Hotel - Refund & Cancellation Policy.docx | Page: N/A]
+Garden Hotel - Refund & Cancellation Policy
+1. Standard Cancellation Policy
+Our standard flexible bookings allow free cancellation. However, penalties apply based on the timing of your cancellation.
+	Cancellation Time (Prior to C...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.15     0.7        The score is 0.15 because the retrieval context does not mention anything about exceptions to the cancellation policy due to typhoon warnings, and the relevant statements in the retrieval context are unrelated to the cancellation policy or typhoon warnings, such as ID requirements, visa requirements, and pet policies.
+    ERROR    Contextual Recall        N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    PASS     Contextual Precision     1.00     0.7        The score is 1.00 because the first node in the retrieval contexts, which is relevant, clearly states that exceptions are made to the cancellation policy in force majeure situations, including typhoons, and the subsequent nodes, which are irrelevant, do not address the cancellation policy in relation to typhoon warnings, instead discussing other topics.
+    FAIL     Faithfulness             0.00     0.7        The score is 0.00 because the actual output does not mention the hotel's Refund & Cancellation Policy or any condition related to a typhoon warning or refund policy, despite the context suggesting its importance.
+    FAIL     Answer Relevancy         0.43     0.7        The score is 0.43 because the model failed to address the main question due to the presence of multiple irrelevant statements that are unrelated to the cancellation policy or typhoon warning, which detract from the overall relevance of the output.
+    FAIL     Hallucination            0.25     0.5        The score is 0.25 because the actual output partially aligns with the context, but also introduces unrelated information such as booking a room and asking for room type, check-in date, and check-out date, which are not mentioned in the context.
+
+================================================================================
+rag_case_3
+  Input:           I booked a Non-Refundable rate but had a documented hospital emergency. Can I get a refund?
+  Actual Output:   I understand you have a documented hospital emergency. Could you please provide me with the details of your booking, including the booking ID? This will help me check if a refund is possible under the hotel's policy.
+  Expected Output: I'm sorry, but a Non-Refundable rate is strictly non-refundable and cannot be modified or transferred under any circumstances, including Force Majeure such as a documented hospitalization. The full amount charged at booking is not refundable.
+  Retrieval Ctx:   (no relevant context retrieved)...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.00     0.7        The score is 0.00 because no relevant statements were found in the context, as stated: 'No statements found in provided context.'
+    FAIL     Contextual Recall        0.00     0.7        The score is 0.00 because the expected output mentions a Non-Refundable rate and Force Majeure, but no relevant context was retrieved from the node(s) in retrieval context to support these points, and the full amount charged at booking is not refundable, which also lacks supporting context.
+    FAIL     Contextual Precision     0.00     0.7        The score is 0.00 because the first node in the retrieval contexts, a hotel's refund policy, is ranked lower than irrelevant nodes, as it's ranked 1 and the reason is that the context does not provide any relevant information about the hotel's refund policy or the Non-Refundable rate.
+    FAIL     Faithfulness             0.25     0.7        The score is 0.25 because the actual output contains inaccuracies such as mentioning a hospital emergency, hotel booking, and booking ID, which are not present in the retrieval context.
+    PASS     Answer Relevancy         0.80     0.7        The score is 0.80 because the model provided relevant information about the possibility of a refund, but included an irrelevant statement that does not directly address the reason for requesting a refund.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because The actual output does not agree with the provided context which is empty, so it cannot be verified.
+
+================================================================================
+rag_case_4
+  Input:           How long does it take for an approved refund to show up in my account?
+  Actual Output:   The approved refund will be processed immediately by the hotel, but it may take 7 to 14 business days for the funds to appear on your bank statement, depending on your credit card issuer or payment gateway. Would you like me to provide more detailed information on refunds or other policies?
+  Expected Output: Approved refunds are processed immediately by the hotel, but it may take 7 to 14 business days for the funds to appear on your bank statement, depending on your credit card issuer or payment gateway (Alipay/WeChat Pay).
+  Retrieval Ctx:   [Source: Garden Hotel - Refund & Cancellation Policy.docx | Page: N/A]
+Garden Hotel - Refund & Cancellation Policy
+1. Standard Cancellation Policy
+Our standard flexible bookings allow free cancellation. However, penalties apply based on the timing of your cancellation.
+	Cancellation Time (Prior to C...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    ERROR    Contextual Relevancy     N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    ERROR    Contextual Recall        N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    FAIL     Contextual Precision     0.58     0.7        The score is 0.58 because the first irrelevant node ('The text does not mention anything about refund processing time, so it's not relevant to the question.') is ranked higher than the first relevant node ('The text states that 'Approved refunds will be processed immediately by the hotel.' which is relevant to the question.') and the second relevant node ('The text also states that 'it may take 7 to 14 business days for the funds to appear on your bank statement, depending on your credit card issuer or payment gateway (Alipay/WeChat Pay).' which is relevant to the question.').
+    FAIL     Faithfulness             0.67     0.7        The score is 0.67 because the actual output is mostly faithful to the retrieval context, but it contains a discrepancy regarding the refund process or timeline, which is not mentioned in the retrieval context.
+    FAIL     Answer Relevancy         0.50     0.7        The score is 0.50 because the actual output contains irrelevant statements that do not directly address the question about the time it takes for an approved refund to show up in the account, such as information about the bank statement and payment gateway, and a request for additional information.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts the provided context multiple times, indicating a complete mismatch between the expected and actual information.
+
+================================================================================
+rag_case_5
+  Input:           If I check out two nights earlier than reserved, is the unused money refunded?
+  Actual Output:   Based on the hotel's policy, if you check out two nights earlier than reserved, the unused nights will be refunded, but an "Early Departure Penalty" of one night's room rate will be deducted from the refund amount.
+
+Do you confirm this policy applies to your situation?
+  Expected Output: Yes, the unused nights will be refunded, but an Early Departure Penalty equal to one night's room rate will be deducted from the refund amount.
+  Retrieval Ctx:   [Source: Garden Hotel - Refund & Cancellation Policy.docx | Page: N/A]
+Garden Hotel - Refund & Cancellation Policy
+1. Standard Cancellation Policy
+Our standard flexible bookings allow free cancellation. However, penalties apply based on the timing of your cancellation.
+	Cancellation Time (Prior to C...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.12     0.7        The score is 0.12 because the retrieval context does not mention anything about refunds for unused money when checking out earlier than reserved, and instead contains unrelated information such as advance reservation requirements, cancellation fees, lost ticket fees, and parking information. (e.g. 'The retrieval context contained the information 'Advance reservation is strictly required' when it has nothing to do with refunding unused money.')
+    FAIL     Contextual Recall        0.50     0.7        The score is 0.50 because the sentence 'Yes, the unused nights will be refunded, but an Early Departure Penalty equal to one night's room rate will be deducted from the refund amount.' is mostly attributed to the 1st node in retrieval context, but the sentence 'Yes' is not matched in the retrieval context.
+    PASS     Contextual Precision     1.00     0.7        The score is 1.00 because the first relevant node is ranked higher than the irrelevant nodes, which are ranked lower due to the policy clearly stating that unused nights will be refunded, but the other nodes are not relevant to the question, as they do not mention the timing of the check-out.
+    FAIL     Faithfulness             0.00     0.7        The score is 0.00 because the actual output contains repeated and identical contradictions, indicating a complete mismatch between the actual output and the retrieval context, suggesting that the actual output is entirely incorrect.
+    ERROR    Answer Relevancy         N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts the provided context multiple times, indicating a complete mismatch.
+
+================================================================================
+rag_case_6
+  Input:           How far in advance do I need to book the airport pickup?
+  Actual Output:   According to the hotel's policy, airport pickup and drop-off services require a reservation at least 24 hours in advance. This ensures that the service can be arranged properly. Would you like to proceed with booking the airport pickup? Please provide your flight details and preferred pickup time.
+  Expected Output: Advance reservation is strictly required: you must book the airport shuttle at least 24 hours before your arrival time. Last-minute requests (less than 24 hours) are subject to vehicle availability and may incur a 30% surcharge.
+  Retrieval Ctx:   [Source: Garden Hotel - Airport Shuttle & Pickup Service Policy.docx | Page: N/A]
+Garden Hotel - Airport Shuttle & Pickup Service Policy
+1. Service Overview & Booking
+We provide 24/7 airport pickup and drop-off services for all in-house guests. 
+Advance reservation is strictly required. Guests must ...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.06     0.7        The score is 0.06 because the retrieval context contains information about hotel policies, services, and facilities that are unrelated to booking airport pickups in advance, such as check-in and check-out times, registration requirements, parking, and room use, while the relevant information about advance reservation is buried among irrelevant details.
+    PASS     Contextual Recall        1.00     0.7        The score is 1.00 because the retrieval context perfectly matches the expected output, with both sentences being attributed to the 1st node in retrieval context, indicating a strong connection between the context and the expected output.
+    PASS     Contextual Precision     1.00     0.7        The score is 1.00 because all relevant nodes are ranked higher than irrelevant nodes, with the first relevant node ('The policy clearly states that advance reservation is strictly required, which directly answers the question.') being ranked first, and the last irrelevant node ('The document about comprehensive stay and facility regulations does not provide information about advance reservation for airport pickup.') being ranked last.
+    PASS     Faithfulness             1.00     0.7        The score is 1.00 because the actual output perfectly aligns with the retrieval context, with no discrepancies or contradictions found!
+    FAIL     Answer Relevancy         0.60     0.7        The score is 0.60 because the model provided some relevant information, but also included two separate and unrelated requests that detracted from the overall relevance of the output.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts the provided context in multiple instances, including time requirements, surcharges, pricing details, and drop-off services.
+
+================================================================================
+rag_case_7
+  Input:           My flight is going to be delayed. Will I be charged extra for the driver waiting?
+  Actual Output:   Based on the hotel's policy, there is no extra charge for the driver waiting due to flight delays. However, if you fail to meet the driver within the free waiting time, an overtime waiting fee of $10 per 15 minutes will be applied.
+
+Would you like to proceed with booking the airport shuttle service? If so, could you provide me with your flight number, expected arrival time, and the number of passengers?
+  Expected Output: No. Our driver tracks your flight number in real time, so if your flight is delayed the pickup time adjusts automatically and no extra waiting fee is charged for flight delays.
+  Retrieval Ctx:   [Source: Garden Hotel - Parking & Valet Service Regulations.docx | Page: N/A]
+Garden Hotel - Parking & Valet Service Regulations
+1. Parking Facilities & Capacity
+The hotel features an underground parking garage with 150 spaces. 
+- 20 spaces are equipped with EV charging stations (Complimentary charg...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.02     0.7        The score is 0.02 because the retrieval context contains information about parking facilities, fees, and policies that have nothing to do with being charged extra for the driver waiting, while the only relevant statement is about adjusting pickup time for flight delays without extra charge.
+    PASS     Contextual Recall        0.75     0.7        The score is 0.75 because the sentence 'No. Our driver tracks your flight number in real time, so if your flight is delayed the pickup time adjusts automatically and no extra waiting fee is charged for flight delays.' matches the content of the 3rd node, but the sentence 'No.' cannot be attributed to anything in the retrieval context, and the sentence starts with 'No.' which is not present in the 3rd node, which is node 3 in retrieval context.
+    FAIL     Contextual Precision     0.50     0.7        The score is 0.50 because the first 'no' node at rank 1 and the third 'no' node at rank 3 should be ranked lower than the second 'yes' node at rank 2 and the fourth 'yes' node at rank 4, which correctly address the question of whether you will be charged extra for the driver waiting, as stated in the text: 'Our driver tracks your flight number in real time, so if your flight is delayed the pickup time adjusts automatically and no extra waiting fee is charged for flight delays.' and 'The driver will track your flight number in real-time. If your flight is delayed, the pickup time will automatically adjust, and no extra waiting fee will be charged for flight delays.'
+    PASS     Faithfulness             1.00     0.7        The score is 1.00 because the actual output perfectly aligns with the retrieval context, with no discrepancies or contradictions found!
+    FAIL     Answer Relevancy         0.33     0.7        The score is 0.33 because the actual output contained several irrelevant statements, including information about overtime waiting fees, flight information, arrival times, and passenger information, which are not directly related to the question about being charged extra for the driver waiting.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts multiple provided contexts, indicating a complete lack of alignment.
+
+================================================================================
+rag_case_8
+  Input:           How long will the driver wait for me after I land, and what happens after that?
+  Actual Output:   After landing, the driver will wait for you for 60 minutes (for international flights) or 30 minutes (for domestic flights). If you do not arrive within the free waiting time, an overtime waiting fee of $10 per 15 minutes will be applied. 
+
+Would you like to proceed with booking the airport shuttle service? If so, please provide your flight number, arrival time, number of passengers, and luggage count.
+  Expected Output: The free waiting time is 60 minutes after your flight lands for international arrivals, or 30 minutes for domestic flights. If you don't meet the driver within that window, an overtime waiting fee of $10 per 15 minutes applies.
+  Retrieval Ctx:   [Source: Garden Hotel - Airport Shuttle & Pickup Service Policy.docx | Page: N/A]
+Garden Hotel - Airport Shuttle & Pickup Service Policy
+1. Service Overview & Booking
+We provide 24/7 airport pickup and drop-off services for all in-house guests. 
+Advance reservation is strictly required. Guests must ...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.04     0.7        The score is 0.04 because the retrieval context contains information about hotel refund and cancellation policy, parking facilities, and other unrelated topics, while the relevant statements mention the driver's waiting time and overtime fee, but are not sufficient to make the context relevant to the input.
+    PASS     Contextual Recall        1.00     0.7        The score is 1.00 because the expected output is perfectly matched with the 1st and 3rd nodes in retrieval context, with no discrepancies found.
+    PASS     Contextual Precision     1.00     0.7        The score is 1.00 because the first two nodes in the retrieval contexts are 'yes', indicating that the relevant information about waiting time and overtime fee is ranked higher than the irrelevant nodes, such as the cancellation policy and parking regulations, which are correctly ranked lower as 'no' at ranks 3 and 4.
+    PASS     Faithfulness             1.00     0.7        The score is 1.00 because the actual output perfectly aligns with the retrieval context, with no discrepancies or contradictions found!
+    FAIL     Answer Relevancy         0.38     0.7        The score is 0.38 because the model provided several irrelevant statements about the booking process, which detracted from its ability to accurately address the question about the driver's waiting time after landing.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts multiple provided contexts, indicating a complete lack of alignment.
+
+================================================================================
+rag_case_9
+  Input:           What's the price for a van that can take my family of 5 with luggage?
+  Actual Output:   I'm sorry, I couldn't find the relevant information about van rentals. Could you please specify if you're looking to rent a vehicle from the hotel or elsewhere, and provide more details such as the pick-up location and dates?
+  Expected Output: The MPV / Family Van fits up to 6 passengers and 6 pieces of luggage at a flat rate of $120 per trip. This price already includes tolls and fuel, with no hidden fees.
+  Retrieval Ctx:   (no relevant context retrieved)...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.00     0.7        The score is 0.00 because no relevant context was retrieved, and there are no relevant statements in the retrieval context to support the input.
+    FAIL     Contextual Recall        0.00     0.7        The score is 0.00 because the expected output mentions specific details about the MPV / Family Van, but no relevant context was retrieved from the node(s) in retrieval context, as indicated by the lack of supportive reasons and the presence of unsupportive reasons such as 'No relevant context retrieved.'
+    FAIL     Contextual Precision     0.00     0.7        The score is 0.00 because the first node in the retrieval contexts is irrelevant, with 'No relevant context was retrieved, making it impossible to determine the price of a van for a family of 5 with luggage.' as the reason.
+    FAIL     Faithfulness             0.00     0.7        The score is 0.00 because the actual output directly contradicts the retrieval context in multiple aspects, including van rentals, vehicle rentals, and pick-up locations and dates, indicating a complete lack of faithfulness.
+    PASS     Answer Relevancy         0.75     0.7        The score is 0.75 because the score can't be higher due to the irrelevant statement apologizing for not finding relevant information, which doesn't provide any useful information to address the input.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output does not agree with the provided context which is empty, but it does provide a relevant and accurate response to the user's query.
+
+================================================================================
+rag_case_10
+  Input:           If I cancel my shuttle 6 hours before pickup, is there a fee?
+  Actual Output:   According to the airport shuttle & pickup service policy, if you cancel your shuttle service 6 hours before the pickup time, it falls under the category of cancellation within 12 hours, which incurs a fee of $20. 
+
+Would you like to proceed with the cancellation?
+  Expected Output: Yes. Cancellations made within 12 hours of the pickup time incur a $20 fee. (Cancellations made 12 hours or more in advance are free of charge.)
+  Retrieval Ctx:   [Source: Garden Hotel - Airport Shuttle & Pickup Service Policy.docx | Page: N/A]
+Garden Hotel - Airport Shuttle & Pickup Service Policy
+1. Service Overview & Booking
+We provide 24/7 airport pickup and drop-off services for all in-house guests. 
+Advance reservation is strictly required. Guests must ...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.11     0.7        The score is 0.11 because the retrieval context contained irrelevant information about parking fees, lost ticket fees, and hotel regulations, and the relevant statements about cancellation fees for shuttle services are not prominent enough to significantly impact the score.
+    ERROR    Contextual Recall        N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    FAIL     Contextual Precision     0.33     0.7        The score is 0.33 because the first two nodes in the retrieval contexts are ranked higher than the third node, which is relevant, and the fourth node, which is also relevant, is ranked lower than the third node. This is because the first two nodes, 'The context does not mention anything about shuttle cancellations.', are ranked higher than the third node, 'The context states that cancellations made within 12 hours of the pickup time incur a $20 fee.', which is relevant, and the fourth node, 'The context does not mention anything about shuttle cancellations.', is ranked lower than the third node. This indicates that the retrieval contexts are not perfectly ranked, with the relevant nodes not being ranked higher than the irrelevant nodes.
+    FAIL     Faithfulness             0.33     0.7        The score is 0.33 because the actual output directly contradicts the retrieval context twice, indicating a significant mismatch between the two, which affects the faithfulness score.
+    PASS     Answer Relevancy         1.00     0.7        The score is 1.00 because the actual output directly addresses the question asked in the input, providing a clear and relevant answer.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts the provided context in multiple instances, indicating a complete lack of alignment.
+
+================================================================================
+rag_case_11
+  Input:           What information do you need to arrange the airport pickup?
+  Actual Output:   I don't have specific information about arranging airport pickup services at Garden Hotel. Could you please provide more details such as your arrival date and time, preferred pickup location, and any other relevant information?
+  Expected Output: To book the pickup, please provide your Flight Number, Arrival Time, Number of Passengers, and Luggage Count.
+  Retrieval Ctx:   (no relevant context retrieved)...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.00     0.7        The score is 0.00 because no relevant statements were found in the context, as stated: 'No statements found in provided context.'
+    FAIL     Contextual Recall        0.00     0.7        The score is 0.00 because the retrieval context failed to provide any relevant information, specifically node(s) in retrieval context, which makes it impossible to attribute sentences like 'To book the pickup, please provide your Flight Number, Arrival Time, Number of Passengers, and Luggage Count.' to any relevant context.
+    FAIL     Contextual Precision     0.00     0.7        The score is 0.00 because the first node in the retrieval context is irrelevant, with the reason being 'The context is empty and does not provide any relevant information to answer the question.'
+    FAIL     Faithfulness             0.50     0.7        The score is 0.50 because the retrieval context directly contradicts the claim by asking for more details, indicating that the actual output is partially faithful to the retrieval context.
+    PASS     Answer Relevancy         0.80     0.7        The score is 0.80 because the model provided a relevant response, but it included an irrelevant statement responding to a question that was not asked.
+    PASS     Hallucination            1.00     0.5        The score is 1.00 because the actual output perfectly aligns with the provided context, indicating no discrepancies or hallucinations.
+
+================================================================================
+rag_case_12
+  Input:           What time can I check in and check out?
+  Actual Output:   Based on the hotel's policies, the standard check-in time is 14:00 PM onwards, and the standard check-out time is before 12:00 PM (noon). 
+
+Do you confirm to check in at 14:00 PM and check out before 12:00 PM on the day you wish to depart?
+  Expected Output: Standard check-in is from 14:00 onwards, and standard check-out is before 12:00 (noon).
+  Retrieval Ctx:   [Source: Garden Hotel - Refund & Cancellation Policy.docx | Page: N/A]
+Garden Hotel - Refund & Cancellation Policy
+1. Standard Cancellation Policy
+Our standard flexible bookings allow free cancellation. However, penalties apply based on the timing of your cancellation.
+	Cancellation Time (Prior to C...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.11     0.7        The score is 0.11 because the retrieval context contained information about check-in and check-out times, but the question asked is about the time for check-in and check-out, which is not the same as the check-in and check-out times. Additionally, most of the relevant statements in the retrieval context are about check-in and check-out procedures, but not the specific times. For example, 'Standard Check-in Time: 14:00 PM onwards.' and 'Standard Check-out: Before 12:00 PM (noon)' are relevant, but they don't match the input question.
+    FAIL     Contextual Recall        0.50     0.7        The score is 0.50 because the expected output matches the standard check-in time (node 1) but not the standard check-out time (node 1), and no matching text was found for the check-out time in the retrieval context.
+    PASS     Contextual Precision     1.00     0.7        The score is 1.00 because the first two nodes in the retrieval contexts are 'yes', indicating that they are directly relevant to the input question, and the last two nodes are 'no', which are about parking facilities and airport shuttle/pickup service policy, respectively, and are correctly ranked lower than the relevant nodes.
+    FAIL     Faithfulness             0.67     0.7        The score is 0.67 because the actual output is partially faithful to the retrieval context, as it seems to acknowledge the intention to depart, but lacks details about the departure process, as indicated by the contradiction.
+    ERROR    Answer Relevancy         N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    PASS     Hallucination            0.50     0.5        The score is 0.50 because the actual output partially aligns with the provided context, with some contradictions found in check-in and check-out times.
+
+================================================================================
+rag_case_13
+  Input:           Can I delay my check-out until 3 PM?
+  Actual Output:   According to our policies, standard check-out time is before 12:00 PM (noon). For late check-out until 13:00 PM, there is no additional fee if the room is available. However, after 13:00 PM, a half-day room rate will be charged. Would you like to request a late check-out until 13:00 PM? Please confirm your request.
+  Expected Output: Yes. A late check-out until 13:00 is free of charge (subject to availability). Since 15:00 falls between 13:00 and 18:00, a half-day room rate will be charged for leaving at 3 PM.
+  Retrieval Ctx:   [Source: Garden Hotel - Refund & Cancellation Policy.docx | Page: N/A]
+Garden Hotel - Refund & Cancellation Policy
+1. Standard Cancellation Policy
+Our standard flexible bookings allow free cancellation. However, penalties apply based on the timing of your cancellation.
+	Cancellation Time (Prior to C...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.12     0.7        The score is 0.12 because the retrieval context contains information about check-out policies, but none of it directly addresses delaying check-out until 3 PM, and the relevant information is only about standard check-out and late check-out fees, which is not applicable to the input.
+    FAIL     Contextual Recall        0.67     0.7        The score is 0.67 because the model was able to accurately recall the information about late check-out and half-day room rate (sentences 1 and 2), but failed to find any relevant information in the retrieval context (sentence 3). Node 1 in retrieval context supports sentences 1 and 2, but node 1 does not have any relevant information to support sentence 3.
+    PASS     Contextual Precision     0.83     0.7        The score is 0.83 because the first three relevant nodes ('The policy clearly states that a late check-out until 13:00 is free of charge (subject to availability).', 'The policy also states that since 15:00 falls between 13:00 and 18:00, a half-day room rate will be charged for leaving at 3 PM.', and 'The policy for comprehensive stay and facility regulations clearly states that late check-out until 13:00 is free of charge (subject to availability).') are ranked higher than the first three irrelevant nodes ('The policy for refund and cancellation does not address the question of delaying check-out until 3 PM.', 'The policy for airport shuttle and pickup service does not address the question of delaying check-out until 3 PM.', and 'The policy for parking and valet service regulations does not address the question of delaying check-out until 3 PM.').
+    FAIL     Faithfulness             0.40     0.7        The score is 0.40 because the actual output seems to be inconsistent with the retrieval context, as it appears to be repeating the same information about late check-out fees and full-day room rates, but does not provide a clear or accurate answer, resulting in a lower faithfulness score.
+    ERROR    Answer Relevancy         N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    PASS     Hallucination            1.00     0.5        The score is 1.00 because all provided contexts agree with the actual output, indicating perfect alignment.
+
+================================================================================
+rag_case_14
+  Input:           I'm traveling with my small dog. Can I bring it to my room?
+  Actual Output:   I'm sorry, I couldn't find specific information regarding bringing pets to your room. However, I found some general policies:
+
+- **Standard Rooms**: Pets are generally not allowed.
+- **Pet-Friendly Rooms**: Dogs under 10kg are allowed with a non-refundable cleaning fee of $50 per stay.
+
+Would you like to proceed with booking a Pet-Friendly Room? Please confirm your choice and provide the necessary details.
+  Expected Output: Pets are strictly not allowed in standard rooms. The exception is our designated "Pet-Friendly Rooms", which allow dogs or cats under 10kg with a mandatory, non-refundable cleaning fee of $50 per stay.
+  Retrieval Ctx:   [Source: Garden Hotel - Refund & Cancellation Policy.docx | Page: N/A]
+Garden Hotel - Refund & Cancellation Policy
+1. Standard Cancellation Policy
+Our standard flexible bookings allow free cancellation. However, penalties apply based on the timing of your cancellation.
+	Cancellation Time (Prior to C...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.11     0.7        The score is 0.11 because the retrieval context is about the Garden Hotel's Refund & Cancellation Policy, pet policies, and parking facilities, but none of this information is relevant to bringing a small dog to a room. The only relevant statement is 'Only designated 'Pet-Friendly Rooms' allow dogs/cats under 10kg, with a mandatory non-refundable cleaning fee of $50/stay.' which is not even relevant to the input as it does not mention small dogs.
+    FAIL     Contextual Recall        0.67     0.7        The score is 0.67 because the expected output is partially matched with the retrieval context, with sentences 1 and 2 being attributed to the 2nd node, but sentence 3 has no matching text in the retrieval context.
+    FAIL     Contextual Precision     0.25     0.7        The score is 0.25 because the first three nodes in the retrieval contexts are ranked higher than the relevant node at rank 4, which is a 'yes' verdict, due to the fact that the first three nodes, at ranks 1, 2, and 3, have 'no' verdicts with the reason 'The document does not mention anything about bringing pets to a room.'
+    FAIL     Faithfulness             0.25     0.7        The score is 0.25 because the actual output strictly prohibits pets in all rooms, contradicting the retrieval context which allows pets in designated 'Pet-Friendly Rooms'.
+    PASS     Answer Relevancy         0.83     0.7        The score is 0.83 because the model provided a relevant answer, but included a statement that is a general rule and does not directly address the question of bringing a small dog to the room, preventing the score from being higher.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts multiple context details, including standard cancellation policy, airport shuttle service policy, parking and valet service regulations, and comprehensive stay and facility regulations.
+
+================================================================================
+rag_case_15
+  Input:           Do you allow overnight visitors in the room?
+  Actual Output:   According to the hotel's policies, overnight visitors are strictly prohibited. Daytime visitors must leave the room by 22:00 PM. Would you like to know more about our hotel policies or make a reservation?
+  Expected Output: Overnight visitors are strictly prohibited for the safety of all guests. Daytime visitors must register at the front desk with a valid ID and leave the room by 22:00.
+  Retrieval Ctx:   [Source: Garden Hotel - Refund & Cancellation Policy.docx | Page: N/A]
+Garden Hotel - Refund & Cancellation Policy
+1. Standard Cancellation Policy
+Our standard flexible bookings allow free cancellation. However, penalties apply based on the timing of your cancellation.
+	Cancellation Time (Prior to C...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.05     0.7        The score is 0.05 because the retrieval context contained information about refund and cancellation policies, airport pickup and drop-off services, and other unrelated topics, while the relevant statement in the retrieval context is 'Curfew: To ensure the safety of all guests, overnight visitors are strictly prohibited.' which directly contradicts the input question.
+    PASS     Contextual Recall        1.00     0.7        The score is 1.00 because the sentences in the expected output are perfectly matched with the information in the 5th node in retrieval context, specifically 'Curfew: To ensure the safety of all guests, overnight visitors are strictly prohibited.' and 'Visitor Policy: Visitors must register at the front desk with a valid ID.' and 'Curfew: To ensure the safety of all guests, overnight visitors are strictly prohibited. Daytime visitors must leave the room by 22:00 PM.' which correspond to sentences 1 and 2 in the expected output.
+    FAIL     Contextual Precision     0.58     0.7        The score is 0.58 because the first irrelevant node ('The document does not address the question of overnight visitors.') is ranked higher than the first relevant node ('The document states that overnight visitors are strictly prohibited for the safety of all guests.') and the third relevant node ('The document specifies that daytime visitors must register at the front desk with a valid ID and leave the room by 22:00.') is ranked higher than the second relevant node ('The document does not provide information about the question of overnight visitors.').
+    PASS     Faithfulness             1.00     0.7        The score is 1.00 because the actual output perfectly aligns with the retrieval context, with no discrepancies or contradictions found!
+    PASS     Answer Relevancy         0.75     0.7        The score is 0.75 because the model provided some relevant information, but also included an irrelevant statement about making a reservation, which detracted from the overall relevance of the output.
+    PASS     Hallucination            0.50     0.5        The score is 0.50 because the actual output aligns with some contexts (e.g., overnight visitors are prohibited) but contradicts others (e.g., quiet hours and visitor registration).
+
+================================================================================
+rag_case_16
+  Input:           Can I smoke in my guest room?
+  Actual Output:   According to the hotel's comprehensive stay and facility regulations, smoking is strictly prohibited indoors. A penalty fee of $200 will be charged for smoking in the room. There is a designated smoking area on the 2nd-floor balcony. 
+
+Do you want to proceed with this information?
+  Expected Output: No — all indoor areas are strictly non-smoking. Smoking in the room carries a $200 penalty fee. The only designated smoking area is the 2nd-floor balcony.
+  Retrieval Ctx:   [Source: Garden Hotel - Refund & Cancellation Policy.docx | Page: N/A]
+Garden Hotel - Refund & Cancellation Policy
+1. Standard Cancellation Policy
+Our standard flexible bookings allow free cancellation. However, penalties apply based on the timing of your cancellation.
+	Cancellation Time (Prior to C...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.13     0.7        The score is 0.13 because the retrieval context is about the Garden Hotel's policies, including refund and cancellation, parking, and prohibited items, which are unrelated to smoking in the guest room, except for a single statement about a penalty fee for smoking in the room, but it's not enough to make the context relevant.
+    FAIL     Contextual Recall        0.33     0.7        The score is 0.33 because the expected output is partially matched with the 2nd node in retrieval context, but sentences 1 and 3 have no matching node in the retrieval context.
+    FAIL     Contextual Precision     0.58     0.7        The score is 0.58 because the first irrelevant node ('The document does not address the question of whether smoking is allowed in the guest room.') is ranked higher than the first relevant node ('The document states that all indoor areas are strictly non-smoking, which includes the guest room.'), and the third relevant node ('The document specifies that smoking in the room carries a $200 penalty fee.') is ranked higher than the second relevant node ('The document states that all indoor areas are strictly non-smoking, which includes the guest room.'), but the fourth irrelevant node ('The document does not address the question of whether smoking is allowed in the guest room, but it does mention a designated smoking area on the 2nd-floor balcony.') is ranked lower than the first relevant node.
+    FAIL     Faithfulness             0.67     0.7        The score is 0.67 because the actual output partially aligns with the retrieval context, as it mentions a designated smoking area, but still contradicts the claim of strict indoor prohibition, indicating some but not complete faithfulness.
+    ERROR    Answer Relevancy         N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    FAIL     Hallucination            0.25     0.5        The score is 0.25 because the actual output aligns with one context but contradicts three contexts, indicating a moderate level of hallucination.
+
+================================================================================
+rag_case_17
+  Input:           I'm from overseas. What documents do I need at check-in?
+  Actual Output:   At check-in, you will need to present a valid government-issued ID and a valid passport. Additionally, since you are from overseas, you must also have a valid Chinese visa (or residence permit). Your passport will be scanned and temporarily held by the front desk for police registration purposes.
+
+Do you confirm that you have these documents ready for check-in?
+  Expected Output: Foreign guests must present a valid passport and a valid Chinese visa (or residence permit) at check-in. Please note we cannot accommodate foreign guests without a valid entry visa or entry stamp. Your passport will be scanned and temporarily held by the front desk so we can complete the required Public Security Bureau registration within 24 hours.
+  Retrieval Ctx:   [Source: Garden Hotel - Refund & Cancellation Policy.docx | Page: N/A]
+Garden Hotel - Refund & Cancellation Policy
+1. Standard Cancellation Policy
+Our standard flexible bookings allow free cancellation. However, penalties apply based on the timing of your cancellation.
+	Cancellation Time (Prior to C...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.12     0.7        The score is 0.12 because the retrieval context contained mostly irrelevant information about cancellations, penalties, and services, and only a few statements, such as 'Valid ID: All guests must present a valid government-issued ID upon check-in for police registration.' and 'Required Documents: Foreign guests MUST present a valid passport and a valid Chinese visa (or residence permit) upon check-in.', are relevant to the input 'What documents do I need at check-in?'
+    PASS     Contextual Recall        1.00     0.7        The score is 1.00 because the retrieval context perfectly matches the expected output, with all sentences (1, 2, and 3) having strong connections to the 2nd, 2nd, and 3rd nodes in retrieval context, respectively.
+    FAIL     Contextual Precision     0.42     0.7        The score is 0.42 because the first two nodes, ranked 1 and 2, are irrelevant documents that do not provide information about the required documents for check-in, while the relevant nodes, ranked 3 and 4, are correctly ranked higher with quotes, 'This document clearly states that foreign guests must present a valid passport and a valid Chinese visa (or residence permit) at check-in.' and 'This document verifies that the hotel cannot accommodate foreign guests without a valid entry visa or valid entry stamp.'
+    PASS     Faithfulness             1.00     0.7        The score is 1.00 because the actual output perfectly aligns with the retrieval context, with no discrepancies or contradictions found!
+    ERROR    Answer Relevancy         N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    FAIL     Hallucination            0.25     0.5        The score is 0.25 because the actual output partially aligns with the provided context, but contradicts it by not mentioning the need to present a valid government-issued ID at check-in.
+
+================================================================================
+rag_case_18
+  Input:           Is there luggage storage after I check out?
+  Actual Output:   According to the hotel's policies, complimentary luggage storage is available at the front desk after check-out. Would you like to proceed with this service?
+  Expected Output: Yes — complimentary luggage storage is available at the front desk.
+  Retrieval Ctx:   [Source: Garden Hotel - Airport Shuttle & Pickup Service Policy.docx | Page: N/A]
+Garden Hotel - Airport Shuttle & Pickup Service Policy
+1. Service Overview & Booking
+We provide 24/7 airport pickup and drop-off services for all in-house guests. 
+Advance reservation is strictly required. Guests must ...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    FAIL     Contextual Relevancy     0.09     0.7        The score is 0.09 because the retrieval context contains information about advance reservation, cancellation policies, and parking facilities, but none of it is related to luggage storage after check-out, and the relevant statement 'Luggage Storage: Complimentary luggage storage is available at the front desk.' is not present in the retrieval context.
+    FAIL     Contextual Recall        0.50     0.7        The score is 0.50 because the expected output 'Yes — complimentary luggage storage is available at the front desk.' is partially matched by the 5th node in retrieval context, but the majority of the expected output does not have a match in the retrieval context, specifically the sentence 'Yes —' has no matching text found in the retrieval context.
+    PASS     Contextual Precision     1.00     0.7        The score is 1.00 because all relevant nodes ('yes' verdicts) are ranked higher than irrelevant nodes ('no' verdicts) at the first, second, and third ranks, respectively, with the first node being 'Complimentary luggage storage is available at the front desk.'
+    ERROR    Faithfulness             N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    FAIL     Answer Relevancy         0.50     0.7        The score is 0.50 because the model provided a confirmation prompt that does not address the input question about luggage storage after check-out.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts the provided context in multiple instances, indicating a lack of alignment and resulting in a hallucination score of 0.00.
+
+================================================================================
+rag_case_19
+  Input:           How much is parking if I'm staying at the hotel?
+  Actual Output:   The parking fee for in-house guests at Garden Hotel is a flat rate of $15 per 24 hours. Please validate your parking ticket at the front desk upon check-in to get the discounted rate. Would you like to proceed with this information?
+  Expected Output: In-house guests pay a flat rate of $15 per 24 hours. Please validate your parking ticket at the front desk upon check-in to receive this discounted rate.
+  Retrieval Ctx:   [Source: Garden Hotel - Parking & Valet Service Regulations.docx | Page: N/A]
+Garden Hotel - Parking & Valet Service Regulations
+1. Parking Facilities & Capacity
+The hotel features an underground parking garage with 150 spaces. 
+- 20 spaces are equipped with EV charging stations (Complimentary charg...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    ERROR    Contextual Relevancy     N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    PASS     Contextual Recall        1.00     0.7        The score is 1.00 because the expected output matches the information in the 2nd node in the retrieval context, specifically the discounted rate and validation process, which is a great match!
+    FAIL     Contextual Precision     0.50     0.7        The score is 0.50 because the first node in the retrieval contexts, which is a hotel parking policy, is ranked lower than the second node, which is a direct question about parking fees, even though the first node is more relevant to the input. This is because the first node is ranked lower than the second node, which is a direct answer to the question.
+    FAIL     Faithfulness             0.67     0.7        The score is 0.67 because the actual output incorrectly requires validation of the parking ticket for a discounted rate, which is not mentioned in the retrieval context, contradicting the stated flat rate of $15 per 24 hours for in-house guests.
+    PASS     Answer Relevancy         0.83     0.7        The score is 0.83 because the model provided a relevant answer, but included an irrelevant statement, a confirmation prompt, which prevented the score from being higher.
+    PASS     Hallucination            0.75     0.5        The score is 0.75 because the actual output aligns with most of the provided context, specifically the parking fee and validation process for in-house guests, but there is one contradiction with the context regarding non-guests' parking fee.
+
+================================================================================
+rag_case_20
+  Input:           My friend is only visiting for dinner. What's the parking fee for them?
+  Actual Output:   The parking fee for non-staying guests at Garden Hotel is $8 per hour. There is a minimum charge of 1 hour. 
+
+Would you like me to proceed with checking the availability for your friend's parking needs during their visit? Please provide the check-in and check-out dates for their visit.
+[Proposal] type=BOOK roomType=ParkingOnly checkIn=2023-10-01 checkOut=2023-10-01
+  Expected Output: For non-guests (such as dining or event visitors), parking is $8 per hour with a minimum charge of 1 hour.
+  Retrieval Ctx:   [Source: Garden Hotel - Parking & Valet Service Regulations.docx | Page: N/A]
+Garden Hotel - Parking & Valet Service Regulations
+1. Parking Facilities & Capacity
+The hotel features an underground parking garage with 150 spaces. 
+- 20 spaces are equipped with EV charging stations (Complimentary charg...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    ERROR    Contextual Relevancy     N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    ERROR    Contextual Recall        N/A      0.7        [str] Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+    FAIL     Contextual Precision     0.25     0.7        The score is 0.25 because the first three nodes in the retrieval contexts are irrelevant nodes, with the reason being 'The text does not mention anything about parking fees for non-guests.' for all of them, and the relevant node is ranked fourth, with the reason being 'The text clearly states that for non-guests (e.g., dining or event visitors), parking is $8 per hour with a minimum charge of 1 hour.' for the fourth node.
+    PASS     Faithfulness             0.80     0.7        The score is 0.80 because the actual output is mostly faithful to the retrieval context, but there's a minor contradiction where the provided claim is a proposal to book a parking spot, not directly stating a claim about the parking fee or policy.
+    ERROR    Answer Relevancy         N/A      0.7        [str] call timed out after 300s (per attempt). Increase DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE (None disables) or reduce work per attempt.
+    FAIL     Hallucination            0.00     0.5        The score is 0.00 because the actual output contradicts all provided contexts, indicating no alignment at all.
+
+================================================================================
+rag_case_21
+  Input:           Do you have electric vehicle charging, and is it free?
+  Actual Output:   Garden Hotel offers complimentary EV charging for 20 parking spots in the underground garage. These spots are exclusively for hotel guests who have a valid parking pass. 
+
+Would you like to proceed with booking a room?
+[Proposal] type=BOOK roomType={roomType} checkIn={yyyy-MM-dd} checkOut={yyyy-MM-dd}
+  Expected Output: Yes — the underground garage has 20 spaces equipped with EV charging stations, and charging is complimentary for hotel guests. The stations are exclusively for parking pass holders. Once your vehicle is fully charged (usually 4-6 hours), please move it to a regular spot; idle fees of $5 per hour apply after a 1-hour grace period following the completion of charging.
+  Retrieval Ctx:   [Source: Garden Hotel - Parking & Valet Service Regulations.docx | Page: N/A]
+Garden Hotel - Parking & Valet Service Regulations
+1. Parking Facilities & Capacity
+The hotel features an underground parking garage with 150 spaces. 
+- 20 spaces are equipped with EV charging stations (Complimentary charg...
+  Metrics:
+    Status   Metric                   Score    Threshold  Reason
+    --------------------------------------------------------------------------
+    ERROR    Contextual Relevancy     N/A      0.7        [str] litellm.PermissionDeniedError: OpenAIException - 12809:工作空间已停止
+    ERROR    Contextual Recall        N/A      0.7        [str] litellm.PermissionDeniedError: OpenAIException - 12809:工作空间已停止
+    ERROR    Contextual Precision     N/A      0.7        [str] litellm.PermissionDeniedError: OpenAIException - 12809:工作空间已停止
+    ERROR    Faithfulness             N/A      0.7        [str] litellm.PermissionDeniedError: OpenAIException - 12809:工作空间已停止
+    ERROR    Answer Relevancy         N/A      0.7        [str] litellm.PermissionDeniedError: OpenAIException - 12809:工作空间已停止
+    ERROR    Hallucination            N/A      0.5        [str] litellm.PermissionDeniedError: OpenAIException - 12809:工作空间已停止
+

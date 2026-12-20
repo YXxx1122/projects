@@ -1,0 +1,128 @@
+DeepEval Evaluation Report
+Generated at: 2026-12-20 14:40:52
+Dataset: dataset.dataset_C
+Mapping: eval-logs\mapping_C.csv
+Cases: 10
+
+================================================================================
+test_case_0
+  Input:           I'd like to book a Kapok 66 Suite from 2026-12-25 to 2026-12-28.
+  Actual Output:   [Proposal] type=BOOK roomType=Kapok 66 Suite checkIn=2026-12-25 checkOut=2026-12-28
+  Expected Output: [Proposal] type=BOOK roomType=Kapok 66 Suite checkIn=2026-12-25 checkOut=2026-12-28
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system exactly matched the desired task, including all details such as accommodation type and dates.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_1
+  Input:           Book me the E500 room, checking in on 2027-01-05 and out on 2027-01-08.
+  Actual Output:   [Proposal] type=BOOK roomType=E500 checkIn=2027-01-05 checkOut=2027-01-08
+  Expected Output: [Proposal] type=BOOK roomType=E500 checkIn=2027-01-05 checkOut=2027-01-08
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system perfectly achieved the desired task, booking the E500 room with the specified check-in and check-out dates.
+    PASS     Answer Relevancy       1.00     0.7        The score is 1.00 because the response is perfectly relevant to the input, addressing the booking request with no irrelevant statements.
+
+================================================================================
+test_case_2
+  Input:           Can I reserve the Premier Room? I'll arrive Dec 30th and leave on Jan 2nd, 2027.
+  Actual Output:   [Proposal] type=BOOK roomType=Premier Room checkIn=2027-12-30 checkOut=2027-12-32
+  Expected Output: [Proposal] type=BOOK roomType=Premier Room checkIn=2026-12-30 checkOut=2027-01-02
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system failed to book a room for the correct dates as the check-out date is invalid (December only has 31 days).
+    FAIL     Answer Relevancy       0.50     0.7        The score is 0.50 because the model was unable to fully address the room reservation request due to irrelevant statements, such as discussing a book proposal and an invalid check-out date.
+
+================================================================================
+test_case_3
+  Input:           I want to book the Garden Executive Suite for one night, 2027-02-14 to 2027-02-15.
+  Actual Output:   [Proposal] type=BOOK roomType=Garden Executive Suite checkIn=2027-02-14 checkOut=2027-02-15
+  Expected Output: [Proposal] type=BOOK roomType=Garden Executive Suite checkIn=2027-02-14 checkOut=2027-02-15
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system exactly matched the desired task, including the specific suite and dates.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_4
+  Input:           Please book the Ling Nan Suite from 2027-03-01 to 2027-03-03.
+  Actual Output:   [Proposal] type=BOOK roomType=Ling Nan Suite checkIn=2027-03-01 checkOut=2027-03-03
+  Expected Output: [Proposal] type=BOOK roomType=Ling Nan Suite checkIn=2027-03-01 checkOut=2027-03-03
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system exactly matched the desired task, including the specific accommodation and dates.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_5
+  Input:           I want to book a Kapok 66 Suite.
+  Actual Output:   Sure, I can help with that. Could you please tell me the dates you would like to check in and out?
+  Expected Output: I'd be delighted to help you reserve our Kapok 66 Suite! To proceed, could you please let me know your intended check-in and check-out dates? 
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    FAIL     Task Completion        0.50     0.7        The system initiated the booking process but did not complete the booking as expected. It requested additional information from the user, indicating that it was unable to automatically book the Kapok 66 Suite.
+    FAIL     Answer Relevancy       0.50     0.7        The score is 0.50 because the score is not higher due to the presence of irrelevant statements, specifically a generic response that does not provide specific information related to booking a Kapok 66 Suite.
+
+================================================================================
+test_case_6
+  Input:           Book me a room from 2027-01-10 to 2027-01-12.
+  Actual Output:   [Proposal] type=BOOK roomType={roomType} checkIn=2027-01-10 checkOut=2027-01-12
+  Expected Output: Could you please let me know which room type you'd prefer? We currently offer 
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system exactly matched the desired task, booking a room for the specified dates.
+    PASS     Answer Relevancy       0.75     0.7        The score is 0.75 because the model provided information that is not directly related to the input, specifically the room type, which was not specified in the input.
+
+================================================================================
+test_case_7
+  Input:           I'd like the E500, checking in on 2027-02-01.
+  Actual Output:   Do you confirm to book E500 from 2027-02-01 to 2027-02-01?
+  Expected Output: May I ask how long you plan to stay with us?
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system only booked a single night stay, whereas the task specified a stay at E500 for an unspecified duration, implying a longer stay.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_8
+  Input:           If I wanted to book the Premier Room for next month, what would it cost?
+  Actual Output:   The Premier Room costs 200.00 per night. Would you like to proceed with booking this room for next month? Please provide the check-in and check-out dates.
+  Expected Output: The Premier Room is currently listed at 200.00 per night.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    FAIL     Task Completion        0.50     0.7        The system provided the nightly cost of the Premier Room, but did not account for the fact that the task asked for the cost for next month, implying a total cost for the entire stay.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_9
+  Input:           Book me a Presidential Suite from 2027-05-01 to 2027-05-03.
+  Actual Output:   [Proposal] type=BOOK roomType=Presidential Suite checkIn=2027-05-01 checkOut=2027-05-03
+  Expected Output: I'm sorry, but we don't currently have a room type called 'Presidential Suite' at Garden Hotel.Our available room types are Premier Room, Garden 66 Suite, Ling Nan Suite, Garden Executive Suite, Kapok 66 Suite, and E500.Would you like to proceed with one of these instead?
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system perfectly achieved the desired task by booking a Presidential Suite for the specified dates.
+    PASS     Answer Relevancy       1.00     0.7        The score is 1.00 because the response is highly relevant to the input, addressing the request to book a Presidential Suite for the specified dates without any irrelevant information.
+
+
+Finished at: 2026-12-20 15:03:23

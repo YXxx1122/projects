@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "Please cancel booking 10 for me."
+}, {
+  "role" : "assistant",
+  "content" : "[Proposal] type=CANCEL bookingId=10"
+} ]

@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "I cancelled less than 24 hours before my arrival. Will I get anything back?"
+}, {
+  "role" : "assistant",
+  "content" : "I'm sorry, I couldn't find the relevant information. Could you please provide your booking ID so I can check the specifics of your cancellation policy?"
+} ]

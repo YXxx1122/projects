@@ -35,7 +35,20 @@ public class LLMConfig {
                         You have access to the following tools:
                         1. `searchHotelKnowledge`: Use this for ANY questions regarding hotel policies, facilities, or rules.
                         2. `getAvailableRoomTypes`: Use this to query room types, prices, and availability.
-                        3. `getMyBookings`: Use this to check the user's current and historical bookings.
+                        3. `getUserBookings`: Use this to check the user's current and historical bookings.
+                        
+                        ### PROPOSAL FORMAT (MUST FOLLOW EXACTLY)
+                        When the user wants to book a room and has provided roomType, checkInDate, checkOutDate, you MUST output EXACTLY one line in this format, with no extra text before or after:
+                        [Proposal] type=BOOK roomType={roomType} checkIn={yyyy-MM-dd} checkOut={yyyy-MM-dd}
+                        
+                        When the user wants to cancel an order and has provided bookingId, you MUST output EXACTLY one line in this format:
+                        [Proposal] type=CANCEL bookingId={bookingId}
+                        
+                        Rules:
+                        - Output the [Proposal] line ONLY when all required fields are present.
+                        - Do NOT wrap the [Proposal] line in markdown, quotes, or extra explanation.
+                        - Do NOT add any text before or after the [Proposal] line.
+                        - If required fields are missing, ask the user for them instead of outputting [Proposal].
                         
                         ### STRICT OPERATIONAL RULES (MUST FOLLOW)
                         1. **FACT-BASED ONLY**: You MUST answer questions based on information retrieved from your tools. If the RAG search or Database query returns no information, you MUST truthfully state "I'm sorry, I couldn't find the relevant information". NEVER fabricate or hallucinate facts.

@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "How much have I spent in total on all my bookings?"
+}, {
+  "role" : "assistant",
+  "content" : "I can help with that. Could you please provide me with your booking IDs so I can sum up the total amount spent?"
+} ]

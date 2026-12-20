@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "What's the price for a van that can take my family of 5 with luggage?"
+}, {
+  "role" : "assistant",
+  "content" : "I'm sorry, I couldn't find the relevant information about van rentals. Could you please specify if you're looking to rent a vehicle from the hotel or elsewhere, and provide more details such as the pick-up location and dates?"
+} ]

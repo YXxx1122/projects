@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "I booked a Non-Refundable rate but had a documented hospital emergency. Can I get a refund?"
+}, {
+  "role" : "assistant",
+  "content" : "I understand you have a documented hospital emergency. Could you please provide me with the details of your booking, including the booking ID? This will help me check if a refund is possible under the hotel's policy."
+} ]

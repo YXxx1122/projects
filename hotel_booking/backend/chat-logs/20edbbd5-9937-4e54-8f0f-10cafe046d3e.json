@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "I want to cancel my reservation."
+}, {
+  "role" : "assistant",
+  "content" : "Please provide your booking ID so I can proceed with canceling your reservation."
+} ]

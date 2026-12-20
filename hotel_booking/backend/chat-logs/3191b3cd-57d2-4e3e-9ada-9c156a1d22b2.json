@@ -1,0 +1,18 @@
+[ {
+  "role" : "user",
+  "content" : "What is the cheapest booking I have?"
+}, {
+  "role" : "assistant",
+  "content" : "",
+  "tools_called" : [ {
+    "name" : "getUserBookings",
+    "input_parameters" : "{}"
+  } ]
+}, {
+  "role" : "assistant",
+  "content" : "The cheapest completed booking you have is Booking ID 3, which was for a Garden 66 Suite from December 19, 2026, to December 20, 2026, at a total price of $300.00. Is there anything else you need assistance with regarding this booking?",
+  "tool_results" : [ {
+    "name" : "getUserBookings",
+    "data" : "\"Booking ID: 1, Room Type: Garden 66 Suite, Check-in: 2026-12-18, Check-out: 2026-12-20, Status: CANCELLED, Total Price: 600.00\\nBooking ID: 2, Room Type: Ling Nan Suite, Check-in: 2026-12-19, Check-out: 2026-12-21, Status: CANCELLED, Total Price: 200.00\\nBooking ID: 3, Room Type: Garden 66 Suite, Check-in: 2026-12-19, Check-out: 2026-12-20, Status: COMPLETED, Total Price: 300.00\\nBooking ID: 4, Room Type: E500, Check-in: 2026-12-31, Check-out: 2027-01-03, Status: COMPLETED, Total Price: 1500.00\\nBooking ID: 5, Room Type: Kapok 66 Suite, Check-in: 2026-12-22, Check-out: 2026-12-26, Status: CHECKED_IN, Total Price: 1800.00\\nBooking ID: 6, Room Type: Premier Room, Check-in: 2026-12-22, Check-out: 2026-12-24, Status: PENDING, Total Price: 400.00\\nBooking ID: 7, Room Type: Garden Executive Suite, Check-in: 2026-12-30, Check-out: 2026-12-31, Status: PENDING, Total Price: 600.00\\nBooking ID: 8, Room Type: Kapok 66 Suite, Check-in: 2027-01-07, Check-out: 2027-01-09, Status: PENDING, Total Price: 900.00\\nBooking ID: 9, Room Type: Premier Room, Check-in: 2026-12-28, Check-out: 2026-12-30, Status: PENDING, Total Price: 400.00\\nBooking ID: 10, Room Type: E500, Check-in: 2027-01-29, Check-out: 2027-01-31, Status: PENDING, Total Price: 1000.00\""
+  } ]
+} ]

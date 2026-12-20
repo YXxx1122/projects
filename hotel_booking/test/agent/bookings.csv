@@ -1,0 +1,11 @@
+booking_id, check_in_date, check_out_date, room_price_snapshot, room_type_snapshot, status, total_price
+1, 2026-12-18, 2026-12-20, 300.00, Garden 66 Suite, CANCELLED, 600.00
+2, 2026-12-19, 2026-12-21, 100.00, Ling Nan Suite, CANCELLED, 200.00
+3, 2026-12-19, 2026-12-20, 300.00, Garden 66 Suite, COMPLETED, 300.00
+4, 2026-12-31, 2027-01-03, 500.00, E500, COMPLETED, 1500.00
+5, 2026-12-22, 2026-12-26, 450.00, Kapok 66 Suite, CHECKED_IN, 1800.00
+6, 2026-12-22, 2026-12-24, 200.00, Premier Room, PENDING, 400.00
+7, 2026-12-30, 2026-12-31, 600.00, Garden Executive Suite, PENDING, 600.00
+8, 2027-01-07, 2027-01-09, 450.00, Kapok 66 Suite, PENDING, 900.00
+9, 2026-12-28, 2026-12-30, 200.00, Premier Room, PENDING, 400.00
+10, 2027-01-29, 2027-01-31, 500.00, E500, PENDING, 1000.00

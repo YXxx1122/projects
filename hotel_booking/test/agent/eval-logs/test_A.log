@@ -1,0 +1,218 @@
+DeepEval Evaluation Report
+Generated at: 2026-12-20 13:18:30
+Dataset: dataset.dataset_A
+Mapping: eval-logs\mapping_A.csv
+Cases: 15
+
+================================================================================
+test_case_0
+  Input:           What room types are currently available?
+  Actual Output:   We currently have several room types available at Garden Hotel:
+
+- **Garden 66 Suite**: Price $300, Max Occupancy 2. Size: 66 sqm. Located on 11th to 17th floors. Amenities include Wi-Fi and Bathtub.
+- **E500**: Price $500, Max Occupancy 3. Size: 32 sqm. Located on 5th to 10th floors. Amenities include Coffee Machine, Weight Scale, Bathtub, Wi-Fi.
+- **Kapok 66 Suite**: Price $450, Max Occupancy 3. Size: 66 sqm. Located on 22nd to 28th floors. Amenities include Weight Scale, Wireless Speaker, Multi-function Charger, Separate Living Room, Bathtub, Wi-Fi.
+- **Premier Room**: Price $200, Max Occupancy 1. Size: 32 sqm. Located on 18th to 21st floors. Amenities include Coffee Machine, Wireless Speaker, Weight Scale, Bathtub, Wi-Fi.
+- **Garden Executive Suite**: Price $600, Max Occupancy 4. Size: 96 sqm. Located on 23rd to 28th floors. Amenities include Treadmill, Separate Living Room, Bathtub, Wi-Fi.
+- **Ling Nan Suite**: Price $100, Max Occupancy 1. Size: 192 sqm. Located on 27th to 28th floors. Amenities include Coffee Machine, Separate Living Room, Bathtub, Wi-Fi.
+
+Would you like to proceed with a reservation? If so, please specify the room type and dates you're interested in.
+  Expected Output: There are 6 available room types: Garden 66 Suite (300.00), E500 (500.00), Kapok 66 Suite (450.00), Premier Room (200.00, up to 1), Garden Executive Suite (600.00, up to 4), and Ling Nan Suite (100.00).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system provided an exact match to the desired task, listing all available room types at Garden Hotel.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_1
+  Input:           How much does the Kapok 66 Suite cost and how many people can it hold?
+  Actual Output:   The Kapok 66 Suite costs 450.00 and can hold up to 3 people. Would you like to proceed with booking this suite? Please confirm the check-in and check-out dates.
+  Expected Output: The Kapok 66 Suite costs 450.00 and accommodates up to 3 guests.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system provided the exact cost and capacity of the Kapok 66 Suite as expected.
+    FAIL     Answer Relevancy       0.50     0.7        The score is 0.50 because the model provided some relevant information, but also included irrelevant statements such as requests to proceed with booking and requests for check-in and check-out dates, which detracted from the overall relevance of the output.
+
+================================================================================
+test_case_2
+  Input:           Which is the cheapest room and what is its price?
+  Actual Output:   The cheapest room is the Premier Room, priced at 200.00. Would you like to book this room? Please confirm your check-in and check-out dates.
+  Expected Output: The cheapest room is the Ling Nan Suite at 100.00.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        0.80     0.7        The system identified the cheapest room, but the task was to get the price of the cheapest room, implying the price was also required. The system only provided the room name.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_3
+  Input:           What is the most expensive room option available?
+  Actual Output:   The most expensive room option available is the E500 suite, priced at 500.00. Would you like more information about this room or would you like to book it?
+  Expected Output: The most expensive room is the Garden Executive Suite at 600.00.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system accurately identified the most expensive room option available, meeting the desired task exactly.
+    PASS     Answer Relevancy       0.75     0.7        The score is 0.75 because the model was able to provide a relevant answer, but was also sidetracked by an unrelated booking action, preventing it from being more relevant to the question about the most expensive room option available.
+
+================================================================================
+test_case_4
+  Input:           Which room has the largest floor area?
+  Actual Output:   I'm sorry, I couldn't find the relevant information about which room has the largest floor area. Could you please provide more details or specify the room type you are interested in?
+  Expected Output: The Ling Nan Suite is the largest at 192 sqm.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system failed to achieve the desired task as it was unable to find the relevant information about which room has the largest floor area.
+    FAIL     Answer Relevancy       0.20     0.7        The score is 0.20 because the actual output contains irrelevant statements such as apologizing for not finding information and asking for more details without providing relevant information about the room with the largest floor area, which prevents the score from being higher.
+
+================================================================================
+test_case_5
+  Input:           I'm traveling with a group of 4. Which rooms can accommodate us?
+  Actual Output:   The available room types include:
+
+- **Garden 66 Suite**: Max Occupancy 2
+- **E500**: Max Occupancy 3
+- **Kapok 66 Suite**: Max Occupancy 3
+- **Premier Room**: Max Occupancy 1
+- **Garden Executive Suite**: Max Occupancy 4
+- **Ling Nan Suite**: Max Occupancy 1
+
+Since we need a room that can accommodate 4 people, the **Garden Executive Suite** is the best option. 
+
+Do you confirm to book the **Garden Executive Suite** from the check-in date to the check-out date? Please provide your check-in and check-out dates.
+  Expected Output: Only the Garden Executive Suite can hold 4 guests (max occupancy 4).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    FAIL     Task Completion        0.50     0.7        The system only identified one room type that can accommodate the group, whereas the task implies a broader search for available options.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_6
+  Input:           List all rooms that can fit at least 3 people.
+  Actual Output:   Based on the available room types, here are the options that can fit at least 3 people:
+- **E500**: Price $500.00, Max Occupancy 3, Size 32 sqm, Located on 5th to 10th floor.
+- **Kapok 66 Suite**: Price $450.00, Max Occupancy 3, Size 66 sqm, Located on 22nd to 28th floor.
+- **Garden Executive Suite**: Price $600.00, Max Occupancy 4, Size 96 sqm, Located on 23rd to 28th floor.
+
+Would you like to book any of these rooms? If so, please specify the room type, check-in date, and check-out date.
+  Expected Output: Rooms that can fit at least 3 people: E500 (up to 3), Kapok 66 Suite (up to 3), and Garden Executive Suite (up to 4).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system provided an exact match to the desired task, listing all rooms that can fit at least 3 people.
+    FAIL     Answer Relevancy       0.41     0.7        The score is 0.41 because the model provided some irrelevant information such as price, size, and location details, as well as information about a specific room's max occupancy, which is not relevant to the input query about room capacity.
+
+================================================================================
+test_case_7
+  Input:           Do you have a room with a private butler service?
+  Actual Output:   I'm sorry, I couldn't find specific information regarding a room with a private butler service. However, I can provide details on some of our amenities and services. Would you like to know more about our airport shuttle service, parking options, or any other services we offer?
+  Expected Output: Yes, the Kapok 66 Suite offers exclusive private butler service.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.20     0.7        The system failed to find a hotel room with a private butler service, but provided some related information, indicating a partial but incomplete achievement of the task.
+    FAIL     Answer Relevancy       0.43     0.7        The score is 0.43 because the actual output included irrelevant statements about the airport shuttle service and parking options, which do not address the question about a room with a private butler service.
+
+================================================================================
+test_case_8
+  Input:           Which room includes a treadmill or gym facility?
+  Actual Output:   I'm sorry, I couldn't find the relevant information about which room includes a treadmill or gym facility. Could you please specify the room type or provide more details?
+  Expected Output: The Garden Executive Suite is equipped with a treadmill and gym facility.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system failed to find any relevant information about a room with a treadmill or gym facility, indicating a complete mismatch with the desired task.
+    FAIL     Answer Relevancy       0.60     0.7        The score is 0.60 because the actual output includes irrelevant statements such as an apology message and a lack of information, which do not provide relevant solutions to the question about the room with a treadmill or gym facility.
+
+================================================================================
+test_case_9
+  Input:           Which rooms have a separate living room?
+  Actual Output:   I'm sorry, I couldn't find the specific information regarding rooms with a separate living room in our records. Could you please specify the room type or any other details that might help me locate the correct information?
+  Expected Output: Three rooms have a separate living room: Kapok 66 Suite, Garden Executive Suite, and Ling Nan Suite.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system was unable to find any information about rooms with a separate living room, indicating a complete failure to achieve the desired task.
+    FAIL     Answer Relevancy       0.40     0.7        The score is 0.40 because the actual output contains irrelevant statements such as an apology message, a confirmation of lack of information, and a request for additional information, which do not address the input question about separate living rooms.
+
+================================================================================
+test_case_10
+  Input:           Are there rooms with a coffee machine?
+  Actual Output:   I'm sorry, I couldn't find the specific information regarding rooms with a coffee machine. However, I can help you with other aspects of our hotel. Would you like to know more about our room types, amenities, or any other facilities?
+  Expected Output: Yes. The E500, Premier Room, and Ling Nan Suite have a coffee machine.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system failed to achieve the desired task as it was unable to find any information about rooms with a coffee machine.
+    FAIL     Answer Relevancy       0.60     0.7        The score is 0.60 because the model provided general assistance that does not directly address the input question about rooms with a coffee machine, and offered general assistance that is not relevant to the specific question.
+
+================================================================================
+test_case_11
+  Input:           Do all the available rooms provide Wi-Fi?
+  Actual Output:   I'm sorry, I couldn't find the specific information regarding Wi-Fi availability in all rooms. Could you please provide more details so I can assist you better?
+  Expected Output: Yes, all 6 available room types include Wi-Fi.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system failed to achieve the desired task as it was unable to find information regarding Wi-Fi availability in all hotel rooms.
+    FAIL     Answer Relevancy       0.33     0.7        The score is 0.33 because the actual output contains irrelevant statements such as an apology and a lack of information, which do not directly address the question about Wi-Fi availability in rooms.
+
+================================================================================
+test_case_12
+  Input:           Which rooms are priced under 300?
+  Actual Output:   The rooms priced under 300 are:
+
+- **Premier Room**: Price 200.00, Max Occupancy 1
+- **Ling Nan Suite**: Price 100.00, Max Occupancy 1
+
+Would you like to book any of these rooms? If so, please provide the room type, check-in date, and check-out date.
+  Expected Output: Two rooms are under 300: the Ling Nan Suite (100.00) and the Premier Room (200.00).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        0.75     0.7        The system provided a list of rooms priced under 300, but the list is incomplete as it does not include all rooms that meet the criteria.
+    FAIL     Answer Relevancy       0.22     0.7        The score is 0.22 because the actual output contains several irrelevant statements, including room prices, occupancy information, and requests for check-in and check-out dates, which do not address the query about rooms priced under 300.
+
+================================================================================
+test_case_13
+  Input:           Between the E500 and the Premier Room, which one is cheaper?
+  Actual Output:   The E500 room costs 500.00, while the Premier Room costs 200.00. Therefore, the Premier Room is cheaper. Would you like to book one of these rooms?
+  Expected Output: The Premier Room (200.00) is cheaper than the E500 (500.00).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The actual outcome is the opposite of what was expected, as the Premier Room is cheaper than the E500 room, whereas the task was to compare prices and likely expected the E500 room to be cheaper or at least not more expensive.
+    PASS     Answer Relevancy       0.75     0.7        The score is 0.75 because the model provided a relevant answer, but included a statement that was asking for a decision, which is not relevant to answering the question about room prices.
+
+================================================================================
+test_case_14
+  Input:           What is the price difference between the Garden 66 Suite and the Garden Executive Suite?
+  Actual Output:   I'm sorry, I couldn't find the specific price difference between the Garden 66 Suite and the Garden Executive Suite. Could you please provide more details so I can assist you better?
+  Expected Output: The price difference is 300.00 (Garden Executive Suite 600.00 minus Garden 66 Suite 300.00).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system failed to achieve the desired task as it was unable to find the specific price difference between the Garden 66 Suite and the Garden Executive Suite.
+    FAIL     Answer Relevancy       0.20     0.7        The score is 0.20 because the actual output contains several irrelevant statements, including an apology, a request for more information, and courtesy phrases, which do not provide relevant information to address the question about the price difference between the two suites.
+
+
+Finished at: 2026-12-20 13:31:11

@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "I want to book a Kapok 66 Suite."
+}, {
+  "role" : "assistant",
+  "content" : "Sure, I can help with that. Could you please tell me the dates you would like to check in and out?"
+} ]

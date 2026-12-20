@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "Please book the Ling Nan Suite from 2027-03-01 to 2027-03-03."
+}, {
+  "role" : "assistant",
+  "content" : "[Proposal] type=BOOK roomType=Ling Nan Suite checkIn=2027-03-01 checkOut=2027-03-03"
+} ]

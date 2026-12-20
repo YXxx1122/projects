@@ -1,0 +1,18 @@
+index,input,conversation_id
+0,Can you show me all my booking history?,9117e79a-2555-41fe-881f-48b1a16f476b
+1,What is the status of my booking number 5?,a496c490-1b69-4f29-951a-a92e12704ea2
+2,How many of my bookings are still pending?,7aefb769-b4d1-4b26-a5d3-29df1852476c
+3,Have I cancelled any bookings?,d9759131-6cd9-4086-a29c-87d7b9d347c6
+4,Which of my bookings are completed?,70edd4b2-7cf3-41e6-a6a2-5205ffede8a6
+5,Do I have any booking that is currently checked in?,231691fc-0b3d-4f4e-8f96-c7312e8f8f5a
+6,Which is my most expensive booking?,7d91028a-ade6-462c-99fa-1653c7cab0ff
+7,What is the cheapest booking I have?,3191b3cd-57d2-4e3e-9ada-9c156a1d22b2
+8,Is my most expensive booking also the one with the highest room price per night?,eabeab54-e364-4ca2-a8ab-4185b6f204ad
+9,Which booking has the earliest check-in date?,cfe15b2c-faba-43b1-bca9-49886588bb2a
+10,Which booking has the latest check-out date?,648ca7a0-c316-46d5-bcb1-b67429f8e4fc
+11,Have I ever booked the Kapok 66 Suite?,f5972719-324b-4706-9442-f3591b07ab5b
+12,Which room types have I booked?,f5c9c08e-2813-4835-b1cb-73e71d3ee604
+13,Which room type have I booked the most times?,e27d089f-749d-493b-a578-3583d5179942
+14,How much have I spent in total on all my bookings?,c7cdd633-469f-4417-b235-fa6d41829170
+15,How many bookings do I have in total?,2a916bf4-77fa-4862-950f-59a857f88b59
+16,How many bookings do I have for the year 2027?,f0a8324c-72eb-4bb5-bdca-f27d335dfc47

@@ -1,0 +1,11 @@
+[ {
+  "role" : "user",
+  "content" : "Can you show me all my booking history?"
+}, {
+  "role" : "assistant",
+  "content" : "",
+  "tools_called" : [ {
+    "name" : "getUserBookings",
+    "input_parameters" : "{}"
+  } ]
+} ]

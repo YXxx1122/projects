@@ -2,10 +2,10 @@
 @import './AdminRooms.css'; /* 复用表格和基础样式 */
 
 /* 四种状态的颜色映射 */
-.status-PENDING { color: var(--accent-gold); }
-.status-CHECKED_IN { color: #2E7D32; }
-.status-COMPLETED { color: #999999; }
-.status-CANCELLED { color: #C62828; }
+.admin-status-badge.status-PENDING { color: var(--accent-gold) !important; }
+.admin-status-badge.status-CHECKED_IN { color: #2E7D32 !important; }
+.admin-status-badge.status-COMPLETED { color: #999999 !important; }
+.admin-status-badge.status-CANCELLED { color: #C62828 !important; }
 
 /* ================= 弹窗 (Modal) 样式 ================= */
 .admin-modal-overlay {

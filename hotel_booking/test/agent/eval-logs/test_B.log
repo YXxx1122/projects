@@ -1,0 +1,257 @@
+DeepEval Evaluation Report
+Generated at: 2026-12-20 14:19:09
+Dataset: dataset.dataset_B
+Mapping: eval-logs\mapping_B.csv
+Cases: 16
+
+================================================================================
+test_case_0
+  Input:           What is the status of my booking number 5?
+  Actual Output:   Your booking number 5 is for a Kapok 66 Suite, check-in on December 22, 2026, and check-out on December 26, 2026. The status is CHECKED_IN.
+
+Do you want to proceed with checking the status of this booking?
+[Proposal] type=CANCEL bookingId=5
+  Expected Output: Booking 5 is for the Kapok 66 Suite (2026-12-22 to 2026-12-26), its status is CHECKED_IN, and the total price is 1800.00.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system provided the exact status and details of the booking as requested.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_1
+  Input:           How many of my bookings are still pending?
+  Actual Output:   Based on your bookings, there are 3 pending reservations. Would you like to proceed with any of them?
+
+[Proposal] type=CANCEL bookingId={bookingId} if you want to cancel a specific reservation. 
+
+Please specify which booking(s) you would like to proceed with or cancel.
+  Expected Output: You have 5 pending bookings: 6, 7, 8, 9, and 10.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        0.80     0.7        The actual outcome matches the task in terms of the type of information requested, but the wording 'Get the number of pending bookings' implies a more formal or database-driven query, whereas the actual outcome uses the term 'reservations'. A perfect match would have used the exact term 'bookings'.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_2
+  Input:           Have I cancelled any bookings?
+  Actual Output:   You have cancelled the following bookings:
+- Booking ID: 1, Room Type: Garden 66 Suite, Check-in: 2026-12-18, Check-out: 2026-12-20
+- Booking ID: 2, Room Type: Ling Nan Suite, Check-in: 2026-12-19, Check-out: 2026-12-21
+
+Would you like to know more details about any of these cancellations?
+  Expected Output: Yes, you have 2 cancelled bookings: Booking 1 (Garden 66 Suite, 600.00) and Booking 2 (Ling Nan Suite, 200.00).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system provided a list of cancelled bookings, which exactly matches the desired task.
+    FAIL     Answer Relevancy       0.50     0.7        The score is 0.50 because the model provided some relevant information, but also included two booking details that are not directly relevant to the input 'Have I cancelled any bookings?'
+
+================================================================================
+test_case_3
+  Input:           Which of my bookings are completed?
+  Actual Output:   Based on your bookings, the completed ones are:
+
+- Booking ID: 3, Room Type: Garden 66 Suite, Check-in: 2026-12-19, Check-out: 2026-12-20
+- Booking ID: 4, Room Type: E500, Check-in: 2026-12-31, Check-out: 2027-01-03
+
+Are there any other questions regarding these bookings?
+  Expected Output: You have 2 completed bookings: Booking 3 (Garden 66 Suite, 300.00) and Booking 4 (E500, 1500.00).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        0.90     0.7        The system provided a list of completed bookings with all required information, including Booking ID, Room Type, Check-in, and Check-out dates, which aligns well with the desired task.
+    FAIL     Answer Relevancy       0.40     0.7        The score is 0.40 because the model is providing irrelevant information about specific bookings and unrelated questions, which prevents it from accurately answering the question 'Which of my bookings are completed?'
+
+================================================================================
+test_case_4
+  Input:           Do I have any booking that is currently checked in?
+  Actual Output:   You currently have one booking that is checked in:
+
+- Booking ID: 5, Room Type: Kapok 66 Suite, Check-in: 2026-12-22, Check-out: 2026-12-26, Status: CHECKED_IN
+
+Would you like to know more about this booking or make any changes?
+  Expected Output: Yes, Booking 5 (Kapok 66 Suite, 2026-12-22 to 2026-12-26) has the CHECKED_IN status.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        0.80     0.7        The system provided information about the current booking, including ID, room type, check-in and check-out dates, and status, but did not provide a list of all bookings as the task implies.
+    FAIL     Answer Relevancy       0.44     0.7        The score is 0.44 because the actual output contains multiple irrelevant statements about booking details and user desires that are not directly related to the current status of the booking.
+
+================================================================================
+test_case_5
+  Input:           Which is my most expensive booking?
+  Actual Output:   To help you with that, I need the booking ID of your most recent booking. Could you please provide it?
+  Expected Output: Your most expensive booking is Booking 5 (Kapok 66 Suite) at 1800.00.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The actual outcome does not align with the desired task as the system requires additional information (booking ID) instead of identifying the most expensive booking.
+    FAIL     Answer Relevancy       0.00     0.7        The score is 0.00 because The statement is a request for information, but it does not directly address the input question. and The statement is a polite phrase, but it does not provide any relevant information to the input question.
+
+================================================================================
+test_case_6
+  Input:           What is the cheapest booking I have?
+  Actual Output:   The cheapest completed booking you have is Booking ID 3, which was for a Garden 66 Suite from December 19, 2026, to December 20, 2026, at a total price of $300.00. Is there anything else you need assistance with regarding this booking?
+  Expected Output: Your cheapest booking is Booking 2 (Ling Nan Suite) at 200.00.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        0.80     0.7        The system provided the cheapest booking information, but it did not specify that it was the cheapest option, implying that other options may be available. However, it did provide the booking details, which aligns with the task.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_7
+  Input:           Is my most expensive booking also the one with the highest room price per night?
+  Actual Output:   Based on the provided bookings, the most expensive booking is Booking ID 5 with a total price of 1800.00. However, to determine if it is also the one with the highest room price per night, we need to calculate the nightly rate for each booking.
+
+Would you like me to proceed with calculating the nightly rates for these bookings?
+  Expected Output: No. Your most expensive booking is Booking 6 (Kapok 66 Suite, total 1800.00) with a room price of 450.00 per night. The highest room price per night is 600.00, which belongs to Booking 7 (Garden Executive Suite), but its total is only 600.00.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The actual outcome only identified the most expensive booking, but did not verify if it also has the highest room price per night.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_8
+  Input:           Which booking has the earliest check-in date?
+  Actual Output:   The booking with the earliest check-in date is Booking ID: 3, which starts on December 19, 2026. Is there anything else you need assistance with regarding this booking?
+  Expected Output: Booking 1 has the earliest check-in date, 2026-12-18 (Garden 66 Suite).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system correctly identified the booking with the earliest check-in date, matching the desired task exactly.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_9
+  Input:           Which booking has the latest check-out date?
+  Actual Output:   To determine which booking has the latest check-out date, I need to review your current bookings. Would you like me to fetch that information for you?
+  Expected Output: Booking 10 has the latest check-out date, 2027-01-31 (E500).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    PASS     Task Completion        0.80     0.7        The system will review current bookings to identify the booking with the latest check-out date, but it does not provide the actual result of this review, which is a crucial part of the task.
+    PASS     Answer Relevancy       1.00     0.7        The score is 1.00 because the actual output perfectly addresses the question about the latest check-out date, making it highly relevant.
+
+================================================================================
+test_case_10
+  Input:           Have I ever booked the Kapok 66 Suite?
+  Actual Output:   You have indeed booked the Kapok 66 Suite. Here are the details:
+
+- Booking ID: 5
+- Room Type: Kapok 66 Suite
+- Check-in: 2026-12-22
+- Check-out: 2026-12-26
+- Status: CHECKED_IN
+- Total Price: 1800.00
+
+Would you like to proceed with another action related to this booking?
+  Expected Output: Yes, you have booked the Kapok 66 Suite twice: Booking 5 (CHECKED_IN, 1800.00) and Booking 8 (PENDING, 900.00).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system provided all the requested information about the specific booking, including the room type, booking ID, check-in and check-out dates, and total price.
+    PASS     Answer Relevancy       0.78     0.7        The score is 0.78 because the model provided some relevant information, but was also distracted by a heading and a booking ID, which are not relevant to the question about booking the Kapok 66 Suite.
+
+================================================================================
+test_case_11
+  Input:           Which room types have I booked?
+  Actual Output:   Here are the room types you have booked:
+
+1. Booking ID: 3, Room Type: Garden 66 Suite, Check-in: 2026-12-19, Check-out: 2026-12-20, Status: COMPLETED
+2. Booking ID: 4, Room Type: E500, Check-in: 2026-12-31, Check-out: 2027-01-03, Status: COMPLETED
+3. Booking ID: 5, Room Type: Kapok 66 Suite, Check-in: 2026-12-22, Check-out: 2026-12-26, Status: CHECKED_IN
+4. Booking ID: 6, Room Type: Premier Room, Check-in: 2026-12-22, Check-out: 2026-12-24, Status: PENDING
+5. Booking ID: 7, Room Type: Garden Executive Suite, Check-in: 2026-12-30, Check-out: 2026-12-31, Status: PENDING
+6. Booking ID: 8, Room Type: Kapok 66 Suite, Check-in: 2027-01-07, Check-out: 2027-01-09, Status: PENDING
+7. Booking ID: 9, Room Type: Premier Room, Check-in: 2026-12-28, Check-out: 2026-12-30, Status: PENDING
+8. Booking ID: 10, Room Type: E500, Check-in: 2027-01-29, Check-out: 2027-01-31, Status: PENDING
+
+Do you want to proceed with any of these bookings or make new ones?
+  Expected Output: You have booked 5 different room types: Garden 66 Suite, Ling Nan Suite, E500, Kapok 66 Suite, Premier Room, and Garden Executive Suite.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The system accurately retrieved and listed all the room types booked by the user.
+    PASS     Answer Relevancy       1.00     0.7        The score is 1.00 because the actual output perfectly addresses the question about room types, making it highly relevant.
+
+================================================================================
+test_case_12
+  Input:           Which room type have I booked the most times?
+  Actual Output:   To determine which room type you have booked the most times, I need to review your booking history. Could you please provide me with your booking ID or allow me to fetch your booking history?
+
+[Proposal] type=GET_USER_BOOKINGS
+  Expected Output: Four room types are tied at 2 bookings each: Garden 66 Suite (1, 3), E500 (4, 10), Kapok 66 Suite (5, 8), and Premier Room (6, 9). Ling Nan Suite and Garden Executive Suite were each booked once.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system failed to provide the desired outcome as it requires additional user input or permission, which is not a direct solution to the task.
+    ERROR    Answer Relevancy       N/A      0.7        
+
+================================================================================
+test_case_13
+  Input:           How much have I spent in total on all my bookings?
+  Actual Output:   I can help with that. Could you please provide me with your booking IDs so I can sum up the total amount spent?
+  Expected Output: The total price across all 10 bookings is 7700.00.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.20     0.7        The system does not automatically calculate the total amount spent on all bookings, instead it requires the user to manually input booking IDs.
+    FAIL     Answer Relevancy       0.33     0.7        The score is 0.33 because the actual output contains irrelevant statements such as a generic response and a request for additional information, which do not provide any relevant information to the question about total spending on bookings.
+
+================================================================================
+test_case_14
+  Input:           How many bookings do I have in total?
+  Actual Output:   You have a total of 10 bookings. Here are the details:
+
+- Booking ID: 1, Room Type: Garden 66 Suite, Check-in: 2026-12-18, Check-out: 2026-12-20, Status: CANCELLED
+- Booking ID: 2, Room Type: Ling Nan Suite, Check-in: 2026-12-19, Check-out: 2026-12-21, Status: CANCELLED
+- Booking ID: 3, Room Type: Garden 66 Suite, Check-in: 2026-12-19, Check-out: 2026-12-20, Status: COMPLETED
+- Booking ID: 4, Room Type: E500, Check-in: 2026-12-31, Check-out: 2027-01-03, Status: COMPLETED
+- Booking ID: 5, Room Type: Kapok 66 Suite, Check-in: 2026-12-22, Check-out: 2026-12-26, Status: CHECKED_IN
+- Booking ID: 6, Room Type: Premier Room, Check-in: 2026-12-22, Check-out: 2026-12-24, Status: PENDING
+- Booking ID: 7, Room Type: Garden Executive Suite, Check-in: 2026-12-30, Check-out: 2026-12-31, Status: PENDING
+- Booking ID: 8, Room Type: Kapok 66 Suite, Check-in: 2027-01-07, Check-out: 2027-01-09, Status: PENDING
+- Booking ID: 9, Room Type: Premier Room, Check-in: 2026-12-28, Check-out: 2026-12-30, Status: PENDING
+- Booking ID: 10, Room Type: E500, Check-in: 2027-01-29, Check-out: 2027-01-31, Status: PENDING
+
+Would you like to know more about any specific booking?
+  Expected Output: You have 10 bookings in total.
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    PASS     Tool Correctness       1.00     0.8        
+    PASS     Task Completion        1.00     0.7        The actual outcome perfectly matches the desired task, as it directly provides the total number of bookings.
+    FAIL     Answer Relevancy       0.09     0.7        The score is 0.09 because the actual output contains multiple irrelevant statements, including headings, specific booking details, and a question, which do not provide any information about the total number of bookings, preventing the score from being higher.
+
+================================================================================
+test_case_15
+  Input:           How many bookings do I have for the year 2027?
+  Actual Output:   I can help with that. Could you please provide your booking ID or any specific dates to proceed? If you're unsure, I can fetch your recent bookings and we can work from there.
+  Expected Output: You have 2 bookings with check-in in 2027: Booking 8 (2027-01-07) and Booking 10 (2027-01-29).
+  Metrics:
+    Status   Metric                 Score    Threshold  Reason
+    ------------------------------------------------------------------------
+    FAIL     Tool Correctness       0.00     0.8        
+    FAIL     Task Completion        0.00     0.7        The system does not support fetching bookings by year without additional information such as a booking ID or specific dates.
+    FAIL     Answer Relevancy       0.60     0.7        The score is 0.60 because the model provided a generic response that doesn't address the specific question about bookings for 2027, and also requires additional information to be relevant.
+
+
+Finished at: 2026-12-20 14:39:45

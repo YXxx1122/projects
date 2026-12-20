@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "If I cancel my flexible booking 5 days before check-in, how much will I be refunded?"
+}, {
+  "role" : "assistant",
+  "content" : "I'm sorry, I couldn't find the specific refund policy for flexible bookings in the hotel's knowledge base. Could you please provide me with your booking reference number so I can look up the details?"
+} ]

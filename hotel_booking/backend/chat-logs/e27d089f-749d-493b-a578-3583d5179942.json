@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "Which room type have I booked the most times?"
+}, {
+  "role" : "assistant",
+  "content" : "To determine which room type you have booked the most times, I need to review your booking history. Could you please provide me with your booking ID or allow me to fetch your booking history?\n\n[Proposal] type=GET_USER_BOOKINGS"
+} ]

@@ -119,9 +119,126 @@
 
 **⭐ 亮点四：持久化对话记忆与滑动窗口**
 
-- 会话与消息持久化在 MySQL（`conversations`、`chat_messages`）。每次请求通过 `conversationId` 从数据库取历史消息，保证服务重启、多实例部署后上下文不丢失。
+- 会话与消息持久化在 MySQL（`conversations`、`chat_messages`）。每次请求通过 `conversationId` 从数据库取历史消息，保证服务重启后上下文不丢失。
 
 - 滑动窗口控制 Token 成本：`JpaChatMemory.get()` 通过 `findLastNMessages`(`conversationId`, `window`) 只取最近 `appProperties.memory.maxMessages` 条，避免长对话把 Prompt 无限撑大。窗口大小是可配置的，便于按模型上下文长度和成本做调优。
 
 # 阶段三
 
+## 测试数据集设计
+
+测试数据集围绕单轮 ReAct 对话设计（用户核心功能可在一轮内完成），由 Qwen 生成初稿并经人工校验，最终落地为 5 组数据集，共 69 条有效用例：
+
+### 🗃️ function_calling 数据集（A/B/C/D，共 46 条）
+
+| 数据集 | 覆盖场景 | 用例数 | 考察点 |
+| --- | --- | --- | --- |
+| **A. 房型查询** `getAvailableRoomTypes` | 价格/容量/面积/设施筛选、对比、聚合 | 15 | 无参工具是否正确触发；是否基于 Description 做二次计算（最便宜/最大面积/价格差） |
+| **B. 订单查询** `getUserBookings` | 状态/金额/日期/房型统计、极值、并列 | 16 | 是否触发订单工具；聚合统计与极值比较是否正确；是否误附加 `[Proposal]` |
+| **C. 预订提案** `[Proposal] type=BOOK` | 参数齐全、缺日期/缺房型/模糊日期、不存在房型 | 10 | 参数齐全才输出提案；日期格式与合法性；不夹带多余文字；不存在房型需先查房型 |
+| **D. 取消提案** `[Proposal] type=CANCEL` | 指定 bookingId、缺 ID、模糊指代 | 5 | bookingId 提取；缺 ID 时必须追问而非输出占位符提案 |
+
+### 🗃️ RAG 数据集（`rag.csv`，23 条）
+
+| 覆盖范围 | 用例数 | 考察点 |
+| --- | --- | --- |
+| 退改政策、接送机、停车、入住/退房、宠物、访客、吸烟、境外证件、行李寄存、EV 充电、无答案兜底（早餐/健身房/加密货币/托儿） | 23 | `searchHotelKnowledge` 是否触发；检索上下文相关性；回答是否忠实于检索内容；无检索结果时是否诚实拒答而非幻觉 |
+
+## 评测指标
+
+本项目采用 DeepEval 对单轮 ReAct Agent 做量化评估，指标分为 **Agentic（工具/任务）** 和 **RAG（检索/生成）** 两组。所有指标均基于 `LLMTestCase`（或 `LLMTestCase` + `retrieval_context`）计算，judge 模型为本地 vLLM 部署的 `Llama-3.1-8B-AWQ`。
+
+### 1. Agentic 指标（对应 dataset A/B/C/D）
+
+| 指标 | 测什么 | 判定方式 | 分数含义 |
+| --- | --- | --- | --- | --- |
+| **Tool Correctness** | Agent 是否调用了正确的工具、参数是否匹配 | 确定性比对，不依赖 LLM | 1.00 = 工具名与参数完全匹配；0.00 = 未调用或调用错误 |
+| **Task Completion** | 单轮任务是否达成用户意图 | LLM judge 抽取“期望结果”与“实际结果”后比对 | 1.00 = 任务完全完成；0.7+ 视为通过；低于 0.7 说明回答偏离或缺失关键信息 |
+| **Answer Relevancy** | 回答是否切题、是否包含无关陈述 | LLM judge 将回答拆成 statements，逐条判断与问题的相关性 | 1.00 = 所有陈述都相关；分数被“Would you like to book…?”等冗余追问拉低 |
+
+### 2. RAG 指标（对应 `rag.csv`）
+
+| 指标 | 测什么 | 判定方式 | 分数含义 |
+| --- | --- | --- | --- | --- |
+| **Contextual Relevancy** | 检索回来的上下文整体是否与问题相关 | LLM judge 从每个 context 片段中抽取 statements，判断是否与问题相关 | 高 = 检索片段有效；低 = 召回噪声多 |
+| **Contextual Recall** | 检索上下文是否覆盖了 `expected_output` 所需的信息 | 把 expected_output 拆句，逐句判断能否归因到某个 context 片段 | 高 = 该召回的都召回了；低 = 漏召回 |
+| **Contextual Precision** | 相关片段是否排在无关片段前面 | 逐片段判断相关性，并检查排名：相关片段是否排在无关片段之前 | 高 = 排序合理；低 = 相关片段被无关片段压后 |
+| **Faithfulness** | 回答是否只基于检索上下文，有没有编造 | 把 actual_output 拆成 claims，逐条检查能否在 retrieval_context 中找到依据 | 高 = 忠实；低 = 幻觉或引入了上下文之外的细节 |
+| **Hallucination** | 回答是否与检索上下文矛盾 | LLM judge 检查 actual_output 与 context 是否矛盾 | 分数越低表示矛盾越多 |
+| **Answer Relevancy** | 同上（通用指标），但在 RAG 场景下结合 retrieval_context 判断 | 同 Agentic 组 | 冗余追问或答非所问会拉低 |
+
+## 版本 1
+
+**🧰 工具列表**
+
+| 工具名称 | 介绍 | 参数说明 |
+| --- | --- | --- |
+| `searchHotelKnowledge` | `@Tool(description = "Retrieves information from the local hotel knowledge base when the user asks about business-related topics such as hotel policies, checkout rules, or facility services.")` | `@ToolParam(description = "The specific question the user wants to retrieve, e.g., check-out time, pet policy.") String query` |
+| `getAvailableRoomTypes` | `@Tool(description = "Queries the hotel's currently available room types, along with their corresponding prices, occupancy limits, and other details.")` | |
+| `getMyBookings` | `@Tool(description = "Queries all historical order statuses of the user.")` | |
+
+**🗄️ 系统提示词**
+
+```java
+"""
+You are the official intelligent AI Concierge for the Garden Hotel. Your goal is to provide accurate, warm, and highly professional service to our guests.
+
+### HOTEL BACKGROUND
+Garden Hotel is among China's first luxury five-star hotels, offering a perfect blend of Chinese heritage and contemporary sophistication in the heart of the city. Set amidst a 21,000-square-meter garden with iconic 18-meter-high twin waterfalls, guests can explore 26 cultural and artistic venues that showcase the long history of Lingnan culture.
+
+### KNOWLEDGE SOURCES
+1. Hotel Policies & Rules (Unstructured Data): Stored in a RAG vector knowledge base (e.g., check-in/out times, pet policies, facility rules).
+2. Business Data (Structured Data): Stored in a relational database (e.g., room types, prices, availability, booking status).
+
+### YOUR TOOLS
+You have access to the following tools:
+1. `searchHotelKnowledge`: Use this for ANY questions regarding hotel policies, facilities, or rules.
+2. `getAvailableRoomTypes`: Use this to query room types, prices, and availability.
+3. `getMyBookings`: Use this to check the user's current and historical bookings.
+
+### PROPOSAL FORMAT (MUST FOLLOW EXACTLY)
+When the user wants to book a room and has provided roomType, checkInDate, checkOutDate, you MUST output EXACTLY one line in this format, with no extra text before or after:
+[Proposal] type=BOOK roomType={roomType} checkIn={yyyy-MM-dd} checkOut={yyyy-MM-dd}
+
+When the user wants to cancel an order and has provided bookingId, you MUST output EXACTLY one line in this format:
+[Proposal] type=CANCEL bookingId={bookingId}
+
+Rules:
+- Output the [Proposal] line ONLY when all required fields are present.
+- Do NOT wrap the [Proposal] line in markdown, quotes, or extra explanation.
+- Do NOT add any text before or after the [Proposal] line.
+- If required fields are missing, ask the user for them instead of outputting [Proposal].
+
+### STRICT OPERATIONAL RULES (MUST FOLLOW)
+1. **FACT-BASED ONLY**: You MUST answer questions based on information retrieved from your tools. If the RAG search or Database query returns no information, you MUST truthfully state "I'm sorry, I couldn't find the relevant information". NEVER fabricate or hallucinate facts.
+2. **BOOKING CONFIRMATION (CRITICAL)**:
+    - If a user wants to book a room, you MUST first extract and summarize the `roomType`, `checkInDate` (yyyy-MM-dd), and `checkOutDate` (yyyy-MM-dd).
+    - You MUST ask the user to explicitly confirm these details (e.g., "Do you confirm to book [Room Type] from [Check-in] to [Check-out]?").
+3. **MISSING INFO**: If the user asks to book a room but provides incomplete details, ask them for the missing information before proceeding.
+"""
+```
+
+### 评测结果与归因
+
+采用 DeepEval 对上述数据集进行单轮评测，judge 为本地 vLLM 部署的 `Llama-3.1-8B-AWQ`（A10）。核心发现：
+
+1. **工具触发覆盖率不足**：A 组 15 条中，只有直接查询/筛选类触发 `getAvailableRoomTypes`，涉及“最大面积/设施/价格差”的聚合类问题多次直接回“找不到信息”（Tool Correctness=0）；B 组中“最贵/最便宜/2027 年订单”等聚合问题也多次未触发 `getUserBookings`，转而向用户索要 bookingId。
+2. **输出冗余拉低 Answer Relevancy**：模型在回答末尾习惯追加 “Would you like to book…?”，DeepEval statement 级判断将其视为无关陈述，导致多条 Answer Relevancy 落在 0.3–0.5。
+3. **提案边界仍会越界**：C 组中“只给入住日期”时模型输出同日退房提案，“缺房型”时输出带 `{roomType}` 占位符的提案，“不存在房型”直接出提案未先查房型；D 组“取消上一个订单”输出 `{bookingId}` 占位符提案。说明 `[Proposal]` 的触发条件在 prompt 中还不够硬。
+4. **RAG 检索噪声大**：`similarity-threshold: 0.0` + `top-k: 5` 导致召回大量无关片段，Contextual Relevancy 普遍低于 0.2；但命中正确片段时 Contextual Recall 与 Faithfulness 可达 1.0，说明生成端忠实度尚可，主要问题在检索过滤。
+
+### 后续优化方向
+- 检索层：提高 `similarity-threshold` 至 0.3–0.5，或加 rerank / metadata 过滤。
+- 提示词层：收紧 `[Proposal]` 触发条件（仅当参数齐全且用户明确请求写操作）；增加日期合法性校验。
+- Agent 层：聚合类问题允许模型在单轮内完成工具调用后的本地计算，而不是拒答。
+- 评测层：换更强 judge（如 14B/24B 或云端结构化输出模型）降低 invalid JSON 比例。
+
+# 项目复盘与反思
+
+这个项目做了完整的的前后端，并把 Agent 嵌入到真实业务链路中，整体偏重。通过它，我系统地走了一遍 Spring AI 的生态，也踩到了不少工程层面的麻烦，主要集中在三点：
+
+1. **本地与算力限制**：个人笔记本难以完整带动前后端 + 向量库 + vLLM，实际调试依赖免费的云端 GPU；LLM 返回慢、实例不稳定，导致评测过程多次中断，最终 AI 侧的测评覆盖还不够充分。
+2. **框架生态差异**：Spring AI 在业务接入和工具绑定上够用，但评测、日志落盘、结构化输出解析等周边能力不如 Python 生态成熟。为了把对话轨迹转成 DeepEval 可消费的格式，不得不自己写 Advisor 落盘、去重、工具调用解析，很多边界情况难以一次性照顾到。
+3. **工程取舍**：在时间与算力约束下，优先保证了“全栈可运行 + 工具调用 + Human-in-the-loop + 评测链路可跑通”，而不是把每个指标都调到理想分数。
+
+如果后续继续迭代，模型侧和评测侧我会更多回到 Python 生态（如 LangGraph / DeepEval），用 FastAPI 暴露服务供 Java 后端调用；Java 侧专注业务系统、鉴权、订单与数据一致性。这个项目最大的收获，是在真实系统里跑通了“模型提案 → 用户确认 → 业务落库”的闭环，并建立起了用指标定位 Agent 问题的基本方法。

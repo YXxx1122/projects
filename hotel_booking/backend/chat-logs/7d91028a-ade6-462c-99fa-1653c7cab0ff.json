@@ -1,0 +1,7 @@
+[ {
+  "role" : "user",
+  "content" : "Which is my most expensive booking?"
+}, {
+  "role" : "assistant",
+  "content" : "To help you with that, I need the booking ID of your most recent booking. Could you please provide it?"
+} ]
