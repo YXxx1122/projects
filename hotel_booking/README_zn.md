@@ -222,6 +222,14 @@ Rules:
 
 采用 DeepEval 对上述数据集进行单轮评测，judge 为本地 vLLM 部署的 `Llama-3.1-8B-AWQ`（A10）。核心发现：
 
+| 数据集 | 覆盖场景 | 总体表现 | 暴露出的核心问题 |
+| --- | --- | --- | --- |
+| **A（15条）** | 价格/容量/面积/设施筛选、对比 | Tool 约 60% 通过，Task 约 60% 通过，Answer Relevancy 偏低且多次 ERROR | ①模型会正确调 `getAvailableRoomTypes`，但面对“最大面积/设施/价格差”等聚合问题，有时直接放弃（回“找不到信息”）而没利用已返回的完整 `Description`；②模型习惯性在答案末尾追加“Would you like to book?”，导致 Answer Relevancy 被扣分。 |
+| **B（16条，订单查询）** | 状态/金额/日期/房型统计、极值对比 | Tool 部分成功，Task 分化大，Answer Relevancy 多数 FAIL | ①`getUserBookings` 触发不稳定：模型有时直接让用户“提供 booking ID”而不调工具（如“最贵订单”“2027 年订单”）；②数学/聚合算错；③情绪/格式污染：查询类问题附带了 `[Proposal] type=CANCEL bookingId=5` 等不该出现的提案。 |
+| **C（10条，预定提案）** | 完整参数、缺参数、模糊日期、不存在房型 | 完整参数的多条精准输出 `[Proposal] type=BOOK ...`（Tool 1.0、Task 1.0）；缺参数时基本能追问 | ①日期解析错误：把 `Dec 30th to Jan 2nd, 2027` 拼成 `checkIn=2027-12-30 checkOut=2027-12-32`（无效日期）；②缺参数时偶尔输出带占位符的提案 `[Proposal] type=BOOK roomType={roomType} ...`；③只给入住日期时，模型编造了同日退房而不是追问； |
+| **D（5条，取消提案）** | 给出 `bookingId`、缺 ID、模糊指代 | 给出 ID 时能精准输出 `[Proposal] type=CANCEL bookingId=x` | ①缺 ID 时一般会追问，但“取消我上一个订单”也输出了 `bookingId={bookingId}` 占位符提案；②Answer Relevancy 对 `[Proposal]` 结构化输出容易误判偏低（judge 认为“提案”不等于“直接取消”） |
+| **RAG（23 条，政策检索）** | 退改、接送、停车、入住、宠物、访客等 | Contextual Recall 与 Faithfulness 在命中时表现好（多条 1.0）；但 Contextual Relevancy 普遍极低（0.01~0.15） | ①RAG 召回噪声大。多个 case 检索到的文档与问题无关（如问吸烟却召回退改政策），说明 similarity-threshold: 0.0 + top-k: 5 把大量无关片段都塞进来了；②幻觉/越界：部分回答引用了检索上下文里没有的细节，或在政策回答后乱加 `[Proposal] type=BOOK`（如停车费回答后输出 ParkingOnly 提案）。 |
+
 1. **工具触发覆盖率不足**：A 组 15 条中，只有直接查询/筛选类触发 `getAvailableRoomTypes`，涉及“最大面积/设施/价格差”的聚合类问题多次直接回“找不到信息”（Tool Correctness=0）；B 组中“最贵/最便宜/2027 年订单”等聚合问题也多次未触发 `getUserBookings`，转而向用户索要 bookingId。
 2. **输出冗余拉低 Answer Relevancy**：模型在回答末尾习惯追加 “Would you like to book…?”，DeepEval statement 级判断将其视为无关陈述，导致多条 Answer Relevancy 落在 0.3–0.5。
 3. **提案边界仍会越界**：C 组中“只给入住日期”时模型输出同日退房提案，“缺房型”时输出带 `{roomType}` 占位符的提案，“不存在房型”直接出提案未先查房型；D 组“取消上一个订单”输出 `{bookingId}` 占位符提案。说明 `[Proposal]` 的触发条件在 prompt 中还不够硬。
