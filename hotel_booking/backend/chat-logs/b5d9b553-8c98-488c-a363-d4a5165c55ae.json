@@ -1,0 +1,47 @@
+[ {
+  "role" : "user",
+  "content" : "check all of my history bookings"
+}, {
+  "role" : "assistant",
+  "content" : "",
+  "tools_called" : [ {
+    "name" : "getUserBookings",
+    "input_parameters" : "{}"
+  } ]
+}, {
+  "role" : "assistant",
+  "content" : "You have a booking history with the following details:\n- Booking ID: 11\n- Room Type: Kapok 66 Suite\n- Check-in: 2026-12-31\n- Check-out: 2027-01-02\n- Status: CANCELLED\n- Total Price: 900.00\n\nIs there anything else you would like to know or another booking you want to check?",
+  "tool_results" : [ {
+    "name" : "getUserBookings",
+    "data" : "\"Booking ID: 11, Room Type: Kapok 66 Suite, Check-in: 2026-12-31, Check-out: 2027-01-02, Status: CANCELLED, Total Price: 900.00\""
+  } ]
+}, {
+  "role" : "user",
+  "content" : "what room types do your hotel have"
+}, {
+  "role" : "assistant",
+  "content" : "",
+  "tools_called" : [ {
+    "name" : "getAvailableRoomTypes",
+    "input_parameters" : "{}"
+  } ]
+}, {
+  "role" : "assistant",
+  "content" : "Our hotel offers several room types:\n\n1. **Garden 66 Suite**\n   - Price: 305.00\n   - Max Occupancy: 1\n   - Description: Stylish living and traveling space mixed with the heritage of Lingnan culture.\n   - Size: 66 sqm\n   - Location: 11th to 17th floor\n   - Amenities: Wi-Fi, Bathtub\n\n2. **E500**\n   - Price: 500.00\n   - Max Occupancy: 3\n   - Description: Decorated with green plants and videos, offering F&B gift vouchers to encourage the reduction of linen replacement.\n   - Size: 32 sqm\n   - Location: 5th to 10th floor\n   - Amenities: Coffee Machine, Weight Scale, Bathtub, Wi-Fi\n\n3. **Kapok 66 Suite**\n   - Price: 450.00\n   - Max Occupancy: 3\n   - Description: Provides a tranquil oasis with exclusive private butler service.\n   - Size: 66 sqm\n   - Location: 22nd to 28th floor\n   - Amenities: Weight Scale, Wireless Speaker, Multi-function Charger, Separate Living Room, Bathtub, Wi-Fi\n\n4. **Premier Room**\n   - Price: 200.00\n   - Max Occupancy: 1\n   - Description: Classically patterned carpets and sophisticated furnishings to create a distinguished yet comfortable ambiance.\n   - Size: 32 sqm\n   - Location: 18th to 21st floor\n   - Amenities: Coffee Machine, Wireless Speaker, Weight Scale, Bathtub, Wi-Fi\n\n5. **Garden Executive Suite**\n   - Price: 600.00\n   - Max Occupancy: 4\n   - Description: Equipped with a modern mini-bar, business area, and gym facility, suitable for convenient business activities.\n   - Size: 96 sqm\n   - Location: 23rd to 28th floor\n   - Amenities: Treadmill, Separate Living Room, Bathtub, Wi-Fi\n\n6. **Ling Nan Suite**\n   - Price: 100.00\n   - Max Occupancy: 1\n   - Description: High standard settings fitting a classic, comfy, and exalted concept.\n   - Size: 192 sqm\n   - Location: 27th to 28th floor\n   - Amenities: Coffee Machine, Separate Living Room, Bathtub, Wi-Fi\n\nWould you like more detailed information on a specific room type?",
+  "tool_results" : [ {
+    "name" : "getAvailableRoomTypes",
+    "data" : "\"Room Type: Garden 66 Suite, Price: 305.00, Max Occupancy: 1, Description: The stylish living and traveling space mixed with the heritage of Lingnan culture.\\r\\nSize : 66 sqm\\r\\nLocation : 11th to 17th floor\\r\\nAmenities: Wi-Fi, Bathtub\\nRoom Type: E500, Price: 500.00, Max Occupancy: 3, Description: E500 is decorated with green plants and videos, and offering F&B gift vouchers to encourage the reduction of linen replacement.\\r\\nSize: 32 sqm\\r\\nLocation: 5th to 10th floor\\r\\nAmenities: Coffee Machine, Weight Scale, Bathtub, Wi-Fi\\nRoom Type: Kapok 66 Suite, Price: 450.00, Max Occupancy: 3, Description: Kapok 66 provides a tranquil oasis with exclusive private butler service.\\r\\nSize : 66 sqm\\r\\nLocation : 22nd to 28th floor\\r\\nAmenities:Weight Scale, Wireless Speaker, Multi-function Charger, Separate Living Room, Bathtub, Wi-Fi\\nRoom Type: Premier Room, Price: 200.00, Max Occupancy: 1, Description: Featuring classically patterned carpets and sophisticated furnishings to create a distinguished yet comfortable ambiance.\\r\\nSize: 32 sqm\\r\\nLocation: 18th to 21st floor\\r\\nAmenities: Coffee Machine, Wireless Speaker, Weight Scale, Bathtub, Wi-Fi\\nRoom Type: Garden Executive Suite, Price: 600.00, Max Occupancy: 4, Description: Equipped with a modern mini-bar, business area, and gym facility, this suite is functional for convenient business activities.\\r\\nSize : 96 sqm\\r\\nLocation : 23rd to 28th floor\\r\\nAmenities: Treadmill, Separate Living Room, Bathtub, Wi-Fi\\nRoom Type: Ling Nan Suite, Price: 100.00, Max Occupancy: 1, Description: All in-room facilities and high standard settings fit a classic, comfy and exalted concept.\\r\\nSize : 192 sqm\\r\\nLocation : 27th to 28th floor\\r\\nAmenities: Coffee Machine, Separate Living Room, Bathtub, Wi-Fi\""
+  } ]
+}, {
+  "role" : "user",
+  "content" : "i want to book a Ling Nan Suite"
+}, {
+  "role" : "assistant",
+  "content" : "To proceed with booking the Ling Nan Suite, I need the check-in and check-out dates. Could you please provide those details?"
+}, {
+  "role" : "user",
+  "content" : "2027-1-29 to 2027-1-31"
+}, {
+  "role" : "assistant",
+  "content" : "[Proposal] type=BOOK roomType=Ling Nan Suite checkIn=2027-01-29 checkOut=2027-01-31"
+} ]

@@ -39,11 +39,11 @@ spring:
         openai:
             api-key: "EMPTY"    # 自部署不校验
             chat:
-                base-url: "https://c7d5887b61d84f9fb627f529a7f3da3e--8000.ap-shanghai2.cloudstudio.club/v1"
+                base-url: "https://d752d6aa18f140c7ade7fbe9b8676120--8000.ap-shanghai2.cloudstudio.club/v1"
                 options:
                     model: "./models/Qwen2.5-7B-Instruct-AWQ"    # 云端对话模型名
             embedding:
-                base-url: "https://c7d5887b61d84f9fb627f529a7f3da3e--8001.ap-shanghai2.cloudstudio.club/v1"
+                base-url: "https://d752d6aa18f140c7ade7fbe9b8676120--8001.ap-shanghai2.cloudstudio.club/v1"
                 options:
                     model: "./models/Qwen3-Embedding-0.6B"
 #                    dimensions: 1024    # 必须和向量模型实际输出维度一致

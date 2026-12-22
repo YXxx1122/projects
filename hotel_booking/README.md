@@ -1,10 +1,9 @@
-# Why This Project?
+# Demo Video
 
-I started as an algorithm engineer — my world was Python, models, and data. But in real-world projects, I quickly realized a hard truth: **an AI model alone doesn't ship a product.**
-
-It needs APIs, databases, front-end interfaces, user authentication, and a dozen other "traditional" engineering pieces — areas where I was weakest at the time. Every handoff with front-end or back-end teammates felt like communicating through frosted glass: I could hear them, but I couldn't see through.
-
-Instead of relying on others to bridge the gap, I decided to close it myself. I built this project from scratch — a full-stack AI application where the model isn't an afterthought, but the core of a working, deployable product.
+<video width="600" autoplay loop muted playsinline controls>
+  <source src="./demo.mp4" type="video/mp4">
+  您的浏览器不支持 video 标签。
+</video>
 
 # Project Evolution
 
@@ -246,3 +245,11 @@ This project involved building a complete front-end and back-end, and embedding 
 3. **Engineering Trade-offs**: Under time and compute constraints, I prioritized getting "a runnable full stack + tool calling + Human-in-the-loop + an end-to-end evaluation pipeline" working, rather than tuning every metric to an ideal score.
 
 If I continue iterating on this project, I would move the model side and the evaluation side back to the Python ecosystem (e.g., LangGraph / DeepEval), exposing services via FastAPI for the Java back-end to call, while the Java side focuses on the business system, authentication, orders, and data consistency. The biggest takeaway from this project is having run through the closed loop of "model proposal → user confirmation → business persistence" in a real system, and establishing a basic methodology for using metrics to pinpoint Agent issues.
+
+# Why This Project?
+
+I started as an algorithm engineer — my world was Python, models, and data. But in real-world projects, I quickly realized a hard truth: **an AI model alone doesn't ship a product.**
+
+It needs APIs, databases, front-end interfaces, user authentication, and a dozen other "traditional" engineering pieces — areas where I was weakest at the time. Every handoff with front-end or back-end teammates felt like communicating through frosted glass: I could hear them, but I couldn't see through.
+
+Instead of relying on others to bridge the gap, I decided to close it myself. I built this project from scratch — a full-stack AI application where the model isn't an afterthought, but the core of a working, deployable product.
