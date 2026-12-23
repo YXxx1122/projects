@@ -1,6 +1,6 @@
 # 项目演示
 
-https://github.com/user-attachments/assets/90d6f881-ca03-466c-a32f-6abd3a034ca3
+https://github.com/user-attachments/assets/630fb926-ee71-453a-aa9e-7f0a743624de
 
 Readme中展示的是压缩后的视频，更清晰的演示视频可在当前目录下找到。
 

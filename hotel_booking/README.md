@@ -1,6 +1,6 @@
 # Demo Video
 
-![Project Demo](./demo.webp)
+https://github.com/user-attachments/assets/630fb926-ee71-453a-aa9e-7f0a743624de
 
 The video displayed in the README is compressed. A higher-quality demo video can be found in the current directory.
 
