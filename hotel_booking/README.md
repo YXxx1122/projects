@@ -1,9 +1,8 @@
 # Demo Video
 
-<video width="600" autoplay loop muted playsinline controls>
-  <source src="./demo.mp4" type="video/mp4">
-  您的浏览器不支持 video 标签。
-</video>
+![Project Demo](./demo.webp)
+
+The video displayed in the README is compressed. A higher-quality demo video can be found in the current directory.
 
 # Project Evolution
 

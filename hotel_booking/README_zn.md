@@ -1,9 +1,8 @@
 # 项目演示
 
-<video width="600" autoplay loop muted playsinline controls>
-  <source src="./demo.mp4" type="video/mp4">
-  您的浏览器不支持 video 标签。
-</video>
+https://github.com/user-attachments/assets/90d6f881-ca03-466c-a32f-6abd3a034ca3
+
+Readme中展示的是压缩后的视频，更清晰的演示视频可在当前目录下找到。
 
 # 项目演进路线
 
